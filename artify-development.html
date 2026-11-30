@@ -37,6 +37,7 @@
         .step-card h5 { color: var(--text-primary); margin: .75rem 0 .5rem; }
         .step-card p { color: var(--text-muted); font-size: .9rem; margin: 0; }
 
+
         .dev-products { background: #1a1a1a; padding: 70px 0 80px; }
         .product-panel { scroll-margin-top: 90px;
             background: #111; border: 1px solid var(--border-color); border-radius: 16px;
@@ -117,7 +118,35 @@
 
         .dev-cta { background: #000; padding: 70px 0; text-align: center; border-top: 1px solid var(--border-color); }
         @media (max-width: 575px) { .product-body { padding: 1.5rem; } }
+
+        /* ===== Catálogo en tarjetas (mismo estilo que Artify Basics) ===== */
+        .script-item.is-hidden { display: none !important; }
+        .dev-products .course-card { background: #111; border: 1px solid var(--border-color); color: var(--text-secondary); }
+        .dev-products .course-card:hover { border-color: var(--purple-primary); }
+        .dev-products .course-card .card-title { color: var(--text-primary); }
+        .dev-products .course-card .card-text { color: var(--text-muted); }
+        .dev-products .course-features li { color: var(--text-secondary); font-size: .9rem; }
+        .dev-products .card-footer { padding: 0 1.5rem 1.5rem; }
+        .dev-products .new-price { color: var(--purple-light); font-size: 1.4rem; }
+        .dev-products .price-currency { color: var(--text-muted); font-size: .8rem; font-weight: 500; }
+        .dev-products .price-old { font-size: .95rem; color: var(--text-muted); text-decoration: line-through; margin-left: .25rem; }
+        .software-tag {
+            display: inline-flex; align-items: center; gap: .4rem; font-size: .75rem; font-weight: 600; letter-spacing: .02em;
+            padding: .3rem .7rem; border-radius: 20px; background: rgba(217, 72, 95, 0.12);
+            border: 1px solid var(--purple-primary); color: var(--purple-light);
+        }
+        .dev-products .course-image-wrapper.dev-media {
+            height: auto; aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
+            background: radial-gradient(circle at center, rgba(217, 72, 95, .25), #000 70%);
+        }
+        .dev-products .course-image-wrapper img.dev-logo { width: auto; height: auto; max-width: 70%; object-fit: contain; border-radius: 0; }
+        .dev-products .course-card:hover .course-image-wrapper img.dev-logo { transform: scale(1.04); }
+        .dev-logo-ret { height: 84px !important; }
+        .dev-logo-uvs { height: 62px !important; }
+        .dev-logo-wrap { height: 90px !important; }
+        .dev-icon { font-size: 3.5rem; color: var(--purple-light); }
     </style>
+    <script src="Script/i18n-development.js"></script>
     <script src="Script/i18n.js"></script>
     <script src="Script/protect.js"></script>
 </head>
@@ -163,11 +192,13 @@
     <section class="dev-steps">
         <div class="container">
             <div class="row g-4">
-                <div class="col-6 col-lg-3"><div class="step-card"><i class="bi bi-lightbulb"></i><h5>Creamos</h5><p>Detectamos tareas repetitivas y las convertimos en ideas de herramientas.</p></div></div>
-                <div class="col-6 col-lg-3"><div class="step-card"><i class="bi bi-vector-pen"></i><h5>Diseñamos</h5><p>Interfaces claras y fáciles de usar, pensadas para artistas.</p></div></div>
-                <div class="col-6 col-lg-3"><div class="step-card"><i class="bi bi-code-slash"></i><h5>Codificamos</h5><p>Scripts y plugins estables que se integran con tu flujo de trabajo.</p></div></div>
-                <div class="col-6 col-lg-3"><div class="step-card"><i class="bi bi-box-seam"></i><h5>Empaquetamos</h5><p>Listos para instalar y usar, sin configuraciones complicadas.</p></div></div>
+                <div class="col-6 col-lg"><div class="step-card"><i class="bi bi-lightbulb"></i><h5>Creamos</h5><p>Detectamos tareas repetitivas y las convertimos en ideas de herramientas.</p></div></div>
+                <div class="col-6 col-lg"><div class="step-card"><i class="bi bi-vector-pen"></i><h5>Diseñamos</h5><p>Interfaces claras y fáciles de usar, pensadas para artistas.</p></div></div>
+                <div class="col-6 col-lg"><div class="step-card"><i class="bi bi-code-slash"></i><h5>Codificamos</h5><p>Scripts y plugins estables que se integran con tu flujo de trabajo.</p></div></div>
+                <div class="col-6 col-lg"><div class="step-card"><i class="bi bi-box-seam"></i><h5>Empaquetamos</h5><p>Listos para instalar y usar, sin configuraciones complicadas.</p></div></div>
+                <div class="col-12 col-lg"><div class="step-card"><i class="bi bi-translate"></i><h5>Traducimos</h5><p>Interfaz en English, Español, Français y Português para que cualquiera pueda usarlas.</p></div></div>
             </div>
+
         </div>
     </section>
 
@@ -188,127 +219,126 @@
             <div class="software-filters" id="softwareFilters" role="group" aria-label="Filtrar por programa"></div>
             <div class="results-info" id="resultsInfo" role="status" aria-live="polite"></div>
 
-            <div id="scriptList">
+            <div class="row g-4" id="scriptList">
 
-            <!-- Retícula Pro -->
-            <div class="product-panel" id="reticula-pro" data-name="Artify Retícula Pro" data-software="photoshop" data-keywords="adobe photoshop reticula grid script automatizar guias diseno">
-                <div class="row g-0 align-items-stretch">
-                    <div class="col-lg-6">
-                        <div class="product-media">
-                            <video controls preload="metadata" playsinline poster="img/reticula-pro-poster.jpg">
-                                <source src="video/Artify Retícula Pro.mp4" type="video/mp4">
-                                Tu navegador no soporta video HTML5.
-                            </video>
+                <div class="col-md-6 col-lg-4 script-item" id="reticula-pro" data-name="Artify Retícula Pro" data-software="photoshop" data-keywords="adobe photoshop reticula grid script automatizar guias diseno">
+                    <div class="card course-card h-100">
+                        <div class="course-image-wrapper dev-media">
+                            <div class="course-featured" id="reticulaOffer"><i class="bi bi-tag-fill me-1"></i>Oferta hasta el 30 nov</div>
+                            <img src="img/reticula-pro-logo.webp" class="dev-logo dev-logo-ret" alt="Artify Retícula Pro">
+                            <div class="course-level">Script</div>
                         </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="product-body">
-                            <img src="img/reticula-pro-logo.webp" class="product-logo" alt="Artify Retícula Pro">
-                            <div>
-                                <span class="product-tag"><i class="bi bi-lightning-charge-fill"></i> Script</span>
-                                <span class="product-tag"><i class="bi bi-brush"></i> Adobe Photoshop</span>
+                        <div class="card-body">
+                            <div class="mb-2"><span class="software-tag"><i class="bi bi-brush"></i> Adobe Photoshop</span></div>
+                            <h5 class="card-title">Artify Retícula Pro</h5>
+                            <p class="card-text">Script para Photoshop que automatiza la creación de retículas y te ahorra el trabajo manual en cada proyecto.</p>
+                            <div class="what-youll-learn mt-3">
+                                <h6 class="fw-bold text-light"><i class="bi bi-journal-check me-2"></i>Lo que incluye:</h6>
+                                <ul class="list-unstyled course-features">
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Ahorra tiempo en tareas repetitivas</li>
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Se integra directo en Photoshop</li>
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Versión 1.1</li>
+                                </ul>
                             </div>
-                            <h3>Artify Retícula Pro</h3>
-                            <p class="product-desc">
-                                Script para Photoshop que automatiza la creación de retículas y te ahorra el trabajo manual
-                                en cada proyecto.
-                            </p>
-                            <ul class="product-features">
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Ahorra tiempo en tareas repetitivas</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Se integra directo en Photoshop</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Versión 1.1</li>
-                            </ul>
-                            <div class="price-box">
-                                <div>
-                                    <span class="price-now" id="reticulaPrice">$45.000</span>
-                                    <span class="price-old" id="reticulaOld">$60.000</span>
-                                    <span class="price-cop">COP</span>
-                                </div>
-                                <span class="offer-pill" id="reticulaOffer"><i class="bi bi-tag-fill me-1"></i>Oferta hasta el 30 de noviembre</span>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <div class="course-price"><span class="new-price fw-bold" id="reticulaPrice">$45.000</span> <span class="price-old" id="reticulaOld">$60.000</span> <span class="price-currency">COP</span></div>
+                                <a href="plugin.html?id=reticula-pro" class="btn btn-purple">Saber más <i class="bi bi-arrow-right ms-1"></i></a>
                             </div>
-                            <a href="plugin.html?id=reticula-pro" class="btn btn-purple btn-lg">
-                                <i class="bi bi-stars me-2"></i>Descubre Retícula Pro<i class="bi bi-arrow-right ms-2"></i>
-                            </a>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Autosave Pro -->
-            <div class="product-panel" id="autosave-pro" data-name="Artify Autosave Pro" data-software="photoshop" data-keywords="adobe photoshop autosave guardado automatico guardar progreso gratis proximamente">
-                <div class="row g-0 align-items-stretch">
-                    <div class="col-lg-6">
-                        <div class="product-media soon-media">
-                            <i class="bi bi-floppy2-fill"></i>
-                            <span>Próximamente</span>
+                <div class="col-md-6 col-lg-4 script-item" id="autosave-pro" data-name="Artify Autosave Pro" data-software="photoshop" data-keywords="adobe photoshop autosave guardado automatico guardar progreso gratis proximamente">
+                    <div class="card course-card h-100">
+                        <div class="course-image-wrapper dev-media">
+                            <i class="bi bi-floppy2-fill dev-icon"></i>
+                            <div class="course-level">Próximamente</div>
                         </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="product-body">
-                            <div>
-                                <span class="product-tag"><i class="bi bi-hourglass-split"></i> Próximamente</span>
-                                <span class="product-tag"><i class="bi bi-gift-fill"></i> Gratis por tiempo limitado</span>
-                                <span class="product-tag"><i class="bi bi-brush"></i> Adobe Photoshop</span>
+                        <div class="card-body">
+                            <div class="mb-2"><span class="software-tag"><i class="bi bi-brush"></i> Adobe Photoshop</span></div>
+                            <h5 class="card-title">Artify Autosave Pro</h5>
+                            <p class="card-text">Guardado automático para que nunca pierdas tu progreso. Gratis por tiempo limitado.</p>
+                            <div class="what-youll-learn mt-3">
+                                <h6 class="fw-bold text-light"><i class="bi bi-journal-check me-2"></i>Lo que incluye:</h6>
+                                <ul class="list-unstyled course-features">
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Guarda tu progreso automáticamente</li>
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Gratis por tiempo limitado</li>
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Para Adobe Photoshop</li>
+                                </ul>
                             </div>
-                            <h3>Artify Autosave Pro</h3>
-                            <p class="product-desc">
-                                Guardado automático para que nunca pierdas tu progreso. Llegará próximamente y será
-                                gratis por tiempo limitado.
-                            </p>
-                            <div class="price-box">
-                                <span class="price-now">Gratis</span>
-                                <span class="price-cop">por tiempo limitado</span>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <div class="course-price"><span class="new-price fw-bold">Gratis</span> <span class="price-currency">por tiempo limitado</span></div>
+                                <a href="plugin-detalle.html?id=autosave-pro" class="btn btn-purple">Saber más <i class="bi bi-arrow-right ms-1"></i></a>
                             </div>
-                            <a href="https://wa.link/yu2avl" class="btn btn-outline-purple btn-big" target="_blank" rel="noopener">
-                                <i class="bi bi-bell me-2"></i>Avísame cuando salga
-                            </a>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Artify UVS Suite -->
-            <div class="product-panel" id="uvs-suite" data-name="Artify UVS Suite" data-software="maya" data-keywords="autodesk maya uv uvs suite python qt straighten layout cuts texel diagnose checker transfer unfold3d texturizado proximamente">
-                <div class="row g-0 align-items-stretch">
-                    <div class="col-lg-6">
-                        <div class="product-media soon-media">
-                            <i class="bi bi-bounding-box"></i>
-                            <span>Próximamente</span>
+                <div class="col-md-6 col-lg-4 script-item" id="uvs-suite" data-name="Artify UVS Suite" data-software="maya" data-keywords="autodesk maya uv uvs suite python qt straighten layout cuts texel diagnose checker transfer unfold3d texturizado proximamente">
+                    <div class="card course-card h-100">
+                        <div class="course-image-wrapper dev-media">
+                            <img src="img/Artify_UV_suite.png" class="dev-logo dev-logo-uvs" alt="Artify UV Suite">
+                            <div class="course-level">Próximamente</div>
                         </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="product-body">
-                            <img src="img/Artify UV suite.png" class="product-logo product-logo-wide" alt="Artify UV Suite">
-                            <div>
-                                <span class="product-tag"><i class="bi bi-hourglass-split"></i> Próximamente</span>
-                                <span class="product-tag"><i class="bi bi-box"></i> Autodesk Maya</span>
-                                <span class="product-tag"><i class="bi bi-code-slash"></i> Python / Qt</span>
+                        <div class="card-body">
+                            <div class="mb-2"><span class="software-tag"><i class="bi bi-box"></i> Autodesk Maya</span></div>
+                            <h5 class="card-title">Artify UVS Suite</h5>
+                            <p class="card-text">Todas las herramientas de UVs que necesitas en una sola ventana dentro de Maya.</p>
+                            <div class="what-youll-learn mt-3">
+                                <h6 class="fw-bold text-light"><i class="bi bi-journal-check me-2"></i>Lo que incluye:</h6>
+                                <ul class="list-unstyled course-features">
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>7 pestañas: Straighten, Layout, Cuts, Texel y más</li>
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Interfaz en English, Español, Français y Português</li>
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Cada operación se deshace con un solo Ctrl+Z</li>
+                                </ul>
                             </div>
-                            <h3>Artify UVS Suite</h3>
-                            <p class="product-desc">
-                                Todas las herramientas de UVs que necesitas en una sola ventana dentro de Maya.
-                                Endereza, organiza, corta, mide y repara tus UVs sin saltar entre menús.
-                            </p>
-                            <ul class="product-features">
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>7 pestañas: Straighten, Layout, Cuts, Texel, Diagnose, UV Checker y UV Transfer</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Interfaz en English, Español, Français y Português</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Cada operación se deshace con un solo Ctrl+Z</li>
-                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Se instala arrastrando el archivo al viewport</li>
-                            </ul>
-                            <a href="https://wa.link/yu2avl" class="btn btn-outline-purple btn-big" target="_blank" rel="noopener">
-                                <i class="bi bi-bell me-2"></i>Avísame cuando salga
-                            </a>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <div class="course-price"><span class="price-currency"><i class="bi bi-hourglass-split me-1"></i>Próximamente</span></div>
+                                <a href="plugin-detalle.html?id=uvs-suite" class="btn btn-purple">Saber más <i class="bi bi-arrow-right ms-1"></i></a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+                <div class="col-md-6 col-lg-4 script-item" id="surface-wrap" data-name="Artify Surface Wrap" data-software="maya" data-keywords="autodesk maya surface wrap plugin python numpy malla source target topologia retopologia metahuman personaje cuerpo base guides mask smooth proximamente">
+                    <div class="card course-card h-100">
+                        <div class="course-image-wrapper dev-media">
+                            <img src="img/Artify_Surface_Wrap.png" class="dev-logo dev-logo-wrap" alt="Artify Surface Wrap">
+                            <div class="course-level">Próximamente</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-2"><span class="software-tag"><i class="bi bi-box"></i> Autodesk Maya</span></div>
+                            <h5 class="card-title">Artify Surface Wrap</h5>
+                            <p class="card-text">Haz que una malla tome la forma de otra y conserve su topología, sin rehacerla.</p>
+                            <div class="what-youll-learn mt-3">
+                                <h6 class="fw-bold text-light"><i class="bi bi-journal-check me-2"></i>Lo que incluye:</h6>
+                                <ul class="list-unstyled course-features">
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Flujo en 5 pasos: Input, Guides, Mask, Wrap y Smooth</li>
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Trabaja sobre un duplicado, sin tocar tu malla</li>
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Funciona en local, sin conexión a internet</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <div class="course-price"><span class="price-currency"><i class="bi bi-hourglass-split me-1"></i>Próximamente</span></div>
+                                <a href="plugin-detalle.html?id=surface-wrap" class="btn btn-purple">Saber más <i class="bi bi-arrow-right ms-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="no-results" id="noResults" hidden>
-                <i class="bi bi-search-heart"></i>
-                <h4 id="noResultsTitle">No encontramos scripts</h4>
-                <p id="noResultsText">Prueba con otra palabra o elige otro programa.</p>
-                <a href="https://wa.link/yu2avl" class="btn btn-purple" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2"></i>Pídenos un script a medida</a>
-            </div>
+                <div class="col-12">
+                    <div class="no-results" id="noResults" hidden>
+                        <i class="bi bi-search-heart"></i>
+                        <h4 id="noResultsTitle">No encontramos scripts</h4>
+                        <p id="noResultsText">Prueba con otra palabra o elige otro programa.</p>
+                        <a href="https://wa.link/yu2avl" class="btn btn-purple" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2"></i>Pídenos un script a medida</a>
+                    </div>
+                </div>
             </div><!-- /scriptList -->
         </div>
     </section>
@@ -451,7 +481,7 @@
         ];
 
         var norm = function (t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); };
-        var panels = Array.prototype.slice.call(document.querySelectorAll('#scriptList .product-panel'));
+        var panels = Array.prototype.slice.call(document.querySelectorAll('#scriptList .script-item'));
         var input = document.getElementById('scriptSearch');
         var box = document.getElementById('devSearch');
         var chipsBox = document.getElementById('softwareFilters');

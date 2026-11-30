@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="Script/skeleton.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Script | Artify Development</title>
+    <meta name="description" content="Detalle del script de Artify Development.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style/style.css">
+    <!-- More Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="img/Artify tudios.png" type="image/png">
+
+    <style>
+        .cd-wrap { background: #000; padding: 40px 0 80px; min-height: 70vh; }
+        .cd-title { font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; }
+        .cd-image-box { border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+        .cd-image-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .cd-section-title { font-weight: 600; font-size: 1.5rem; margin: 2rem 0 .75rem; }
+        .cd-text { color: var(--text-secondary); line-height: 1.7; }
+
+        .cd-learn li { display: flex; gap: .75rem; padding: .85rem 0; border-bottom: 1px solid var(--border-color); }
+        .cd-learn li:last-child { border-bottom: none; }
+        .cd-learn i { color: var(--purple-primary); margin-top: .25rem; }
+        .cd-learn strong { color: var(--text-primary); display: block; }
+        .cd-learn span { color: var(--text-muted); font-size: .95rem; }
+
+        .cd-includes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+        .cd-include { background: #111; border: 1px solid var(--border-color); border-radius: 12px; padding: 1.1rem; }
+        .cd-include i { color: var(--purple-primary); font-size: 1.6rem; }
+        .cd-include h6 { margin: .6rem 0 .25rem; color: var(--text-primary); font-weight: 600; }
+        .cd-include p { margin: 0; color: var(--text-muted); font-size: .9rem; }
+
+        .cd-spec { background: #1a1a1a; border: 1px solid var(--border-color); border-radius: 16px; padding: 1.5rem; position: sticky; top: 90px; }
+        .cd-spec h2 { font-size: 1.6rem; font-weight: 700; margin: 0 0 .4rem; }
+        .cd-spec .cd-underline { width: 48px; height: 3px; background: var(--purple-primary); border-radius: 2px; margin-bottom: 1.25rem; }
+        .cd-row { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: 1.1rem; }
+        .cd-row-icon { flex: 0 0 40px; height: 40px; border-radius: 10px; background: rgba(217, 72, 95, .12); color: var(--purple-primary); display: flex; align-items: center; justify-content: center; }
+        .cd-row-label { font-size: .8rem; font-weight: 600; color: var(--text-primary); }
+        .cd-row-value { font-weight: 600; color: var(--text-muted); }
+        .cd-row-value.price { color: var(--purple-light); font-size: 1.3rem; font-weight: 700; }
+        .cd-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+        .cd-tag { font-size: .75rem; font-weight: 600; padding: .2rem .65rem; border-radius: 20px; border: 1px solid rgba(217, 72, 95, .5); background: rgba(217, 72, 95, .1); color: var(--purple-light); }
+        .cd-actions { display: grid; gap: .6rem; margin-top: 1.4rem; }
+
+
+
+        .cd-image-box.cd-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem;
+            background: radial-gradient(circle at center, rgba(217, 72, 95, .25), #000 70%); }
+        .cd-image-box.cd-media img { width: auto; height: auto; max-width: 60%; max-height: 55%; object-fit: contain; }
+        .cd-image-box.cd-media i { font-size: 5rem; color: var(--purple-light); }
+        .cd-image-box.cd-media video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+        .cd-image-box.cd-media span { letter-spacing: .15em; text-transform: uppercase; font-size: .8rem; color: var(--text-secondary); }
+
+        .cd-pager { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; border-top: 1px solid var(--border-color); margin-top: 3rem; padding-top: 1.5rem; }
+        @media (max-width: 575.98px) { .cd-pager .btn { width: 100%; } }
+        @media (max-width: 991.98px) { .cd-spec { position: static; margin-top: 2rem; } }
+    </style>
+    <script src="Script/i18n-development.js"></script>
+    <script src="Script/i18n.js"></script>
+    <script src="Script/protect.js"></script>
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top nav-modern">
+        <div class="container nav-pill">
+            <a class="navbar-brand d-flex align-items-center" href="index.html#home">
+                <img src="img/Artify Studios blanco.png" alt="Artify Studios">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">Sobre Mí</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#testimonials">Testimonios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cursos.html">Artify Basics</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="artify-development.html">Artify Development</a></li>
+                </ul>
+                <a class="nav-cta" href="index.html#contact">Contacto <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+        </div>
+    </nav>
+
+
+    <main class="cd-wrap">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="artify-development.html#scripts" class="text-decoration-none">Artify Development</a></li>
+                    <li class="breadcrumb-item active" id="cdCrumb" aria-current="page">Script</li>
+                </ol>
+            </nav>
+
+            <div id="cdContent" hidden>
+                <span class="badge bg-outline-purple mb-2" id="cdBadge"></span>
+                <h1 class="cd-title" id="cdTitle"></h1>
+
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="cd-image-box cd-media" id="cdMedia"></div>
+
+                        <h2 class="cd-section-title">Sobre este script</h2>
+                        <div id="cdAbout" class="cd-text"></div>
+
+                        <h2 class="cd-section-title" id="cdLearnTitle">Cómo funciona</h2>
+                        <ul id="cdLearn" class="list-unstyled cd-learn mb-0"></ul>
+
+                        <h2 class="cd-section-title">Características</h2>
+                        <div class="cd-includes" id="cdIncludes"></div>
+
+                        <h2 class="cd-section-title">Requisitos</h2>
+                        <ul id="cdReq" class="list-unstyled cd-learn mb-0"></ul>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <aside class="cd-spec">
+                            <h2>Ficha técnica</h2>
+                            <div class="cd-underline"></div>
+
+                            <div class="cd-row"><div class="cd-row-icon"><i class="bi bi-tools"></i></div>
+                                <div><div class="cd-row-label">Software</div><div class="cd-tags" id="cdSoftware"></div></div></div>
+                            <div id="cdSpec"></div>
+                            <div class="cd-row"><div class="cd-row-icon"><i class="bi bi-tag"></i></div>
+                                <div><div class="cd-row-label">Precio</div><div class="cd-row-value price" id="cdPrice"></div></div></div>
+
+                            <div class="cd-actions">
+                                <a id="cdBuy" href="https://wa.link/yu2avl" class="btn btn-purple" target="_blank" rel="noopener"><i class="bi bi-bell me-2"></i>Avísame cuando salga</a>
+                                <a href="https://wa.link/yu2avl" class="btn btn-outline-purple" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2"></i>Resolver dudas</a>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <div class="cd-pager">
+                    <a id="cdPrev" class="btn btn-outline-purple" href="artify-development.html"><i class="bi bi-arrow-left me-1"></i>Script anterior</a>
+                    <a class="btn btn-outline-purple" href="artify-development.html#scripts"><i class="bi bi-grid me-1"></i>Todos los scripts</a>
+                    <a id="cdNext" class="btn btn-outline-purple" href="artify-development.html">Siguiente script<i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+
+            <div id="cdNotFound" class="text-center py-5" hidden>
+                <h1 class="cd-title">Script no encontrado</h1>
+                <p class="text-muted mb-4">No pudimos encontrar el script que buscas.</p>
+                <a href="artify-development.html#scripts" class="btn btn-purple">Ver todos los scripts</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modern Footer -->
+    <footer class="modern-footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="footer-brand">
+                            <a class="navbar-brand d-flex align-items-center" href="index.html#home">
+                                <img src="img/Artify Studios blanco.png" alt="Artify Studios">
+                            </a>
+                            <p class="footer-description">
+                                Creando mundos digitales extraordinarios con precisión técnica y visión artística.
+                                Especialistas en modelado 3D, animación y efectos visuales de nivel profesional.
+                            </p>
+                            <div class="social-links">
+                                <h6 class="social-title">Síguenos</h6>
+                                <div class="social-icons">
+                                    <a href="https://wa.link/yu2avl" class="social-link" aria-label="whatsapp"><i class="bi bi-whatsapp"></i></a>
+                                    <a href="https://www.instagram.com/juancitow_/" class="social-link" aria-label="instagram"><i class="bi bi-instagram"></i></a>
+                                    <a href="https://discord.gg/U8vkHZRyqS" class="social-link" aria-label="discord"><i class="bi bi-discord"></i></a>
+                                    <a href="https://www.youtube.com/@ArtifyStudiosInc" class="social-link" aria-label="youtube"><i class="bi bi-youtube"></i></a>
+                                    <a href="https://www.artstation.com/juancit0w" class="social-link" aria-label="ArtStation"><i class="bi bi-palette"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="footer-section">
+                            <h5 class="footer-title">Navegación</h5>
+                            <ul class="footer-links">
+                                <li><a href="index.html#home">Inicio</a></li>
+                                <li><a href="index.html#about">Sobre Mí</a></li>
+                                <li><a href="proyectos.html">Proyectos</a></li>
+                                <li><a href="cursos.html">Artify Basics</a></li>
+                                <li><a href="artify-development.html">Artify Development</a></li>
+                                <li><a href="index.html#clients">Clientes</a></li>
+                                <li><a href="index.html#contact">Contacto</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="footer-section">
+                            <h5 class="footer-title">Servicios</h5>
+                            <ul class="footer-links">
+                                <li><a href="proyectos.html">Modelado 3D</a></li>
+                                <li><a href="proyectos.html">Animación</a></li>
+                                <li><a href="proyectos.html">Efectos Visuales</a></li>
+                                <li><a href="proyectos.html">Renderizado</a></li>
+                                <li><a href="proyectos.html">Arquitectura 3D</a></li>
+                                <li><a href="mailto:byartifycol@gmail.com">Consultoría</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="copyright"><p>&copy; 2026 Artify Studios. Todos los derechos reservados.</p></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="footer-bottom-links">
+                            <a href="politicaprivacidad.html">Política de Privacidad</a>
+                            <a href="terminos-de-uso.html">Términos de Uso</a>
+                            <a href="cookies.html">Cookies</a>
+                            <a href="aviso-legal.html">Aviso Legal</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bg-elements">
+            <div class="bg-element bg-element-1"></div>
+            <div class="bg-element bg-element-2"></div>
+            <div class="bg-element bg-element-3"></div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="Script/script.js"></script>
+
+    <script>
+    // Cierra el menú móvil al hacer clic en un enlace
+    document.addEventListener('DOMContentLoaded', function () {
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992) new bootstrap.Collapse(navbarCollapse, { toggle: false }).hide();
+            });
+        });
+    });
+
+    // ===== Datos de los scripts (edita aquí los textos) =====
+    const WA = 'https://wa.link/yu2avl';
+    const SCRIPTS = {
+        'surface-wrap': {
+            title: 'Artify Surface Wrap', software: 'Autodesk Maya', badge: 'Próximamente', price: 'Por anunciar',
+            logo: 'img/Artify_Surface_Wrap.png', icon: 'bi-bezier2', buy: WA,
+            tags: ['Python / NumPy', 'Topología', 'Retopología'],
+            about: [
+                'Artify Surface Wrap es un plugin para Autodesk Maya que hace que una malla (el source) tome la forma de otra (el target) y conserve su topología.',
+                'Sirve, por ejemplo, para adaptar un cuerpo base a otro personaje sin rehacer la malla.'
+            ],
+            learnTitle: 'Cómo funciona',
+            learn: [
+                ['Input', 'Eliges el source (la topología que conservas) y el target (la forma que quieres igualar).'],
+                ['Guides', 'Colocas pares de puntos entre ambas mallas para alinearlas. Con Mirror se crean solos los pares simétricos en X, Y o Z. Puedes guardarlos e importarlos en JSON.'],
+                ['Mask', 'Marcas zonas que no deben ajustarse, como el interior de la boca o los ojos. Esas zonas siguen a sus vecinas, y la máscara se puede ver en el viewport.'],
+                ['Wrap', 'Run wrap alinea y ajusta el source al target por iteraciones, y lo ves deformarse en el viewport. Luego Wrap lo pega a la superficie.'],
+                ['Smooth', 'Relaja el resultado sin encoger la malla, y puede actuar solo sobre los vértices seleccionados.']
+            ],
+            includes: [
+                ['bi-files', 'Trabaja sobre un duplicado', 'Por defecto crea <source>_wrapped y no toca tu malla original. También puede modificar el source directamente.'],
+                ['bi-hourglass-split', 'Control total del proceso', 'Barra de progreso con botón Cancelar, registro de operaciones y Revert last para deshacer el último paso.'],
+                ['bi-translate', 'Cuatro idiomas', 'Interfaz en English, Español, Français y Português, con recorrido guiado y nombre de usuario.'],
+                ['bi-download', 'Instalación fácil', 'Se instala arrastrando el archivo al viewport de Maya y crea un botón en la shelf.'],
+                ['bi-shield-check', 'Funciona en local', 'No se conecta a internet ni envía datos.']
+            ],
+            req: ['Autodesk Maya 2022 o superior.', 'Python 3 con NumPy.'],
+            spec: [['bi-box-seam', 'Versión', '1.0'], ['bi-hourglass-split', 'Estado', 'Próximamente'], ['bi-translate', 'Idiomas', 'EN · ES · FR · PT']]
+        },
+        'uvs-suite': {
+            title: 'Artify UVS Suite', software: 'Autodesk Maya', badge: 'Disponible el 3 de diciembre', price: '$90.000 COP',
+            logo: 'img/Artify UV suite.png', video: 'video/Artify UV Suite.mp4', poster: 'video/Artify_UV_Suite_poster.jpg', icon: 'bi-bounding-box', buy: WA,
+            tags: ['Python / Qt', 'UVs'],
+            about: [
+                'Todas las herramientas de UVs que necesitas en una sola ventana dentro de Maya. Endereza, organiza, corta, mide y repara tus UVs sin saltar entre menús.'
+            ],
+            learnTitle: 'Las 7 pestañas',
+            learn: [
+                ['Straighten', 'Endereza tus UVs.'],
+                ['Layout', 'Organiza tus UVs en el espacio.'],
+                ['Cuts', 'Corta tus UVs donde lo necesites.'],
+                ['Texel', 'Mide la densidad de texel.'],
+                ['Diagnose', 'Detecta y repara problemas en tus UVs.'],
+                ['UV Checker', 'Revisa tus UVs sobre un patrón de comprobación.'],
+                ['UV Transfer', 'Transfiere UVs entre mallas.']
+            ],
+            includes: [
+                ['bi-window-stack', 'Una sola ventana', '7 pestañas para trabajar sin saltar entre menús.'],
+                ['bi-translate', 'Cuatro idiomas', 'Interfaz en English, Español, Français y Português.'],
+                ['bi-arrow-counterclockwise', 'Deshacer simple', 'Cada operación se deshace con un solo Ctrl+Z.'],
+                ['bi-download', 'Instalación fácil', 'Se instala arrastrando el archivo al viewport.']
+            ],
+            req: ['Autodesk Maya.'],
+            spec: [['bi-calendar-event', 'Estado', 'Disponible el 3 de diciembre'], ['bi-translate', 'Idiomas', 'EN · ES · FR · PT']]
+        },
+        'autosave-pro': {
+            title: 'Artify Autosave Pro', software: 'Adobe Photoshop', badge: 'Próximamente', price: 'Gratis <small class="text-muted fw-normal fs-6">por tiempo limitado</small>',
+            icon: 'bi-floppy2-fill', buy: WA,
+            tags: ['Guardado automático'],
+            about: ['Guardado automático para que nunca pierdas tu progreso. Llegará próximamente y será gratis por tiempo limitado.'],
+            learnTitle: 'Qué hace',
+            learn: [['Guarda tu progreso automáticamente', 'Trabaja tranquilo: tu avance se guarda sin que tengas que acordarte.']],
+            includes: [
+                ['bi-gift', 'Gratis por tiempo limitado', 'Disponible sin costo durante el lanzamiento.'],
+                ['bi-brush', 'Para Adobe Photoshop', 'Pensado para tu flujo de trabajo en Photoshop.']
+            ],
+            req: ['Adobe Photoshop.'],
+            spec: [['bi-hourglass-split', 'Estado', 'Próximamente']]
+        }
+    };
+    const ORDER = Object.keys(SCRIPTS);
+
+    (function () {
+        const id = new URLSearchParams(location.search).get('id');
+        const c = SCRIPTS[id];
+        if (!c) { document.getElementById('cdNotFound').hidden = false; return; }
+
+        const $ = s => document.getElementById(s);
+        const esc = t => t.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const li = (icon, t, d) => `<li><i class="bi ${icon}"></i><div>${d ? `<strong>${t}</strong><span>${esc(d)}</span>` : `<span>${t}</span>`}</div></li>`;
+
+        document.title = c.title + ' | Artify Development';
+        document.querySelector('meta[name="description"]').content = c.about[0];
+        $('cdCrumb').textContent = c.title;
+        $('cdBadge').textContent = c.software;
+        $('cdTitle').textContent = c.title;
+        $('cdMedia').innerHTML = c.video
+            ? `<video controls playsinline preload="metadata"${c.poster ? ` poster="${c.poster}"` : ''} aria-label="${c.title}"><source src="${c.video}" type="video/mp4"></video>`
+            : (c.logo ? `<img src="${c.logo}" alt="${c.title}">` : `<i class="bi ${c.icon}"></i>`) + `<span>${c.badge}</span>`;
+        $('cdAbout').innerHTML = c.about.map(p => `<p>${p}</p>`).join('');
+        $('cdLearnTitle').textContent = c.learnTitle;
+        $('cdLearn').innerHTML = c.learn.map(l => li('bi-check-circle-fill', l[0], l[1])).join('');
+        $('cdIncludes').innerHTML = c.includes.map(i => `<div class="cd-include"><i class="bi ${i[0]}"></i><h6>${i[1]}</h6><p>${esc(i[2])}</p></div>`).join('');
+        $('cdReq').innerHTML = c.req.map(r => li('bi-dot', r)).join('');
+        $('cdSoftware').innerHTML = [c.software].concat(c.tags).map(t => `<span class="cd-tag">${t}</span>`).join('');
+        $('cdSpec').innerHTML = c.spec.map(r => `<div class="cd-row"><div class="cd-row-icon"><i class="bi ${r[0]}"></i></div><div><div class="cd-row-label">${r[1]}</div><div class="cd-row-value">${r[2]}</div></div></div>`).join('');
+        $('cdPrice').innerHTML = c.price;
+        $('cdBuy').href = c.buy;
+
+        const i = ORDER.indexOf(id);
+        $('cdPrev').href = 'plugin-detalle.html?id=' + ORDER[(i - 1 + ORDER.length) % ORDER.length];
+        $('cdNext').href = 'plugin-detalle.html?id=' + ORDER[(i + 1) % ORDER.length];
+        $('cdContent').hidden = false;
+    })();
+    </script>
+</body>
+</html>

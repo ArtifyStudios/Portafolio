@@ -198,12 +198,18 @@
 
   // ---------- carga de idioma ----------
   function idx(c) { for (var i = 0; i < LANGS.length; i++) { if (LANGS[i].c === c) { return i; } } return 0; }
+  // traducciones extra de una página (window.ARTIFY_I18N_EXTRA[código]); no pisan las que ya existen
+  function withExtra(code) {
+    var x = window.ARTIFY_I18N_EXTRA && window.ARTIFY_I18N_EXTRA[code], d = window.ARTIFY_I18N[code];
+    if (!x || !d) { return; }
+    for (var k in x) { if (x.hasOwnProperty(k) && !d.hasOwnProperty(k)) { d[k] = x[k]; } }
+  }
   function load(code, cb) {
     if (code === 'es') { dict = null; patterns = []; cb(); return; }
-    if (window.ARTIFY_I18N[code]) { dict = window.ARTIFY_I18N[code]; compile(dict); cb(); return; }
+    if (window.ARTIFY_I18N[code]) { withExtra(code); dict = window.ARTIFY_I18N[code]; compile(dict); cb(); return; }
     var s = document.createElement('script');
     s.src = BASE + 'lang/' + code + '.js';
-    s.onload = function () { dict = window.ARTIFY_I18N[code] || null; if (dict) { compile(dict); } cb(); };
+    s.onload = function () { withExtra(code); dict = window.ARTIFY_I18N[code] || null; if (dict) { compile(dict); } cb(); };
     s.onerror = function () { dict = null; cb(); };
     document.head.appendChild(s);
   }
