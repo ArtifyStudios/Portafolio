@@ -85,6 +85,11 @@
         .cd-modal input[type="email"]:focus { outline: none; border-color: var(--purple-primary); box-shadow: 0 0 0 3px rgba(217, 72, 95, .2); }
         .cd-modal .form-check-label { font-size: .8rem; color: var(--text-muted); }
         .cd-modal .form-check-input:checked { background-color: var(--purple-primary); border-color: var(--purple-primary); }
+        .cd-modal .btn[disabled] { opacity: .45; cursor: not-allowed; }
+        .cd-dl-file { display: flex; align-items: center; gap: .75rem; background: #111; border: 1px solid var(--border-color); border-radius: 12px; padding: .75rem .9rem; margin: .9rem 0; }
+        .cd-dl-file i { color: var(--purple-primary); font-size: 1.5rem; }
+        .cd-dl-file strong { display: block; color: var(--text-primary); font-size: .95rem; }
+        .cd-dl-file span { color: var(--text-muted); font-size: .8rem; word-break: break-all; }
         .cd-modal-msg { font-size: .85rem; min-height: 1.2rem; margin: .6rem 0; }
         .cd-modal-msg.err { color: #ff7a8c; }
         .cd-modal-ok { text-align: center; padding: .5rem 0 1rem; }
@@ -101,6 +106,23 @@
         .cd-image-box.cd-media i { font-size: 5rem; color: var(--purple-light); }
         .cd-image-box.cd-media video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
         .cd-image-box.cd-media span { letter-spacing: .15em; text-transform: uppercase; font-size: .8rem; color: var(--text-secondary); }
+
+        .cd-trust { margin-top: 1.25rem; border: 1px solid rgba(46, 166, 106, .45); border-radius: 14px; padding: 1.25rem 1.35rem;
+            background: linear-gradient(135deg, rgba(46, 166, 106, .12), #111 65%); }
+        .cd-trust-head { display: flex; gap: .85rem; align-items: center; margin-bottom: .5rem; }
+        .cd-trust-head i { font-size: 2rem; color: #2ea66a; }
+        .cd-trust-head h3 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+        .cd-trust-intro { color: var(--text-secondary); margin: 0 0 .9rem; }
+        .cd-trust ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
+        .cd-trust li { display: flex; gap: .65rem; color: var(--text-secondary); font-size: .95rem; line-height: 1.5; }
+        .cd-trust li i { color: #2ea66a; margin-top: .2rem; }
+        .cd-trust li strong { color: var(--text-primary); }
+        .cd-verify { border: 1px solid var(--border-color); border-radius: 10px; background: #0b0b0b; }
+        .cd-verify summary { cursor: pointer; padding: .65rem .9rem; font-weight: 600; font-size: .9rem; color: var(--text-primary); }
+        .cd-verify-body { padding: 0 .9rem .9rem; color: var(--text-muted); font-size: .85rem; }
+        .cd-verify-body code { display: block; word-break: break-all; background: #000; border: 1px solid var(--border-color); border-radius: 8px; padding: .5rem .7rem; margin: .4rem 0 .6rem; font-size: .78rem; color: var(--text-primary); }
+        .cd-verify-body .cd-copy { font-size: .8rem; padding: .25rem .7rem; }
+        .cd-free-note { display: block; font-size: .78rem; font-weight: 500; color: var(--text-muted); margin-top: .15rem; }
 
         .cd-pager { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; border-top: 1px solid var(--border-color); margin-top: 3rem; padding-top: 1.5rem; }
         @media (max-width: 575.98px) { .cd-pager .btn { width: 100%; } }
@@ -153,6 +175,8 @@
                     <div class="col-lg-8">
                         <div class="cd-image-box cd-media" id="cdMedia"></div>
 
+                        <div class="cd-trust" id="cdTrust" hidden></div>
+
                         <h2 class="cd-section-title">Sobre este script</h2>
                         <div id="cdAbout" class="cd-text"></div>
 
@@ -184,8 +208,9 @@
                                 <div><div class="cd-row-label">Precio</div><div class="cd-row-value price" id="cdPrice"></div></div></div>
 
                             <div class="cd-actions">
+                                <a id="cdDownload" class="btn btn-purple" href="#" download hidden><i class="bi bi-download me-2"></i>Descargar gratis</a>
                                 <button type="button" id="cdBuy" class="btn btn-purple"><i class="bi bi-bell me-2"></i>Avísame cuando salga</button>
-                                <a href="https://wa.link/yu2avl" class="btn btn-outline-purple" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2"></i>Resolver dudas</a>
+                                <a href="https://discord.gg/GEmQj5tdc" class="btn btn-outline-purple" target="_blank" rel="noopener"><i class="bi bi-discord me-2"></i>Resolver dudas</a>
                             </div>
                         </aside>
                     </div>
@@ -326,6 +351,32 @@
         </div>
     </div>
 
+    <div class="modal fade" id="downloadModal" tabindex="-1" aria-labelledby="downloadTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content cd-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title" id="downloadTitle"><i class="bi bi-shield-check me-2"></i>Antes de descargar</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="cd-modal-text mb-0">Vas a descargar un archivo de Artify Studios. Confirma que estás de acuerdo para continuar.</p>
+                    <div class="cd-dl-file">
+                        <i class="bi bi-file-earmark-arrow-down"></i>
+                        <div><strong id="downloadName"></strong><span id="downloadFile"></span></div>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="downloadConsent">
+                        <label class="form-check-label" for="downloadConsent">Estoy de acuerdo en descargar archivos de Artify Studios.</label>
+                    </div>
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="button" class="btn btn-outline-purple flex-fill" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-purple flex-fill" id="downloadAccept" disabled><i class="bi bi-download me-2"></i>Aceptar y descargar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="Script/script.js"></script>
 
@@ -343,6 +394,34 @@
     // ===== Datos de los scripts (edita aquí los textos) =====
     const WA = 'https://wa.link/yu2avl';
     const SCRIPTS = {
+        'reticula-pro': {
+            title: 'Artify Retícula Pro', software: 'Adobe Photoshop', badge: 'Disponible · Gratis', price: 'Gratis<span class="cd-free-note">Sin licencia · sin registro</span>',
+            icon: 'bi-grid-3x3-gap-fill',
+            logo: 'img/reticula-pro-logo.webp',
+            download: 'descargas/Artify_Reticula_Pro/Artify_Reticula_Pro.jsxbin',
+            tags: ['Script', 'Retículas', 'Zona segura'],
+            about: [
+                'Artify Retícula Pro es un script para Adobe Photoshop que crea retículas: guías nativas y/o una capa de líneas dentro de tu documento o de sus mesas de trabajo.',
+                'Ahora es totalmente gratis: no necesitas licencia ni clave. Lo descargas desde esta página y lo usas en todos tus proyectos, personales o comerciales.'
+            ],
+            learnTitle: 'Cómo instalarlo',
+            learn: [
+                ['Descarga el archivo', 'Pulsa «Descargar gratis» y guarda Artify_Reticula_Pro.jsxbin.'],
+                ['Ábrelo en Photoshop', 'Archivo > Scripts > Examinar… y elige el archivo.'],
+                ['Acepta «Instalar»', 'El script se copia solo a Archivo > Scripts. En Windows aparece una confirmación: basta con aceptarla.'],
+                ['Reinicia Photoshop', 'Desde ahora lo tienes a un clic en Archivo > Scripts > Artify Reticula Pro.']
+            ],
+            includes: [
+                ['bi-grid-3x3', 'Retículas para cada diseño', 'Presets de diseño editorial, web, móvil, publicidad, interfaces y carteles, y plantillas rápidas como tercios, 12 columnas o modular 6 × 8.'],
+                ['bi-phone', 'Redes sociales', 'Formatos de Instagram, TikTok, YouTube, Facebook, Twitch y Kick con su tamaño recomendado.'],
+                ['bi-bounding-box-circles', 'Zona segura', 'Marca lo que tapa la interfaz de cada plataforma para que tu diseño no se corte.'],
+                ['bi-layers', 'Guías y capa de líneas', 'Crea guías nativas y/o una capa «Reticula Artify» en tu documento o en sus mesas de trabajo.'],
+                ['bi-bookmark-star', 'Mis presets', 'Guarda tus propios ajustes; el script recuerda los últimos que usaste.'],
+                ['bi-shield-check', 'Funciona en local', 'Se ejecuta dentro de tu Photoshop, sin cuentas ni claves.']
+            ],
+            req: ['Adobe Photoshop para Windows o macOS.', 'Un documento abierto para generar la retícula.'],
+            spec: [['bi-box-seam', 'Versión', '1.1'], ['bi-check-circle', 'Estado', 'Disponible'], ['bi-translate', 'Idiomas', 'EN · ES · FR · PT · JA · ZH'], ['bi-key', 'Licencia', 'Ninguna · uso libre']]
+        },
         'surface-wrap': {
             title: 'Artify Surface Wrap', software: 'Autodesk Maya', badge: 'Próximamente', price: '$60.000 COP',
             logo: 'img/Artify_Surface_Wrap.png', icon: 'bi-bezier2', buy: WA,
@@ -364,7 +443,7 @@
                 ['bi-hourglass-split', 'Control total del proceso', 'Barra de progreso con botón Cancelar, registro de operaciones y Revert last para deshacer el último paso.'],
                 ['bi-translate', 'Cuatro idiomas', 'Interfaz en English, Español, Français y Português, con recorrido guiado y nombre de usuario.'],
                 ['bi-download', 'Instalación fácil', 'Se instala arrastrando el archivo al viewport de Maya y crea un botón en la shelf.'],
-                ['bi-shield-check', 'Funciona en local', 'No se conecta a internet ni envía datos.'],
+                ['bi-shield-check', 'Funciona en local', 'Se ejecuta dentro de tu Photoshop, sin cuentas ni claves.'],
                 ['bi-key-fill', 'Licencia por código', 'Cada licencia es un código de 10 dígitos y solo se puede instalar en un PC a la vez, no en varios.']
             ],
             req: ['Autodesk Maya 2022 o superior.', 'Python 3 con NumPy.'],
@@ -485,6 +564,54 @@
         $('cdSoftware').innerHTML = [c.software].concat(c.tags).map(t => `<span class="cd-tag">${t}</span>`).join('');
         $('cdSpec').innerHTML = c.spec.map(r => `<div class="cd-row"><div class="cd-row-icon"><i class="bi ${r[0]}"></i></div><div><div class="cd-row-label">${r[1]}</div><div class="cd-row-value">${r[2]}</div></div></div>`).join('');
         $('cdPrice').innerHTML = c.price;
+        if (c.download) {
+            const a = $('cdDownload');
+            a.href = c.download;
+            a.setAttribute('download', c.download.split('/').pop());
+            a.hidden = false;
+            $('cdBuy').hidden = true;
+
+            // Al pulsar "Descargar", primero se pide aceptar; la descarga empieza solo al confirmar
+            const fileName = c.download.split('/').pop();
+            const dlModal = bootstrap.Modal.getOrCreateInstance($('downloadModal'));
+            const consent = $('downloadConsent'), accept = $('downloadAccept');
+            consent.addEventListener('change', function () { accept.disabled = !consent.checked; });
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                consent.checked = false; accept.disabled = true;
+                $('downloadName').textContent = c.title;
+                $('downloadFile').textContent = fileName;
+                dlModal.show();
+            });
+            accept.addEventListener('click', function () {
+                if (!consent.checked) return;
+                const tmp = document.createElement('a');
+                tmp.href = c.download;
+                tmp.setAttribute('download', fileName);
+                document.body.appendChild(tmp);
+                tmp.click();
+                tmp.remove();
+                dlModal.hide();
+            });
+        }
+        if (c.trust) {
+            const t = c.trust;
+            $('cdTrust').innerHTML = `<div class="cd-trust-head"><i class="bi bi-patch-check-fill"></i><h3>${esc(t.title)}</h3></div>`
+                + `<p class="cd-trust-intro">${esc(t.intro)}</p>`
+                + '<ul>' + t.points.map(p => `<li><i class="bi bi-check-circle-fill"></i><div><strong>${esc(p[0])}.</strong> ${esc(p[1])}</div></li>`).join('') + '</ul>'
+                + `<details class="cd-verify"><summary><i class="bi bi-fingerprint me-2"></i>${esc(t.verifyTitle)}</summary>`
+                + `<div class="cd-verify-body"><p class="mb-1">${esc(t.verifyText)}</p><code id="cdHash">${esc(t.hash)}</code>`
+                + `<button type="button" class="btn btn-outline-purple cd-copy" id="cdCopyHash"><i class="bi bi-clipboard me-1"></i>Copiar huella</button>`
+                + `<p class="mt-2 mb-0">${esc(t.verifyHow)}</p></div></details>`;
+            $('cdTrust').hidden = false;
+            $('cdCopyHash').onclick = function () {
+                const b = this;
+                (navigator.clipboard ? navigator.clipboard.writeText(t.hash) : Promise.reject()).then(function () {
+                    b.innerHTML = '<i class="bi bi-check2 me-1"></i>Copiada';
+                    setTimeout(function () { b.innerHTML = '<i class="bi bi-clipboard me-1"></i>Copiar huella'; }, 1800);
+                }).catch(function () {});
+            };
+        }
         $('cdBuy').onclick = function () {
             const form = $('notifyForm');
             form.reset(); form.hidden = false; $('notifyOk').hidden = true;
