@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es" data-detail="1">
+<head>
+    <script src="Script/skeleton.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="description" content="Detalle de proyecto de Artify Studios.">
+    <title>Proyecto - Artify Studios</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts (Inter + Pacifico para acentuar palabras) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- CSS: el mismo de la página principal + el de proyectos -->
+    <link rel="stylesheet" href="Style/design.css">
+    <link rel="stylesheet" href="Style/proyectos.css">
+    <link rel="stylesheet" href="Style/proyecto-detalle.css">
+    <link rel="stylesheet" href="Style/proyecto-galeria.css">
+    <link rel="shortcut icon" href="img/Artify tudios.png" type="image/png">
+
+    <!-- Traducciones (se cargan ANTES de i18n.js) -->
+    <script src="Script/i18n-design.js"></script>
+    <script src="Script/i18n.js"></script>
+    <script src="Script/protect.js"></script>
+</head>
+<body data-page="project">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="art-brand" viewBox="0 0 400 260"><circle cx="200" cy="130" r="74" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3"/><circle cx="200" cy="130" r="46" fill="#fff" fill-opacity=".14"/><text x="200" y="146" text-anchor="middle" font-size="46" font-weight="700" fill="#fff" font-family="Inter, sans-serif">Aa</text><rect x="40" y="206" width="70" height="10" rx="5" fill="#fff" fill-opacity=".5"/><rect x="290" y="206" width="70" height="10" rx="5" fill="#fff" fill-opacity=".3"/></symbol>
+        <symbol id="art-video" viewBox="0 0 400 260"><circle cx="200" cy="106" r="46" fill="#fff" fill-opacity=".92"/><path d="M188 84 L222 106 L188 128 Z" fill="#8f1d2c"/><rect x="48" y="180" width="304" height="8" rx="4" fill="#fff" fill-opacity=".25"/><rect x="48" y="180" width="170" height="8" rx="4" fill="#fff"/><circle cx="218" cy="184" r="9" fill="#fff"/><rect x="48" y="206" width="60" height="14" rx="4" fill="#fff" fill-opacity=".4"/><rect x="118" y="206" width="110" height="14" rx="4" fill="#fff" fill-opacity=".25"/><rect x="238" y="206" width="80" height="14" rx="4" fill="#fff" fill-opacity=".4"/></symbol>
+        <symbol id="art-ads" viewBox="0 0 400 260"><rect x="60" y="40" width="280" height="150" rx="14" fill="#fff" fill-opacity=".92"/><rect x="84" y="64" width="150" height="18" rx="5" fill="#8f1d2c"/><rect x="84" y="94" width="200" height="9" rx="4" fill="#000" fill-opacity=".35"/><rect x="84" y="112" width="170" height="9" rx="4" fill="#000" fill-opacity=".25"/><rect x="84" y="140" width="84" height="28" rx="14" fill="#c94a5a"/><circle cx="290" cy="130" r="34" fill="#c94a5a" fill-opacity=".85"/><rect x="190" y="190" width="20" height="40" fill="#fff" fill-opacity=".5"/><rect x="150" y="226" width="100" height="8" rx="4" fill="#fff" fill-opacity=".4"/></symbol>
+        <symbol id="art-web" viewBox="0 0 400 260"><rect x="56" y="30" width="288" height="200" rx="14" fill="#0b0b0e" fill-opacity=".85" stroke="#fff" stroke-opacity=".4"/><circle cx="76" cy="50" r="4" fill="#fff" fill-opacity=".5"/><circle cx="90" cy="50" r="4" fill="#fff" fill-opacity=".5"/><circle cx="104" cy="50" r="4" fill="#fff" fill-opacity=".5"/><rect x="76" y="74" width="140" height="16" rx="4" fill="#fff"/><rect x="76" y="100" width="190" height="8" rx="4" fill="#fff" fill-opacity=".4"/><rect x="76" y="116" width="160" height="8" rx="4" fill="#fff" fill-opacity=".4"/><rect x="76" y="140" width="72" height="24" rx="12" fill="#c94a5a"/><rect x="76" y="178" width="60" height="38" rx="8" fill="#fff" fill-opacity=".16"/><rect x="146" y="178" width="60" height="38" rx="8" fill="#fff" fill-opacity=".16"/><rect x="216" y="178" width="60" height="38" rx="8" fill="#fff" fill-opacity=".16"/><rect x="284" y="74" width="46" height="90" rx="10" fill="#fff" fill-opacity=".14"/></symbol>
+        <symbol id="art-poster" viewBox="0 0 400 260"><rect x="130" y="18" width="140" height="224" rx="8" fill="#fff" fill-opacity=".95"/><circle cx="200" cy="96" r="42" fill="#c94a5a"/><circle cx="222" cy="84" r="28" fill="#8f1d2c" fill-opacity=".9"/><rect x="152" y="158" width="96" height="14" rx="4" fill="#000" fill-opacity=".8"/><rect x="152" y="180" width="70" height="8" rx="4" fill="#000" fill-opacity=".35"/><rect x="152" y="196" width="84" height="8" rx="4" fill="#000" fill-opacity=".25"/><rect x="60" y="60" width="52" height="140" rx="8" fill="#fff" fill-opacity=".22"/><rect x="288" y="60" width="52" height="140" rx="8" fill="#fff" fill-opacity=".22"/></symbol>
+        <symbol id="art-flyer" viewBox="0 0 400 260"><path d="M60 50 L150 36 L150 226 L60 212 Z" fill="#fff" fill-opacity=".45"/><path d="M150 36 L250 50 L250 212 L150 226 Z" fill="#fff"/><path d="M250 50 L340 36 L340 226 L250 212 Z" fill="#fff" fill-opacity=".45"/><circle cx="200" cy="100" r="22" fill="#c94a5a"/><rect x="172" y="140" width="56" height="9" rx="4" fill="#000" fill-opacity=".7"/><rect x="176" y="158" width="48" height="7" rx="3" fill="#000" fill-opacity=".3"/><rect x="176" y="172" width="40" height="7" rx="3" fill="#000" fill-opacity=".3"/></symbol>
+        <symbol id="art-game" viewBox="0 0 400 260"><rect x="70" y="86" width="260" height="104" rx="52" fill="#fff" fill-opacity=".92"/><rect x="110" y="118" width="14" height="40" rx="4" fill="#8f1d2c"/><rect x="97" y="131" width="40" height="14" rx="4" fill="#8f1d2c"/><circle cx="268" cy="128" r="11" fill="#c94a5a"/><circle cx="296" cy="146" r="11" fill="#8f1d2c"/><circle cx="240" cy="146" r="11" fill="#8f1d2c" fill-opacity=".5"/><rect x="170" y="130" width="60" height="10" rx="5" fill="#000" fill-opacity=".18"/><rect x="60" y="30" width="22" height="22" fill="#fff" fill-opacity=".4"/><rect x="318" y="206" width="22" height="22" fill="#fff" fill-opacity=".3"/><rect x="92" y="212" width="14" height="14" fill="#fff" fill-opacity=".3"/></symbol>
+    </svg>
+    <!-- ===================== HEADER ===================== -->
+    <nav class="navbar navbar-expand-lg sticky-top nav-modern" data-bs-theme="dark">
+        <div class="container nav-pill">
+            <a class="navbar-brand d-flex align-items-center" href="diseño_visual.html" data-home="">
+                <img src="img/Artify Studios blanco.png" alt="Artify Studios">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="diseño_visual.html#about" data-home="#about">Sobre Mí</a></li>
+                    <li class="nav-item"><a class="nav-link" data-link="projects" href="proyectos-diseno.html" aria-current="page">Proyectos</a></li>
+                    <!-- Los enlaces con data-link se configuran en Script/design.js (objeto LINKS) -->
+                    <li class="nav-item"><a class="nav-link" data-link="basics" href="cursos.html">Artify Basics</a></li>
+                    <li class="nav-item"><a class="nav-link" data-link="development" href="artify-development.html">Artify Development</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Artista 3D</a></li>
+                </ul>
+                <a class="nav-cta" href="diseño_visual.html#contact" data-home="#contact">Contacto <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div id="pdRoot"></div>
+
+<!-- ===================== LLAMADA A LA ACCIÓN ===================== -->
+    <section class="cta-band">
+        <div class="container">
+            <div class="cta-card rv">
+                <h2>¿Tienes un proyecto <span class="accent">en mente?</span></h2>
+                <p>En Artify Studios, convertimos conceptos en piezas visuales que se sienten únicas.</p>
+                <a href="diseño_visual.html#contact" data-home="#contact" class="btn-solid">Solicitar Cotización <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4 g-lg-5">
+                <div class="col-lg-5 col-md-12">
+                    <a class="navbar-brand footer-logo" href="diseño_visual.html" data-home=""><img src="img/Artify Studios blanco.png" alt="Artify Studios"></a>
+                    <p class="footer-text">Creando piezas visuales con intención, criterio estético y visión estratégica. Especialistas en identidad de marca, diseño gráfico y motion graphics.</p>
+                    <h6 class="footer-h">Síguenos</h6>
+                    <div class="social">
+                        <a href="https://wa.link/8tp6lm" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/juancitow_/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://discord.gg/U8vkHZRyqS" aria-label="Discord"><i class="bi bi-discord"></i></a>
+                        <a href="https://www.youtube.com/@ArtifyStudiosInc" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="https://www.artstation.com/juancit0w" aria-label="ArtStation"><i class="bi bi-palette"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <h5 class="footer-h">Navegación</h5>
+                    <ul class="footer-links">
+                        <li><a href="diseño_visual.html" data-home="">Inicio</a></li>
+                        <li><a href="diseño_visual.html#about" data-home="#about">Sobre Mí</a></li>
+                        <li><a href="proyectos-diseno.html" data-link="projects">Proyectos</a></li>
+                        <li><a href="#basics" data-link="basics">Artify Basics</a></li>
+                        <li><a href="#development" data-link="development">Artify Development</a></li>
+                        <li><a href="diseño_visual.html#contact" data-home="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-6">
+                    <h5 class="footer-h">Servicios</h5>
+                    <ul class="footer-links">
+                        <li><a href="proyectos-identidad.html" data-cat-link="brand">Identidad de marca</a></li>
+                        <li><a href="proyectos-publicidad.html" data-cat-link="ads">Diseño gráfico</a></li>
+                        <li><a href="proyectos-video.html" data-cat-link="video">Motion graphics</a></li>
+                        <li><a href="proyectos-web.html" data-cat-link="web">Diseño web y UI</a></li>
+                        <li><a href="proyectos-posters.html" data-cat-link="posters">Ilustración digital</a></li>
+                        <li><a href="mailto:byartifycol@gmail.com">Consultoría</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+                <p>&copy; 2026 Artify Studios. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="politicaprivacidad.html">Política de Privacidad</a>
+                    <a href="terminos-de-uso.html">Términos de Uso</a>
+                    <a href="cookies.html">Cookies</a>
+                    <a href="aviso-legal.html">Aviso Legal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Ventana con más información del proyecto -->
+    <div class="pm" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+        <div class="pm-card">
+            <button type="button" class="pm-close" id="pmClose" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+            <div class="pm-cover" id="pmCover"></div>
+            <div class="pm-body">
+                <span class="proj-cat" id="pmCat"></span>
+                <h3 id="pmTitle"></h3>
+                <p class="pm-desc" id="pmDesc"></p>
+                <h4 class="mini-title">Qué incluye</h4>
+                <ul class="pm-chips">
+                        <li>Logotipo</li>
+                        <li>Paleta de color</li>
+                        <li>Tipografía</li>
+                        <li>Manual de marca</li>
+                </ul>
+                <div class="pm-actions">
+                    <!-- Se muestra solo si pones un enlace en PROJECT_LINKS (Script/design.js) -->
+                    <a href="#" class="btn-solid" id="pmFull" hidden target="_blank" rel="noopener">Ver proyecto completo <i class="bi bi-arrow-up-right"></i></a>
+                    <a href="diseño_visual.html#contact" data-home="#contact" class="btn-ghost">Solicitar algo similar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         GALERÍAS DE PROYECTOS
+         Cada <template data-gallery="ID"> corresponde a un proyecto (el mismo id
+         que usa el enlace: proyecto-detalle.html?id=brand-1).
+
+         PARA AGREGAR UNA IMAGEN: copia una línea <img> y cambia src y alt
+           · src = ruta de la imagen    · alt = texto que se ve al ampliarla
+         PARA CAMBIAR EL ORDEN: mueve las líneas.   PARA QUITAR UNA: bórrala.
+         PARA UN PROYECTO NUEVO: copia un <template> completo y cambia el id.
+         (Si un proyecto no tiene <template>, la galería no aparece.)
+         ===================================================================== -->
+
+    <!-- Café El Bosque -->
+    <template data-gallery="brand-1">
+        <img src="img/Proyectos/brand-1/06-propositos.webp" alt="Propósito de marca">
+        <img src="img/Proyectos/brand-1/01-identidad-verbal.webp" alt="Identidad verbal">
+        <img src="img/Proyectos/brand-1/02-simbolo-y-reticula.webp" alt="Símbolo y retícula">
+        <img src="img/Proyectos/brand-1/03-paleta-de-color.webp" alt="Paleta de color">
+        <img src="img/Proyectos/brand-1/04-tipografia.webp" alt="Tipografía del logotipo">
+        <img src="img/Proyectos/brand-1/05-sistema-visual.webp" alt="Sistema visual">
+    </template>
+
+    <!-- INFUCIO -->
+    <template data-gallery="brand-2">
+        <img src="img/Proyectos/brand-2/01-paleta-de-marca.webp" alt="Paleta de marca">
+        <img src="img/Proyectos/brand-2/02-paleta-de-servicios.webp" alt="Paleta de servicios">
+        <img src="img/Proyectos/brand-2/03-tipografia-primaria.webp" alt="Tipografía primaria: DreamAvenue">
+        <img src="img/Proyectos/brand-2/04-tipografia-secundaria.webp" alt="Tipografía secundaria: Raleway">
+        <img src="img/Proyectos/brand-2/05-papeleria.webp" alt="Papelería">
+        <img src="img/Proyectos/brand-2/06-tarjetas.webp" alt="Tarjetas de presentación">
+        <img src="img/Proyectos/brand-2/07-bolsa.webp" alt="Bolsa de papel">
+        <img src="img/Proyectos/brand-2/08-firma-de-correo.webp" alt="Firma de correo">
+        <img src="img/Proyectos/brand-2/09-valla.webp" alt="Valla publicitaria">
+        <img src="img/Proyectos/brand-2/10-letrero.webp" alt="Letrero de fachada">
+        <img src="img/Proyectos/brand-2/11-vaso-termico.webp" alt="Vaso térmico">
+        <img src="img/Proyectos/brand-2/12-camisa.webp" alt="Camisa con logotipo">
+    </template>
+
+    <!-- LAESCO -->
+    <template data-gallery="brand-3">
+        <img src="img/Proyectos/brand-3/01-logotipo-y-versiones.webp" alt="Logotipo y versiones">
+        <img src="img/Proyectos/brand-3/02-aplicaciones-y-tipografia.webp" alt="Aplicaciones y tipografía">
+        <img src="img/Proyectos/brand-3/03-paleta-principal.webp" alt="Paleta principal">
+        <img src="img/Proyectos/brand-3/04-versiones-de-color.webp" alt="Versiones de color">
+        <img src="img/Proyectos/brand-3/05-paleta-secundaria.webp" alt="Paleta secundaria">
+        <img src="img/Proyectos/brand-3/06-versiones-secundarias.webp" alt="Versiones en colores secundarios">
+        <img src="img/Proyectos/brand-3/07-papeleria.webp" alt="Papelería">
+        <img src="img/Proyectos/brand-3/08-logotipo-en-tono-suave.webp" alt="Logotipo en tono suave">
+    </template>
+
+    <script src="Script/proyecto-detalle.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS (el mismo de la página principal) -->
+    <script src="Script/design.js"></script>
+</body>
+</html>

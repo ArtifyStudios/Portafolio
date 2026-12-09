@@ -103,10 +103,10 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link" href="#about">Sobre Mí</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonios</a></li>
                     <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
                     <li class="nav-item"><a class="nav-link" href="cursos.html">Artify Basics</a></li>
                     <li class="nav-item"><a class="nav-link" href="artify-development.html">Artify Development</a></li>
+                    <li class="nav-item"><a class="nav-link" href="diseño_visual.html">Diseñador visual</a></li>
                 </ul>
                 <a class="nav-cta" href="#contact">Contacto <i class="bi bi-arrow-up-right"></i></a>
             </div>
@@ -509,14 +509,19 @@
                         </div>
                     </div>
                     
-                    <a href="Docs/Hoja de vida - Juan Esteban Piedrahita - Español.pdf" download="CV_Juan_Esteban_Piedrahita.pdf" class="btn btn-outline-purple mt-3">
-                        <i class="bi bi-download me-2"></i>
-                        Descargar CV
+                    <a href="Docs/Hoja de vida - Juan Esteban Piedrahita - Español.pdf" data-pdf-viewer data-title="Hoja de vida" class="btn btn-outline-purple mt-3 me-2">
+                        <i class="bi bi-eye me-2"></i>
+                        Ver CV
                     </a>
 
-                    <a href="Docs/PIEDRAHITA PEREZ  JUAN ESTEBAN.pdf" download="Certificado_B2_Juan_Esteban_Piedrahita.pdf" class="btn btn-outline-purple mt-3">
-                        <i class="bi bi-download me-2"></i>
-                        Descargar Certificado B2
+                    <a href="Docs/PIEDRAHITA PEREZ  JUAN ESTEBAN.pdf" data-pdf-viewer data-title="Certificado B2" class="btn btn-outline-purple mt-3 me-2">
+                        <i class="bi bi-eye me-2"></i>
+                        Ver Certificado B2
+                    </a>
+
+                    <a href="Docs/Juan esteban Piedrahita SPAI Certificate_page-0001.jpg" data-pdf-viewer data-title="Certificado Sony Pictures Animation" class="btn btn-outline-purple mt-3 me-2">
+                        <i class="bi bi-eye me-2"></i>
+                        Ver Certificado Sony Pictures Animation
                     </a>
                 </div>
             </div>
@@ -527,377 +532,84 @@
     <!-- Skills Section -->
 <section id="skills" class="skills-section py-5">
     <div class="container">
-        <!-- Section Header -->
         <div class="text-center mb-5">
             <span class="badge bg-outline-purple mb-3">Habilidades</span>
-            <h2 class="display-5 fw-bold">Experiencia & Competencias</h2>
-            <p class="lead text-muted mx-auto" style="max-width: 700px;">
-                Más de 2 años perfeccionando el arte del 3D. Dominio completo del pipeline 
-                de producción desde el concepto hasta la renderización final.
+            <h2 class="display-5 fw-bold">Programas que domino</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 520px;">
+                Pipeline 3D completo, del concepto al render final.
             </p>
         </div>
 
-        <!-- Skills Overview Stats -->
-        <div class="skills-overview mb-5">
-            <div class="row g-4">
-                <div class="col-lg-3 col-md-6">
-                    <div class="overview-card">
-                        <div class="overview-icon">
-                            <i class="bi bi-calendar-check"></i>
-                        </div>
-                        <div class="overview-content">
-                            <div class="overview-number">+2</div>
-                            <div class="overview-label">Años de Experiencia</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="overview-card">
-                        <div class="overview-icon">
-                            <i class="bi bi-tools"></i>
-                        </div>
-                        <div class="overview-content">
-                            <div class="overview-number">+10</div>
-                            <div class="overview-label">Software Dominados</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="overview-card">
-                        <div class="overview-icon">
-                            <i class="bi bi-award"></i>
-                        </div>
-                        <div class="overview-content">
-                            <div class="overview-number">12</div>
-                            <div class="overview-label">Certificaciones</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="overview-card">
-                        <div class="overview-icon">
-                            <i class="bi bi-lightning-charge"></i>
-                        </div>
-                        <div class="overview-content">
-                            <div class="overview-number">+50</div>
-                            <div class="overview-label">Proyectos Completados</div>
-                        </div>
-                    </div>
-                </div>
+        <div class="sw-tiles">
+            <div class="sw-tile">
+                <img src="img/Logos programas/logo-maya.png" alt="Maya">
+                <h3>Autodesk Maya</h3>
+                <p>Modelado y animación</p>
+            </div>
+            <div class="sw-tile">
+                <img src="img/Logos programas/logo-blender.png" alt="Blender">
+                <h3>Blender</h3>
+                <p>Rigging y VFX</p>
+            </div>
+            <div class="sw-tile">
+                <img src="img/Logos programas/logo-substances.png" alt="Substance Painter">
+                <h3>Substance Painter</h3>
+                <p>Texturizado</p>
+            </div>
+            <div class="sw-tile">
+                <img src="img/Logos programas/logo-Zbrush.png" alt="ZBrush">
+                <h3>ZBrush</h3>
+                <p>Esculpido</p>
+            </div>
+            <div class="sw-tile">
+                <img src="img/Logos programas/logo-davinci.png" alt="DaVinci Resolve">
+                <h3>DaVinci Resolve</h3>
+                <p>Edición y color</p>
+            </div>
+            <div class="sw-tile">
+                <img src="img/Logos programas/logo-spark-ar.png" alt="Spark AR">
+                <h3>Spark AR</h3>
+                <p>Realidad aumentada</p>
             </div>
         </div>
 
-        <!-- Main Skills Content -->
-        <div class="row g-5">
-            <!-- Technical Skills -->
-            <div class="col-lg-6">
-                <div class="skills-category">
-                    <div class="category-header">
-                        <div class="category-icon">
-                            <i class="bi bi-cpu"></i>
-                        </div>
-                        <div class="category-info">
-                            <h3>Habilidades Técnicas</h3>
-                            <p>Software y herramientas de producción 3D</p>
-                        </div>
-                    </div>
-                    
-                    <div class="skills-list">
-                        <div class="skill-item" data-skill="95">
-                            <div class="skill-header">
-                                <div class="skill-info">
-                                    <img src="img/Logos programas/logo-maya.png" alt="Maya" class="skill-logo">
-                                    <div class="skill-details">
-                                        <h5>Autodesk Maya</h5>
-                                        <span class="skill-years">3 años de experiencia</span>
-                                    </div>
-                                </div>
-                                <div class="skill-percentage">90%</div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90"></div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Modelado</span>
-                                <span class="skill-tag">Animación</span>
-                                <span class="skill-tag">Renderizado</span>
-                                <span class="skill-tag">VFX</span>
-                            </div>
-                        </div>
+        <p class="sw-also">
+            <span>También manejo</span>
+            Photoshop · Illustrator · After&nbsp;Effects · Premiere&nbsp;Pro · Lightroom · Audition · Figma · Nuke · Unity · Unreal&nbsp;Engine
+        </p>
+        
+    </div>
+</section>
 
-                        <div class="skill-item" data-skill="90">
-                            <div class="skill-header">
-                                <div class="skill-info">
-                                    <img src="img/Logos programas/logo-blender.png" alt="Blender" class="skill-logo">
-                                    <div class="skill-details">
-                                        <h5>Blender</h5>
-                                        <span class="skill-years">1 año de experiencia</span>
-                                    </div>
-                                </div>
-                                <div class="skill-percentage">85%</div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85"></div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Rigging</span>
-                                <span class="skill-tag">Animación</span>
-                                <span class="skill-tag">VFX</span>
-                                <span class="skill-tag">Grease Pencil</span>
-                            </div>
-                        </div>
 
-                        <div class="skill-item" data-skill="85">
-                            <div class="skill-header">
-                                <div class="skill-info">
-                                    <img src="img/Logos programas/logo-davinci.png" alt="Davinci" class="skill-logo">
-                                    <div class="skill-details">
-                                        <h5>Davinci Resolve</h5>
-                                        <span class="skill-years">1 año de experiencia</span>
-                                    </div>
-                                </div>
-                                <div class="skill-percentage">80%</div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80"></div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Etalonaje</span>
-                                <span class="skill-tag">Edición profesional de video</span>
-                                <span class="skill-tag">Integración 3D</span>
-                                <span class="skill-tag">Colorimetria</span>
-                                <span class="skill-tag">Exportación</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-item" data-skill="88">
-                            <div class="skill-header">
-                                <div class="skill-info">
-                                    <img src="img/Logos programas/logo-Zbrush.png" alt="ZBrush" class="skill-logo">
-                                    <div class="skill-details">
-                                        <h5>ZBrush</h5>
-                                        <span class="skill-years">1 año de experiencia</span>
-                                    </div>
-                                </div>
-                                <div class="skill-percentage">70%</div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="70"></div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Esculpido</span>
-                                <span class="skill-tag">Detalle</span>
-                                <span class="skill-tag">Interación entre programas</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-item" data-skill="92">
-                            <div class="skill-header">
-                                <div class="skill-info">
-                                    <img src="img/Logos programas/logo-substances.png" alt="Substance Painter" class="skill-logo">
-                                    <div class="skill-details">
-                                        <h5>Substance Painter</h5>
-                                        <span class="skill-years">2 años de experiencia</span>
-                                    </div>
-                                </div>
-                                <div class="skill-percentage">90%</div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90"></div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Texturizado</span>
-                                <span class="skill-tag">Materiales</span>
-                                <span class="skill-tag">Mapas</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-item" data-skill="80">
-                            <div class="skill-header">
-                                <div class="skill-info">
-                                    <img src="img/Logos programas/logo-spark-ar.png" alt="Spark AR" class="skill-logo">
-                                    <div class="skill-details">
-                                        <h5>Spark AR</h5>
-                                        <span class="skill-years">3 años de experiencia</span>
-                                    </div>
-                                </div>
-                                <div class="skill-percentage">85%</div>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85"></div>
-                            </div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Filtros para instagram</span>
-                                <span class="skill-tag">AR-VR</span>
-                                <span class="skill-tag">Inmersión</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Creative Skills -->
-            <div class="col-lg-6">
-                <div class="skills-category">
-                    <div class="category-header">
-                        <div class="category-icon">
-                            <i class="bi bi-palette"></i>
-                        </div>
-                        <div class="category-info">
-                            <h3>Habilidades Creativas</h3>
-                            <p>Especialidades artísticas y de diseño</p>
-                        </div>
-                    </div>
-                    
-                    <div class="creative-skills-grid">
-                        <div class="creative-skill-card">
-                            <div class="creative-skill-icon">
-                                <i class="bi bi-box"></i>
-                            </div>
-                            <h5>Modelado 3D</h5>
-                            <div class="skill-level">
-                                <div class="level-indicator expert"></div>
-                                <span>Experto</span>
-                            </div>
-                            <p>Hard surface, Modelado organico & Retopologia.</p>
-                            <div class="skill-projects">120+ proyectos</div>
-                        </div>
-
-                        <div class="creative-skill-card">
-                            <div class="creative-skill-icon">
-                                <i class="bi bi-brush"></i>
-                            </div>
-                            <h5>Texturizado</h5>
-                            <div class="skill-level">
-                                <div class="level-indicator advanced"></div>
-                                <span>Avanzado</span>
-                            </div>
-                            <p>Materiales PBR, Texturas procedurales, Mapas & UV's.</p>
-                            <div class="skill-projects">95+ proyectos</div>
-                        </div>
-
-                        <div class="creative-skill-card">
-                            <div class="creative-skill-icon">
-                                <i class="bi bi-play-circle"></i>
-                            </div>
-                            <h5>Animación</h5>
-                            <div class="skill-level">
-                                <div class="level-indicator intermediate"></div>
-                                <span>Intermedio</span>
-                            </div>
-                            <p>Rigging de personaje, Skinning, cámaras & motion graphics.</p>
-                            <div class="skill-projects">60+ proyectos</div>
-                        </div>
-
-                        <div class="creative-skill-card">
-                            <div class="creative-skill-icon">
-                                <i class="bi bi-lightbulb"></i>
-                            </div>
-                            <h5>Iluminación</h5>
-                            <div class="skill-level">
-                                <div class="level-indicator expert"></div>
-                                <span>Experto</span>
-                            </div>
-                            <p>Luces de estudio, HDRI, Iluminación global, difusores & luces fotolumetricas.</p>
-                            <div class="skill-projects">110+ proyectos</div>
-                        </div>
-
-                        <div class="creative-skill-card">
-                            <div class="creative-skill-icon">
-                                <i class="bi bi-camera"></i>
-                            </div>
-                            <h5>Renderizado</h5>
-                            <div class="skill-level">
-                                <div class="level-indicator expert"></div>
-                                <span>Experto</span>
-                            </div>
-                            <p>Arnold, V-Ray, EEVEE & Cycles.</p>
-                            <div class="skill-projects">150+ proyectos</div>
-                        </div>
-
-                        <div class="creative-skill-card">
-                            <div class="creative-skill-icon">
-                                <i class="bi bi-magic"></i>
-                            </div>
-                            <h5>VFX</h5>
-                            <div class="skill-level">
-                                <div class="level-indicator advanced"></div>
-                                <span>Avanzado</span>
-                            </div>
-                            <p>Sistemas de particulas, simulaciones & nodos de geometria.</p>
-                            <div class="skill-projects">40+ proyectos</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Video inspiracional · Héctor Gallego -->
+<section id="inspiration" class="inspiration-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-outline-purple mb-3">Inspiración</span>
+            <h2 class="display-5 fw-bold">Un mensaje para todos los artistas</h2>
+            <p class="lead text-muted mx-auto" style="max-width: 560px;">
+                Un video creado por Héctor Gallego, artista senior de VFX, pensado para inspirar a quienes crean.
+            </p>
         </div>
 
-        <!-- Certifications -->
-        <div class="certifications-section mt-5">
-            <div class="text-center mb-4">
-                <h3 class="fw-bold">Certificaciones & Logros</h3>
-                <p class="text-muted">Reconocimientos oficiales y formación continua</p>
+        <div class="inspo-wrap">
+            <div class="inspo-player" id="inspoPlayer">
+                <!-- SUBE TU VIDEO como: video/hector-gallego.mp4  (opcional: portada en img/hector-gallego-poster.jpg) -->
+                <video id="inspoVideo" controls playsinline preload="metadata" poster="img/hector-gallego-poster.jpg">
+                    <source src="video/parajuan.mp4" type="video/mp4">
+                    Tu navegador no puede reproducir este video.
+                </video>
+                <div class="inspo-soon" id="inspoSoon" hidden>
+                    <i class="bi bi-play-circle"></i>
+                    <span>Video próximamente</span>
+                </div>
             </div>
-            
-            <div class="certifications-grid">
-                <div class="certification-item">
-                    <div class="cert-badge">
-                        <i class="bi bi-award-fill"></i>
-                    </div>
-                    <div class="cert-info">
-                        <h5>Certificado B2+ En ingles</h5>
-                        <p>University Of Cambridge</p>
-                    </div>
-                </div>
-
-                <div class="certification-item">
-                    <div class="cert-badge">
-                        <i class="bi bi-trophy-fill"></i>
-                    </div>
-                    <div class="cert-info">
-                        <h5>Certificado Photoshop avanzado</h5>
-                        <p>Edutin Academy - Estados Unidos</p>
-                    </div>
-                </div>
-
-                <div class="certification-item">
-                    <div class="cert-badge">
-                        <i class="bi bi-star-fill"></i>
-                    </div>
-                    <div class="cert-info">
-                        <h5>Certificado profesional de texturizado en substance</h5>
-                        <p>Udemy - University</p>
-                    </div>
-                </div>
-
-                <div class="certification-item">
-                    <div class="cert-badge">
-                        <i class="bi bi-gem"></i>
-                    </div>
-                    <div class="cert-info">
-                        <h5>Certificado en Composición 3D con Nuke</h5>
-                        <p>Pixologic - 2024</p>
-                    </div>
-                </div>
-
-                <div class="certification-item">
-                    <div class="cert-badge">
-                        <i class="bi bi-lightning-fill"></i>
-                    </div>
-                    <div class="cert-info">
-                        <h5>Certificado Partner Xencelabs </h5>
-                        <p>Xencelabs - 2025</p>
-                    </div>
-                </div>
-
-                <div class="certification-item">
-                    <div class="cert-badge">
-                        <i class="bi bi-patch-check-fill"></i>
-                    </div>
-                    <div class="cert-info">
-                        <h5>Certificado en composiciones de video en 3D con Geometry Nodes</h5>
-                        <p>AuraProds - 2025</p>
-                    </div>
+            <div class="inspo-caption">
+                <i class="bi bi-stars"></i>
+                <div>
+                    <strong>Héctor Gallego</strong>
+                    <span>Artista senior VFX</span>
                 </div>
             </div>
         </div>
@@ -1129,52 +841,6 @@
                 </div>
             </div>
         </div>
-        
-        <!-- Project Process -->
-        <div class="project-process mt-5">
-            <h3 class="text-center mb-4">Proceso de Creación</h3>
-            
-            <div class="process-timeline">
-                <div class="row">
-                    <div class="col-md-3">
-                        <div class="process-step">
-                            <div class="process-icon">
-                                <i class="bi bi-pencil-square"></i>
-                            </div>
-                            <h5>Concepto</h5>
-                            <p>Bocetos iniciales y diseño de conceptos basados en el guión y la dirección artística.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="process-step">
-                            <div class="process-icon">
-                                <i class="bi bi-box"></i>
-                            </div>
-                            <h5>Modelado</h5>
-                            <p>Creación de modelos 3D de alta resolución con topología optimizada para animación.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="process-step">
-                            <div class="process-icon">
-                                <i class="bi bi-palette"></i>
-                            </div>
-                            <h5>Texturizado</h5>
-                            <p>Aplicación de texturas PBR detalladas y mapas de desplazamiento para mayor realismo.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="process-step">
-                            <div class="process-icon">
-                                <i class="bi bi-camera-reels"></i>
-                            </div>
-                            <h5>Integración</h5>
-                            <p>Preparación final para VFX e integración con el pipeline de producción cinematográfica.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
     
     <!-- Image Modal for Zoom -->
@@ -1251,161 +917,35 @@
     </div>
 </section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="py-5">
-        <div class="container">
+    <!-- Testimonials Section (renderizada por Script/script.js desde el arreglo TESTIMONIALS) -->
+    <section id="testimonials" class="py-5 tm-section">
+        <div class="tm-glow tm-glow--a"></div>
+        <div class="tm-glow tm-glow--b"></div>
+
+        <div class="container position-relative">
             <div class="text-center mb-5">
-                <span class="badge bg-outline-purple mb-3">Testimonios</span>
-                <h2 class="display-5 fw-bold">Lo que dicen mis clientes</h2>
+                <span class="badge bg-outline-purple mb-3 tm-reveal" style="--d:0s">Testimonios</span>
+                <h2 class="display-5 fw-bold tm-reveal" style="--d:.1s">Lo que dicen mis clientes</h2>
+                <p class="lead text-muted mt-3 tm-reveal" style="--d:.2s">Marcas y proyectos que cobraron vida con Artify Studios.</p>
             </div>
-            
-            <div class="row">
-                <div class="col-lg-4 mb-4">
-                    <div class="card h-100 shadow-sm">
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                            </div>
-                            <p class="text-muted mb-4">
-                                "Mucha creatividad y seriedad en la entrega de sus trabajos. Si quieres darle una excelente imagen corporativa a tu organización, recomiendo a Artify."
-                            </p>
-                            <div class="d-flex align-items-center">
-                                <div class="avatar me-3">MV</div>
-                                <div>
-                                    <h6 class="mb-0">Marcela Villamil Torres</h6>
-                                    <small class="text-muted">Administradora de empresas.</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-lg-4 mb-4">
-                    <div class="card h-100 shadow-sm">
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                            </div>
-                            <p class="text-muted mb-4">
-                                "Me impresionó el nivel de profesionalismo y creatividad del equipo. Desde el primer contacto mostraron empatía, organización y dominio técnico. El resultado final superó nuestras expectativas y fue clave para lanzar nuestra marca al mercado."
-                            </p>
-                            <div class="d-flex align-items-center">
-                                <div class="avatar me-3">IC</div>
-                                <div>
-                                    <h6 class="mb-0">Isabel Cortés Medina</h6>
-                                    <small class="text-muted">Consultora en marketing digital.</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="col-lg-4 mb-4">
-                    <div class="card h-100 shadow-sm">
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                            </div>
-                            <p class="text-muted mb-4">
-                                "It is a great company, produces good logos and performs a very effective accompaniment. This company not only designs logos, also produce a great high quality brand design, also have other services just like photo montages and a very good 3D design, i recommend this company because helps me to start with my new company"
-                            </p>
-                            <div class="d-flex align-items-center">
-                                <div class="avatar me-3">NB</div>
-                                <div>
-                                    <h6 class="mb-0">Nicolas Barbosa Santana</h6>
-                                    <small class="text-muted">Contador</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <div class="tm-stats tm-reveal" style="--d:.3s">
+                <div class="tm-stat">
+                    <span class="tm-stat__num" id="tmStatAvg" data-count="5" data-decimals="1">0</span>
+                    <span class="tm-stat__label">Calificación promedio</span>
                 </div>
-
-                <div class="col-lg-4 mb-4">
-                    <div class="card h-100 shadow-sm">
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                            </div>
-                            <p class="text-muted mb-4">
-                                "Artify Studios no solo cumplió con lo prometido, sino que también aportó ideas valiosas que mejoraron mucho nuestro proyecto. El resultado en 3D fue espectacular, con una calidad visual que realmente marca la diferencia."
-                            </p>
-                            <div class="d-flex align-items-center">
-                                <div class="avatar me-3">DH</div>
-                                <div>
-                                    <h6 class="mb-0">David Herrera Suárez</h6>
-                                    <small class="text-muted">Arquitecto, Vértice Constructora.</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="tm-stat">
+                    <span class="tm-stat__num" id="tmStatRec" data-count="100" data-suffix="%">0</span>
+                    <span class="tm-stat__label">Recomendarían Artify</span>
                 </div>
-
-                <div class="col-lg-4 mb-4">
-                    <div class="card h-100 shadow-sm">
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                            </div>
-                            <p class="text-muted mb-4">
-                                "El nivel de detalle en cada escena animada fue impresionante. Nos entregaron exactamente lo que queríamos, incluso antes del plazo acordado. Altamente recomendados para proyectos que requieren alto nivel técnico y estético."
-                            </p>
-                            <div class="d-flex align-items-center">
-                                <div class="avatar me-3">NR</div>
-                                <div>
-                                    <h6 class="mb-0">Natalia Rincón Álvarez</h6>
-                                    <small class="text-muted">Directora Creativa, Hello Games.</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-lg-4 mb-4">
-                    <div class="card h-100 shadow-sm">
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                            </div>
-                            <p class="text-muted mb-4">
-                                "La capacidad de Artify Studios para convertir ideas abstractas en visualizaciones concretas es asombrosa.
-                                Su trabajo fue fundamental para que nuestro proyecto obtuviera visión 3D."
-                            </p>
-                            <div class="d-flex align-items-center">
-                                <div class="avatar me-3">LG</div>
-                                <div>
-                                    <h6 class="mb-0">Laura Gómez</h6>
-                                    <small class="text-muted">Arquitecta, Espacios Futuros</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="tm-stat">
+                    <span class="tm-stat__num" data-count="3">0</span>
+                    <span class="tm-stat__label">Áreas: branding, 3D y animación</span>
                 </div>
             </div>
         </div>
+
+        <div class="tm-marquee tm-reveal" id="tmMarquee" style="--d:.45s" aria-label="Opiniones de clientes"></div>
     </section>
 
 <!-- Clients Section with Perfect Infinite Animation -->
@@ -1417,180 +957,61 @@
             <p class="lead text-muted">Colaboraciones exitosas con marcas reconocidas a nivel nacional e internacional.</p>
         </div>
         
-        <!-- Clients Carousel Container -->
-        <div class="clients-carousel-wrapper">
-            <div class="clients-carousel">
-                <!-- First complete set -->
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Xencelabs.png" alt="Xencelabs">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Trend Store.png" alt="Trend Store">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Comfenalco Quindio.png" alt="Comfenalco Quindio">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Coffe Forest.png" alt="Coffe Forest">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Blossom.png" alt="Blossom">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/home studios.png" alt="Home Studios">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/special forces.png" alt="Special Forces">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <img src="img/wattpad.png" alt="Wattpad">
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Spark AR.png" alt="Spark AR">
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Exact duplicate for seamless loop -->
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Xencelabs.png" alt="Xencelabs">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Trend Store.png" alt="Trend Store">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Comfenalco Quindio.png" alt="Comfenalco Quindio">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Coffe Forest.png" alt="Coffe Forest">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Blossom.png" alt="Blossom">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/home studios.png" alt="Home Studios">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/special forces.png" alt="Special Forces">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/wattpad.png" alt="Wattpad">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="client-logo-item">
-                    <div class="client-logo">
-                        <div class="placeholder-logo">
-                            <img src="img/Spark AR.png" alt="Spark AR">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Client Stats -->
-        <div class="row mt-5">
-            <div class="col-md-3 col-6 text-center mb-4">
-                <div class="client-stat">
-                    <h3 class="text-purple mb-2">+40</h3>
-                    <p class="text-muted mb-0">Clientes Satisfechos</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6 text-center mb-4">
-                <div class="client-stat">
-                    <h3 class="text-purple mb-2">+50</h3>
-                    <p class="text-muted mb-0">Proyectos Completados</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6 text-center mb-4">
-                <div class="client-stat">
-                    <h3 class="text-purple mb-2">+3</h3>
-                    <p class="text-muted mb-0">Países</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6 text-center mb-4">
-                <div class="client-stat">
-                    <h3 class="text-purple mb-2">+2</h3>
-                    <p class="text-muted mb-0">Años de Experiencia</p>
-                </div>
+        <!-- Carrusel de clientes
+             CADA MARCA SE ESCRIBE UNA SOLA VEZ. El script reparte las marcas en dos filas
+             que se mueven en sentidos opuestos y repite el bucle solo.
+             - Para añadir una marca: copia un bloque <a class="cl-card"> y cambia href, src y alt.
+             - href="#"  -> la tarjeta no lleva a ningún lado (solo efectos).
+             - Si quieres enlazar una marca: href="https://sitio.com" (y añade target="_blank" si quieres
+               que se abra en otra pestaña).
+             - Si un logo se ve pequeño, agrégale style="--zoom:2" (o el número que necesites) al <a>. -->
+        <div class="cl-stage">
+            <div class="cl-marquee" id="clMarquee">
+
+                <!-- Xencelabs -->
+                <a class="cl-card" href="#" aria-label="Xencelabs">
+                    <span class="cl-card__logo"><img src="img/Xencelabs.png" alt="Xencelabs" draggable="false"></span>
+                </a>
+
+                <!-- Trend Store -->
+                <a class="cl-card" href="#" aria-label="Trend Store">
+                    <span class="cl-card__logo"><img src="img/Trend Store.png" alt="Trend Store" draggable="false"></span>
+                </a>
+
+                <!-- Comfenalco Quindio -->
+                <a class="cl-card" href="#" aria-label="Comfenalco Quindio">
+                    <span class="cl-card__logo"><img src="img/Comfenalco Quindio.png" alt="Comfenalco Quindio" draggable="false"></span>
+                </a>
+
+                <!-- Coffe Forest -->
+                <a class="cl-card" href="#" aria-label="Coffe Forest">
+                    <span class="cl-card__logo"><img src="img/Coffe Forest.png" alt="Coffe Forest" draggable="false"></span>
+                </a>
+
+                <!-- Blossom -->
+                <a class="cl-card" href="#" aria-label="Blossom">
+                    <span class="cl-card__logo"><img src="img/Blossom.png" alt="Blossom" draggable="false"></span>
+                </a>
+
+                <!-- Home Studios -->
+                <a class="cl-card" href="#" aria-label="Home Studios">
+                    <span class="cl-card__logo"><img src="img/home studios.png" alt="Home Studios" draggable="false"></span>
+                </a>
+
+                <!-- Special Forces -->
+                <a class="cl-card" href="#" aria-label="Special Forces">
+                    <span class="cl-card__logo"><img src="img/special forces.png" alt="Special Forces" draggable="false"></span>
+                </a>
+
+                <!-- Wattpad -->
+                <a class="cl-card" href="#" aria-label="Wattpad">
+                    <span class="cl-card__logo"><img src="img/wattpad.png" alt="Wattpad" draggable="false"></span>
+                </a>
+
+                <!-- Spark AR -->
+                <a class="cl-card" href="#" aria-label="Spark AR">
+                    <span class="cl-card__logo"><img src="img/Spark AR.png" alt="Spark AR" draggable="false"></span>
+                </a>
             </div>
         </div>
     </div>
@@ -1701,7 +1122,7 @@
                         <div class="social-links">
                             <h6 class="social-title">Síguenos</h6>
                             <div class="social-icons">
-                                <a href="https://wa.link/yu2avl" class="social-link" aria-label="whatsapp">
+                                <a href="https://wa.link/8tp6lm" class="social-link" aria-label="whatsapp">
                                     <i class="bi bi-whatsapp"></i>
                                 </a>
                                 <a href="https://www.instagram.com/juancitow_/" class="social-link" aria-label="instagram">
@@ -1929,6 +1350,86 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         window.addEventListener('load', function () { setTimeout(open, 1200); });
+    })();
+    </script>
+    <script>
+    (function () {
+        var modal = document.createElement('div');
+        modal.className = 'pdf-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.innerHTML =
+            '<div class="pdf-modal__box">' +
+              '<div class="pdf-modal__bar">' +
+                '<span class="pdf-modal__title"></span>' +
+                '<a class="pdf-modal__action" data-open target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i>Abrir</a>' +
+                '<a class="pdf-modal__action" data-dl download><i class="bi bi-download"></i>Descargar</a>' +
+                '<button type="button" class="pdf-modal__close" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>' +
+              '</div>' +
+              '<iframe class="pdf-modal__frame" title="Visor de documento"></iframe>' +
+              '<div class="pdf-modal__imgwrap"><img alt=""></div>' +
+            '</div>';
+        document.body.appendChild(modal);
+
+        var frame = modal.querySelector('iframe');
+        var imgWrap = modal.querySelector('.pdf-modal__imgwrap');
+        var img = imgWrap.querySelector('img');
+        var title = modal.querySelector('.pdf-modal__title');
+        var openLink = modal.querySelector('[data-open]');
+        var dlLink = modal.querySelector('[data-dl]');
+        var lastFocus;
+
+        function open(url, name) {
+            lastFocus = document.activeElement;
+            title.textContent = name;
+            openLink.href = url;
+            dlLink.href = url;
+            var isImage = /\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(url);
+            imgWrap.classList.remove('is-zoomed');
+            if (isImage) {
+                frame.style.display = 'none';
+                frame.src = 'about:blank';
+                img.src = url;
+                img.alt = name;
+                imgWrap.style.display = 'flex';
+            } else {
+                imgWrap.style.display = 'none';
+                img.removeAttribute('src');
+                frame.style.display = '';
+                frame.src = url + '#toolbar=1&view=FitH';
+            }
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            modal.querySelector('.pdf-modal__close').focus();
+        }
+        function close() {
+            modal.classList.remove('is-open');
+            frame.src = 'about:blank';
+            img.removeAttribute('src');
+            document.body.style.overflow = '';
+            if (lastFocus) lastFocus.focus();
+        }
+
+        document.querySelectorAll('[data-pdf-viewer]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                open(a.getAttribute('href'), a.dataset.title || 'Documento');
+            });
+        });
+        img.addEventListener('click', function () { imgWrap.classList.toggle('is-zoomed'); });
+        modal.querySelector('.pdf-modal__close').addEventListener('click', close);
+        modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) close(); });
+    })();
+    </script>
+    <script>
+    (function(){
+        var v=document.getElementById('inspoVideo'),s=document.getElementById('inspoSoon');
+        if(!v||!s)return;
+        var src=v.querySelector('source');
+        function soon(){s.hidden=false;v.controls=false;}
+        if(src)src.addEventListener('error',soon);
+        v.addEventListener('error',soon);
     })();
     </script>
 </body>

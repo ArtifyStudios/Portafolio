@@ -48,6 +48,47 @@
         .cd-row-label { font-size: .8rem; font-weight: 600; color: var(--text-primary); }
         .cd-row-value { font-weight: 600; color: var(--text-muted); }
         .cd-row-value.price { color: var(--purple-light); font-size: 1.3rem; font-weight: 700; }
+        .cd-row > div:last-child { flex: 1; min-width: 0; }
+        .cd-plans { margin-top: .35rem; border: 1px solid var(--border-color); border-radius: 10px; background: #111; overflow: hidden; transition: border-color .2s; }
+        .cd-plans[open] { border-color: rgba(217, 72, 95, .6); }
+        .cd-plans summary { list-style: none; cursor: pointer; }
+        .cd-plans summary::-webkit-details-marker { display: none; }
+        .cd-plan { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .7rem .85rem; }
+        .cd-plan.premium { background: rgba(217, 72, 95, .08); border-top: 1px solid var(--border-color); }
+        .cd-plan-name { display: block; font-size: .95rem; font-weight: 700; color: var(--text-primary); }
+        .cd-plan-desc { display: block; font-size: .78rem; font-weight: 500; line-height: 1.3; color: var(--text-muted); margin-top: .1rem; }
+        .cd-plan-price { font-size: 1.05rem; font-weight: 700; color: var(--purple-light); white-space: nowrap; }
+        .cd-plan-more { display: flex; justify-content: space-between; align-items: center; padding: .5rem .85rem; border-top: 1px solid var(--border-color); font-size: .8rem; font-weight: 600; color: var(--purple-light); }
+        .cd-plan-more i { transition: transform .2s; }
+        .cd-plans[open] .cd-plan-more i { transform: rotate(180deg); }
+        .cd-plan-more .t-open { display: none; }
+        .cd-plans[open] .cd-plan-more .t-open { display: inline; }
+        .cd-plans[open] .cd-plan-more .t-closed { display: none; }
+        .cd-compare { width: 100%; border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background: #111; }
+        .cd-cmp-head, .cd-cmp-row { display: grid; grid-template-columns: 1fr 76px 76px; align-items: center; gap: .5rem; padding: .75rem 1rem; }
+        .cd-cmp-head { background: #1a1a1a; font-size: .8rem; font-weight: 700; color: var(--text-primary); text-align: center; text-transform: uppercase; letter-spacing: .05em; }
+        .cd-cmp-head span:first-child { text-align: left; }
+        .cd-cmp-head .prem { color: var(--purple-light); }
+        .cd-cmp-group { padding: .5rem 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--purple-light); background: rgba(217, 72, 95, .08); border-top: 1px solid var(--border-color); }
+        .cd-cmp-row { border-top: 1px solid var(--border-color); }
+        .cd-cmp-row strong { display: block; color: var(--text-primary); font-size: .95rem; }
+        .cd-cmp-row small { display: block; color: var(--text-muted); font-size: .82rem; line-height: 1.35; margin-top: .1rem; }
+        .cd-cmp-row .ck { text-align: center; font-size: 1.15rem; }
+        .cd-cmp-row .ck.yes { color: #2ea66a; }
+        .cd-cmp-row .ck.no { color: #6b6b6b; }
+        @media (max-width: 575px) { .cd-cmp-head, .cd-cmp-row { grid-template-columns: 1fr 52px 52px; padding: .65rem .75rem; } }
+        .cd-modal { background: #1a1a1a; border: 1px solid var(--border-color); border-radius: 16px; color: var(--text-primary); }
+        .cd-modal .modal-title { font-weight: 700; }
+        .cd-modal .cd-modal-text { color: var(--text-muted); font-size: .95rem; }
+        .cd-modal label.cd-lbl { font-size: .85rem; font-weight: 600; margin-bottom: .35rem; display: block; }
+        .cd-modal input[type="email"] { width: 100%; background: #111; border: 1px solid var(--border-color); border-radius: 10px; color: var(--text-primary); padding: .65rem .85rem; }
+        .cd-modal input[type="email"]:focus { outline: none; border-color: var(--purple-primary); box-shadow: 0 0 0 3px rgba(217, 72, 95, .2); }
+        .cd-modal .form-check-label { font-size: .8rem; color: var(--text-muted); }
+        .cd-modal .form-check-input:checked { background-color: var(--purple-primary); border-color: var(--purple-primary); }
+        .cd-modal-msg { font-size: .85rem; min-height: 1.2rem; margin: .6rem 0; }
+        .cd-modal-msg.err { color: #ff7a8c; }
+        .cd-modal-ok { text-align: center; padding: .5rem 0 1rem; }
+        .cd-modal-ok i { font-size: 2.6rem; color: #2ea66a; }
         .cd-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
         .cd-tag { font-size: .75rem; font-weight: 600; padding: .2rem .65rem; border-radius: 20px; border: 1px solid rgba(217, 72, 95, .5); background: rgba(217, 72, 95, .1); color: var(--purple-light); }
         .cd-actions { display: grid; gap: .6rem; margin-top: 1.4rem; }
@@ -84,10 +125,10 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link" href="index.html#about">Sobre Mí</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#testimonials">Testimonios</a></li>
                     <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
                     <li class="nav-item"><a class="nav-link" href="cursos.html">Artify Basics</a></li>
                     <li class="nav-item"><a class="nav-link active" aria-current="page" href="artify-development.html">Artify Development</a></li>
+                    <li class="nav-item"><a class="nav-link" href="diseño_visual.html">Diseñador visual</a></li>
                 </ul>
                 <a class="nav-cta" href="index.html#contact">Contacto <i class="bi bi-arrow-up-right"></i></a>
             </div>
@@ -118,6 +159,12 @@
                         <h2 class="cd-section-title" id="cdLearnTitle">Cómo funciona</h2>
                         <ul id="cdLearn" class="list-unstyled cd-learn mb-0"></ul>
 
+                        <div id="cdCompareBox" hidden>
+                            <h2 class="cd-section-title" id="cdCompareTitle">Gratis vs Premium</h2>
+                            <p class="text-muted mb-3" id="cdCompareIntro"></p>
+                            <div class="cd-compare" id="cdCompare"></div>
+                        </div>
+
                         <h2 class="cd-section-title">Características</h2>
                         <div class="cd-includes" id="cdIncludes"></div>
 
@@ -137,7 +184,7 @@
                                 <div><div class="cd-row-label">Precio</div><div class="cd-row-value price" id="cdPrice"></div></div></div>
 
                             <div class="cd-actions">
-                                <a id="cdBuy" href="https://wa.link/yu2avl" class="btn btn-purple" target="_blank" rel="noopener"><i class="bi bi-bell me-2"></i>Avísame cuando salga</a>
+                                <button type="button" id="cdBuy" class="btn btn-purple"><i class="bi bi-bell me-2"></i>Avísame cuando salga</button>
                                 <a href="https://wa.link/yu2avl" class="btn btn-outline-purple" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2"></i>Resolver dudas</a>
                             </div>
                         </aside>
@@ -176,7 +223,7 @@
                             <div class="social-links">
                                 <h6 class="social-title">Síguenos</h6>
                                 <div class="social-icons">
-                                    <a href="https://wa.link/yu2avl" class="social-link" aria-label="whatsapp"><i class="bi bi-whatsapp"></i></a>
+                                    <a href="https://wa.link/8tp6lm" class="social-link" aria-label="whatsapp"><i class="bi bi-whatsapp"></i></a>
                                     <a href="https://www.instagram.com/juancitow_/" class="social-link" aria-label="instagram"><i class="bi bi-instagram"></i></a>
                                     <a href="https://discord.gg/U8vkHZRyqS" class="social-link" aria-label="discord"><i class="bi bi-discord"></i></a>
                                     <a href="https://www.youtube.com/@ArtifyStudiosInc" class="social-link" aria-label="youtube"><i class="bi bi-youtube"></i></a>
@@ -244,6 +291,41 @@
     </footer>
 
     <!-- Bootstrap 5 JS -->
+
+    <!-- Pop up: avísame cuando salga (formulario de Netlify Forms) -->
+    <div class="modal fade" id="notifyModal" tabindex="-1" aria-labelledby="notifyTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content cd-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title" id="notifyTitle"><i class="bi bi-bell me-2"></i>Avísame cuando salga</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="notifyForm" name="notify-script" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+                        <input type="hidden" name="form-name" value="notify-script">
+                        <input type="hidden" name="script" id="notifyScript" value="">
+                        <p hidden><label>No llenar este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                        <p class="cd-modal-text">Déjanos tu correo y te escribimos en cuanto <strong id="notifyName" class="text-light"></strong> esté disponible.</p>
+                        <label class="cd-lbl" for="notifyEmail">Correo electrónico</label>
+                        <input type="email" id="notifyEmail" name="email" placeholder="tucorreo@ejemplo.com" required autocomplete="email">
+                        <div class="form-check mt-3">
+                            <input class="form-check-input" type="checkbox" id="notifyConsent" name="consent" value="si" required>
+                            <label class="form-check-label" for="notifyConsent">Acepto que Artify use mi correo solo para avisarme del lanzamiento de este script.</label>
+                        </div>
+                        <div class="cd-modal-msg" id="notifyMsg" role="status" aria-live="polite"></div>
+                        <button type="submit" class="btn btn-purple w-100" id="notifySend"><i class="bi bi-send me-2"></i>Avisarme</button>
+                    </form>
+                    <div class="cd-modal-ok" id="notifyOk" hidden>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <h5 class="mt-2">¡Listo!</h5>
+                        <p class="cd-modal-text mb-3">Te avisaremos por correo cuando <strong class="text-light" id="notifyOkName"></strong> esté disponible.</p>
+                        <button type="button" class="btn btn-outline-purple" data-bs-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="Script/script.js"></script>
 
@@ -262,7 +344,7 @@
     const WA = 'https://wa.link/yu2avl';
     const SCRIPTS = {
         'surface-wrap': {
-            title: 'Artify Surface Wrap', software: 'Autodesk Maya', badge: 'Próximamente', price: 'Por anunciar',
+            title: 'Artify Surface Wrap', software: 'Autodesk Maya', badge: 'Próximamente', price: '$60.000 COP',
             logo: 'img/Artify_Surface_Wrap.png', icon: 'bi-bezier2', buy: WA,
             tags: ['Python / NumPy', 'Topología', 'Retopología'],
             about: [
@@ -282,13 +364,14 @@
                 ['bi-hourglass-split', 'Control total del proceso', 'Barra de progreso con botón Cancelar, registro de operaciones y Revert last para deshacer el último paso.'],
                 ['bi-translate', 'Cuatro idiomas', 'Interfaz en English, Español, Français y Português, con recorrido guiado y nombre de usuario.'],
                 ['bi-download', 'Instalación fácil', 'Se instala arrastrando el archivo al viewport de Maya y crea un botón en la shelf.'],
-                ['bi-shield-check', 'Funciona en local', 'No se conecta a internet ni envía datos.']
+                ['bi-shield-check', 'Funciona en local', 'No se conecta a internet ni envía datos.'],
+                ['bi-key-fill', 'Licencia por código', 'Cada licencia es un código de 10 dígitos y solo se puede instalar en un PC a la vez, no en varios.']
             ],
             req: ['Autodesk Maya 2022 o superior.', 'Python 3 con NumPy.'],
-            spec: [['bi-box-seam', 'Versión', '1.0'], ['bi-hourglass-split', 'Estado', 'Próximamente'], ['bi-translate', 'Idiomas', 'EN · ES · FR · PT']]
+            spec: [['bi-box-seam', 'Versión', '1.0'], ['bi-hourglass-split', 'Estado', 'Próximamente'], ['bi-translate', 'Idiomas', 'EN · ES · FR · PT'], ['bi-key-fill', 'Licencia', 'Código de 10 dígitos · 1 PC a la vez']]
         },
         'uvs-suite': {
-            title: 'Artify UVS Suite', software: 'Autodesk Maya', badge: 'Disponible el 3 de diciembre', price: '$90.000 COP',
+            title: 'Artify UVS Suite', software: 'Autodesk Maya', badge: 'Disponible el 15 de diciembre', price: '$90.000 COP',
             logo: 'img/Artify UV suite.png', video: 'video/Artify UV Suite.mp4', poster: 'video/Artify_UV_Suite_poster.jpg', icon: 'bi-bounding-box', buy: WA,
             tags: ['Python / Qt', 'UVs'],
             about: [
@@ -308,24 +391,63 @@
                 ['bi-window-stack', 'Una sola ventana', '7 pestañas para trabajar sin saltar entre menús.'],
                 ['bi-translate', 'Cuatro idiomas', 'Interfaz en English, Español, Français y Português.'],
                 ['bi-arrow-counterclockwise', 'Deshacer simple', 'Cada operación se deshace con un solo Ctrl+Z.'],
-                ['bi-download', 'Instalación fácil', 'Se instala arrastrando el archivo al viewport.']
+                ['bi-download', 'Instalación fácil', 'Se instala arrastrando el archivo al viewport.'],
+                ['bi-key-fill', 'Licencia por código', 'Cada licencia es un código de 10 dígitos y solo se puede instalar en un PC a la vez, no en varios.']
             ],
             req: ['Autodesk Maya.'],
-            spec: [['bi-calendar-event', 'Estado', 'Disponible el 3 de diciembre'], ['bi-translate', 'Idiomas', 'EN · ES · FR · PT']]
+            spec: [['bi-calendar-event', 'Estado', 'Disponible el 15 de diciembre'], ['bi-translate', 'Idiomas', 'EN · ES · FR · PT'], ['bi-key-fill', 'Licencia', 'Código de 10 dígitos · 1 PC a la vez']]
         },
         'autosave-pro': {
-            title: 'Artify Autosave Pro', software: 'Adobe Photoshop', badge: 'Próximamente', price: 'Gratis <small class="text-muted fw-normal fs-6">por tiempo limitado</small>',
-            icon: 'bi-floppy2-fill', buy: WA,
-            tags: ['Guardado automático'],
-            about: ['Guardado automático para que nunca pierdas tu progreso. Llegará próximamente y será gratis por tiempo limitado.'],
-            learnTitle: 'Qué hace',
-            learn: [['Guarda tu progreso automáticamente', 'Trabaja tranquilo: tu avance se guarda sin que tengas que acordarte.']],
-            includes: [
-                ['bi-gift', 'Gratis por tiempo limitado', 'Disponible sin costo durante el lanzamiento.'],
-                ['bi-brush', 'Para Adobe Photoshop', 'Pensado para tu flujo de trabajo en Photoshop.']
+            title: 'Artify Autosave Pro', software: 'Photoshop e Illustrator', badge: 'Próximamente', price: '<details class="cd-plans">'
+                + '<summary><div class="cd-plan"><div><span class="cd-plan-name">Versión gratis</span><span class="cd-plan-desc">Con funciones limitadas</span></div><span class="cd-plan-price">Gratis</span></div>'
+                + '<div class="cd-plan-more"><span class="t-closed">Ver versión Premium</span><span class="t-open">Ocultar versión Premium</span><i class="bi bi-chevron-down"></i></div></summary>'
+                + '<div class="cd-plan premium"><div><span class="cd-plan-name">Versión Premium</span><span class="cd-plan-desc">Todas las funciones · licencia para 1 PC</span></div><span class="cd-plan-price">$90.000 COP</span></div>'
+                + '</details>',
+            logo: 'img/Artify Autosave Pro.png', icon: 'bi-floppy2-fill', buy: WA,
+            tags: ['Guardado automático', 'JSX'],
+            about: [
+                'Artify Autosave Pro guarda por ti copias numeradas de tu documento cada cierto tiempo, para que un cierre inesperado, un fallo o un error no te cuesten horas de trabajo. Funciona tanto en Adobe Photoshop como en Adobe Illustrator.',
+                'Se abre desde Archivo > Secuencias de comandos, eliges cada cuántos minutos guardar y lo dejas activo: puedes cerrar la ventana y el autoguardado sigue funcionando. Tu archivo original y el documento abierto nunca se modifican.'
             ],
-            req: ['Adobe Photoshop.'],
-            spec: [['bi-hourglass-split', 'Estado', 'Próximamente']]
+            learnTitle: 'Qué hace',
+            learn: [
+                ['Guarda copias numeradas cada X minutos', 'Elige un intervalo de 1 a 1440 minutos. Cada copia queda numerada (.01, .02, .03…) en la carpeta 02_Autosaves.'],
+                ['Crea una carpeta ordenada por proyecto', 'NombreDelArchivo_Autosave, junto a tu documento o donde tú elijas, con tu original intacto en 01_Original y un registro de lo que se guardó.'],
+                ['Explorador de copias dentro de la ventana', 'Ves cada copia con su fecha, hora y tamaño. Con doble clic la abres, o la restauras: antes de restaurar guarda un respaldo de tu estado actual.'],
+                ['Controla cuántas copias se quedan', 'Puedes conservar solo las últimas N copias y así no llenar el disco. La más reciente siempre se conserva.'],
+                ['Panel de estado', 'Muestra si el autoguardado está activo, cuánto espacio ocupan las copias y el registro de cada guardado.'],
+                ['En tu idioma', 'Interfaz en English, Español, Français, Português, 日本語 y 中文.']
+            ],
+            includes: [
+                ['bi-gift', 'Versión gratis limitada', 'Todo el autoguardado y la recuperación de copias, sin costo.'],
+                ['bi-star', 'Versión Premium', 'Suma miniaturas, limpieza automática, tope de espacio, varios documentos y perfiles.'],
+                ['bi-brush', 'Para Photoshop e Illustrator', 'Funciona tanto en Adobe Photoshop como en Adobe Illustrator.'],
+                ['bi-key-fill', 'Licencia Premium', 'Un código de 10 dígitos que solo se puede instalar en un PC a la vez, no en varios.'],
+                ['bi-shield-check', 'Funciona en local', 'Todo se guarda en tu equipo y no se envía a ninguna parte.']
+            ],
+            compareTitle: 'Gratis vs Premium',
+            compareIntro: 'Esto es lo que obtienes con la versión gratis y lo que se desbloquea al comprar la licencia Premium.',
+            compare: [
+                ['Incluido en la versión gratis', [
+                    ['Autoguardado cada X minutos', 'De 1 a 1440 minutos, con copias numeradas.', 1, 1],
+                    ['Copia del original al iniciar', 'Tu archivo original queda intacto en 01_Original.', 1, 1],
+                    ['Carpeta de destino a tu elección', 'Junto a tu documento o en la carpeta que quieras.', 1, 1],
+                    ['Conservar solo las últimas N copias', 'Para no llenar el disco con copias viejas.', 1, 1],
+                    ['Explorador de copias, abrir y restaurar', 'Con respaldo automático antes de restaurar.', 1, 1],
+                    ['Panel de estado y registro', 'Ves si está activo y qué se guardó.', 1, 1],
+                    ['6 idiomas', 'EN · ES · FR · PT · JA · ZH.', 1, 1],
+                    ['Photoshop e Illustrator', 'El mismo script en las dos aplicaciones.', 1, 1]
+                ]],
+                ['Solo en Premium', [
+                    ['Miniatura con cada copia', 'Un JPG o PNG pequeño por copia: una línea de tiempo visual para elegir qué versión recuperar.', 0, 1],
+                    ['Limpieza automática de copias antiguas', 'Conserva completas las copias recientes y de las viejas deja solo algunas, para ahorrar espacio sin perder el rastro.', 0, 1],
+                    ['Tope de espacio en disco', 'Defines un máximo en MB o GB por documento y se borran las copias más antiguas al superarlo.', 0, 1],
+                    ['Proteger varios documentos a la vez', 'Todos los abiertos (también los que abras después) o solo los que elijas, cada uno con su carpeta.', 0, 1],
+                    ['Perfiles rápidos', 'Un clic ajusta el intervalo y las copias, y puedes guardar tus propios perfiles.', 0, 1]
+                ]]
+            ],
+            req: ['Adobe Photoshop o Adobe Illustrator.'],
+            spec: [['bi-box-seam', 'Versión', '1.2'], ['bi-hourglass-split', 'Estado', 'Próximamente'], ['bi-translate', 'Idiomas', 'EN · ES · FR · PT · JA · ZH'], ['bi-key-fill', 'Licencia Premium', 'Código de 10 dígitos · 1 PC a la vez']]
         }
     };
     const ORDER = Object.keys(SCRIPTS);
@@ -351,17 +473,54 @@
         $('cdLearnTitle').textContent = c.learnTitle;
         $('cdLearn').innerHTML = c.learn.map(l => li('bi-check-circle-fill', l[0], l[1])).join('');
         $('cdIncludes').innerHTML = c.includes.map(i => `<div class="cd-include"><i class="bi ${i[0]}"></i><h6>${i[1]}</h6><p>${esc(i[2])}</p></div>`).join('');
+        if (c.compare) {
+            const mark = v => v ? '<span class="ck yes"><i class="bi bi-check-circle-fill"></i></span>' : '<span class="ck no"><i class="bi bi-dash-lg"></i></span>';
+            $('cdCompareTitle').textContent = c.compareTitle || 'Comparativa';
+            $('cdCompareIntro').textContent = c.compareIntro || '';
+            $('cdCompare').innerHTML = '<div class="cd-cmp-head"><span>Función</span><span>Gratis</span><span class="prem">Premium</span></div>'
+                + c.compare.map(g => `<div class="cd-cmp-group">${g[0]}</div>` + g[1].map(r => `<div class="cd-cmp-row"><div><strong>${r[0]}</strong><small>${esc(r[1])}</small></div>${mark(r[2])}${mark(r[3])}</div>`).join('')).join('');
+            $('cdCompareBox').hidden = false;
+        }
         $('cdReq').innerHTML = c.req.map(r => li('bi-dot', r)).join('');
         $('cdSoftware').innerHTML = [c.software].concat(c.tags).map(t => `<span class="cd-tag">${t}</span>`).join('');
         $('cdSpec').innerHTML = c.spec.map(r => `<div class="cd-row"><div class="cd-row-icon"><i class="bi ${r[0]}"></i></div><div><div class="cd-row-label">${r[1]}</div><div class="cd-row-value">${r[2]}</div></div></div>`).join('');
         $('cdPrice').innerHTML = c.price;
-        $('cdBuy').href = c.buy;
+        $('cdBuy').onclick = function () {
+            const form = $('notifyForm');
+            form.reset(); form.hidden = false; $('notifyOk').hidden = true;
+            $('notifyMsg').textContent = ''; $('notifyMsg').className = 'cd-modal-msg';
+            $('notifySend').disabled = false;
+            $('notifyScript').value = c.title;
+            $('notifyName').textContent = c.title;
+            $('notifyOkName').textContent = c.title;
+            bootstrap.Modal.getOrCreateInstance($('notifyModal')).show();
+        };
 
         const i = ORDER.indexOf(id);
         $('cdPrev').href = 'plugin-detalle.html?id=' + ORDER[(i - 1 + ORDER.length) % ORDER.length];
         $('cdNext').href = 'plugin-detalle.html?id=' + ORDER[(i + 1) % ORDER.length];
         $('cdContent').hidden = false;
     })();
+
+    // Envío del correo a Netlify Forms (sin salir de la página)
+    document.getElementById('notifyForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const f = this, msg = document.getElementById('notifyMsg'), btn = document.getElementById('notifySend');
+        msg.className = 'cd-modal-msg'; msg.textContent = '';
+        btn.disabled = true;
+        fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(new FormData(f)).toString()
+        }).then(function (r) {
+            if (!r.ok) throw new Error('http ' + r.status);
+            f.hidden = true; document.getElementById('notifyOk').hidden = false;
+        }).catch(function () {
+            btn.disabled = false;
+            msg.className = 'cd-modal-msg err';
+            msg.textContent = 'No pudimos guardar tu correo. Inténtalo de nuevo en unos minutos.';
+        });
+    });
     </script>
 </body>
 </html>

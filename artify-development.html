@@ -144,6 +144,7 @@
         .dev-logo-ret { height: 84px !important; }
         .dev-logo-uvs { height: 62px !important; }
         .dev-logo-wrap { height: 90px !important; }
+        .dev-logo-autosave { height: 78px !important; max-width: 80% !important; }
         .dev-icon { font-size: 3.5rem; color: var(--purple-light); }
     </style>
     <script src="Script/i18n-development.js"></script>
@@ -166,10 +167,10 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link" href="index.html#about">Sobre Mí</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#testimonials">Testimonios</a></li>
                     <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
                     <li class="nav-item"><a class="nav-link" href="cursos.html">Artify Basics</a></li>
                     <li class="nav-item"><a class="nav-link active" aria-current="page" href="artify-development.html">Artify Development</a></li>
+                    <li class="nav-item"><a class="nav-link" href="diseño_visual.html">Diseñador visual</a></li>
                 </ul>
                 <a class="nav-cta" href="index.html#contact">Contacto <i class="bi bi-arrow-up-right"></i></a>
             </div>
@@ -249,28 +250,28 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4 script-item" id="autosave-pro" data-name="Artify Autosave Pro" data-software="photoshop" data-keywords="adobe photoshop autosave guardado automatico guardar progreso gratis proximamente">
+                <div class="col-md-6 col-lg-4 script-item" id="autosave-pro" data-name="Artify Autosave Pro" data-software="photoshop illustrator" data-keywords="adobe photoshop illustrator autosave guardado automatico guardar progreso gratis proximamente">
                     <div class="card course-card h-100">
                         <div class="course-image-wrapper dev-media">
-                            <i class="bi bi-floppy2-fill dev-icon"></i>
+                            <img src="img/Artify Autosave Pro.png" class="dev-logo dev-logo-autosave" alt="Artify Autosave Pro">
                             <div class="course-level">Próximamente</div>
                         </div>
                         <div class="card-body">
-                            <div class="mb-2"><span class="software-tag"><i class="bi bi-brush"></i> Adobe Photoshop</span></div>
+                            <div class="mb-2 d-flex flex-wrap gap-2"><span class="software-tag"><i class="bi bi-brush"></i> Adobe Photoshop</span><span class="software-tag"><i class="bi bi-brush"></i> Adobe Illustrator</span></div>
                             <h5 class="card-title">Artify Autosave Pro</h5>
-                            <p class="card-text">Guardado automático para que nunca pierdas tu progreso. Gratis por tiempo limitado.</p>
+                            <p class="card-text">Guardado automático para que nunca pierdas tu progreso. Versión gratis limitada y versión Premium con licencia.</p>
                             <div class="what-youll-learn mt-3">
                                 <h6 class="fw-bold text-light"><i class="bi bi-journal-check me-2"></i>Lo que incluye:</h6>
                                 <ul class="list-unstyled course-features">
                                     <li><i class="bi bi-check-circle-fill text-success me-2"></i>Guarda tu progreso automáticamente</li>
-                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Gratis por tiempo limitado</li>
-                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Para Adobe Photoshop</li>
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Versión gratis limitada y versión Premium</li>
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Para Photoshop e Illustrator</li>
                                 </ul>
                             </div>
                         </div>
                         <div class="card-footer bg-transparent border-0">
                             <div class="d-flex justify-content-between align-items-center gap-2">
-                                <div class="course-price"><span class="new-price fw-bold">Gratis</span> <span class="price-currency">por tiempo limitado</span></div>
+                                <div class="course-price"><span class="new-price fw-bold">Gratis</span> <span class="price-currency">o Premium $90.000 COP</span></div>
                                 <a href="plugin-detalle.html?id=autosave-pro" class="btn btn-purple">Saber más <i class="bi bi-arrow-right ms-1"></i></a>
                             </div>
                         </div>
@@ -297,7 +298,7 @@
                         </div>
                         <div class="card-footer bg-transparent border-0">
                             <div class="d-flex justify-content-between align-items-center gap-2">
-                                <div class="course-price"><span class="price-currency"><i class="bi bi-hourglass-split me-1"></i>Próximamente</span></div>
+                                <div class="course-price"><span class="new-price fw-bold">$90.000</span> <span class="price-currency">COP</span></div>
                                 <a href="plugin-detalle.html?id=uvs-suite" class="btn btn-purple">Saber más <i class="bi bi-arrow-right ms-1"></i></a>
                             </div>
                         </div>
@@ -324,7 +325,7 @@
                         </div>
                         <div class="card-footer bg-transparent border-0">
                             <div class="d-flex justify-content-between align-items-center gap-2">
-                                <div class="course-price"><span class="price-currency"><i class="bi bi-hourglass-split me-1"></i>Próximamente</span></div>
+                                <div class="course-price"><span class="new-price fw-bold">$60.000</span> <span class="price-currency">COP</span></div>
                                 <a href="plugin-detalle.html?id=surface-wrap" class="btn btn-purple">Saber más <i class="bi bi-arrow-right ms-1"></i></a>
                             </div>
                         </div>
@@ -371,7 +372,7 @@
                             <div class="social-links">
                                 <h6 class="social-title">Síguenos</h6>
                                 <div class="social-icons">
-                                    <a href="https://wa.link/yu2avl" class="social-link" aria-label="whatsapp"><i class="bi bi-whatsapp"></i></a>
+                                    <a href="https://wa.link/8tp6lm" class="social-link" aria-label="whatsapp"><i class="bi bi-whatsapp"></i></a>
                                     <a href="https://www.instagram.com/juancitow_/" class="social-link" aria-label="instagram"><i class="bi bi-instagram"></i></a>
                                     <a href="https://discord.gg/U8vkHZRyqS" class="social-link" aria-label="discord"><i class="bi bi-discord"></i></a>
                                     <a href="https://www.youtube.com/@ArtifyStudiosInc" class="social-link" aria-label="youtube"><i class="bi bi-youtube"></i></a>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="Script/skeleton.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="description" content="Portafolio de Artify Studios: diseño visual digital, identidad de marca, diseño gráfico, motion graphics y herramientas para diseñadores.">
+    <title>Artify Studios - Diseño Visual Digital</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts (Inter + Pacifico para acentuar palabras) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- CSS de esta página -->
+    <link rel="stylesheet" href="Style/design.css">
+    <!-- Visor de PDF -->
+    <style>
+        .pdf-modal { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(0,0,0,.82); backdrop-filter: blur(6px); }
+        .pdf-modal.is-open { display: flex; }
+        .pdf-modal__box { width: min(960px, 100%); height: min(90vh, 100%); display: flex; flex-direction: column; background: #0d0d0f; border: 1px solid rgba(230,57,80,.45); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+        .pdf-modal__bar { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border-bottom: 1px solid rgba(255,255,255,.08); color: #f2f2f2; font-weight: 600; }
+        .pdf-modal__title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .pdf-modal__action, .pdf-modal__close { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #f2f2f2; font-size: .85rem; text-decoration: none; cursor: pointer; transition: border-color .2s, color .2s; }
+        .pdf-modal__action:hover, .pdf-modal__close:hover { border-color: #e63950; color: #fff; }
+        .pdf-modal__frame { flex: 1; width: 100%; border: 0; background: #fff; }
+        .pdf-modal__imgwrap { flex: 1; min-height: 0; display: none; align-items: center; justify-content: center; padding: 1rem; background: #08080a; overflow: auto; }
+        .pdf-modal__imgwrap img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; cursor: zoom-in; }
+        .pdf-modal__imgwrap.is-zoomed { align-items: flex-start; justify-content: flex-start; }
+        .pdf-modal__imgwrap.is-zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
+        @media (max-width: 576px) { .pdf-modal { padding: 0; } .pdf-modal__box { height: 100%; border-radius: 0; } }
+    </style>
+    <!-- Marquee infinito sin espacios -->
+    <style>
+        .marquee { overflow: hidden; }
+        .marquee-track {
+            display: flex !important;
+            flex-wrap: nowrap;
+            width: max-content !important;
+            animation: marquee-infinito var(--marquee-duracion, 30s) linear infinite !important;
+            animation-play-state: running !important;
+            will-change: transform;
+        }
+        .marquee:hover .marquee-track { animation-play-state: running !important; }
+        .marquee-set {
+            display: flex !important;
+            flex-shrink: 0;
+            align-items: center;
+            gap: 2.75rem;
+            padding-inline-end: 2.75rem; /* mismo espacio en la unión entre bloques */
+        }
+        @keyframes marquee-infinito {
+            from { transform: translate3d(0, 0, 0); }
+            to   { transform: translate3d(calc(-1 * var(--marquee-set-w, 50%)), 0, 0); }
+        }
+    </style>
+    <link rel="shortcut icon" href="img/Artify tudios.png" type="image/png">
+
+    <!-- Traducciones extra de esta página (se cargan ANTES de i18n.js) -->
+    <script src="Script/i18n-design.js"></script>
+    <script src="Script/i18n.js"></script>
+    <script src="Script/protect.js"></script>
+</head>
+<body data-page="home">
+
+    <!-- ===================== HEADER ===================== -->
+    <nav class="navbar navbar-expand-lg sticky-top nav-modern" data-bs-theme="dark">
+        <div class="container nav-pill">
+            <a class="navbar-brand d-flex align-items-center" href="#home">
+                <img src="img/Artify Studios blanco.png" alt="Artify Studios">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">Sobre Mí</a></li>
+                    <li class="nav-item"><a class="nav-link" data-link="projects" href="proyectos-diseno.html">Proyectos</a></li>
+                    <!-- Los enlaces con data-link se configuran en Script/design.js (objeto LINKS) -->
+                    <li class="nav-item"><a class="nav-link" data-link="basics" href="cursos.html">Artify Basics</a></li>
+                    <li class="nav-item"><a class="nav-link" data-link="development" href="artify-development.html">Artify Development</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Artista 3D</a></li>
+                </ul>
+                <a class="nav-cta" href="#contact">Contacto <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <div class="hero-copy">
+                        <span class="tag rv">Diseñador Visual Digital</span>
+                        <h1 class="hero-title rv">Diseño que comunica, <span class="accent">marcas que se recuerdan.</span></h1>
+                        <p class="hero-lead rv">Creamos identidades, piezas gráficas y experiencias visuales con intención, para que tu idea se vea tan bien como suena.</p>
+                        <div class="hero-actions rv">
+                            <a href="proyectos-diseno.html" data-link="projects" class="btn-solid">Ver Proyectos <i class="bi bi-arrow-right"></i></a>
+                            <a href="#contact" class="btn-ghost">Solicitar Cotización</a>
+                        </div>
+                        <ul class="hero-chips rv">
+                            <li><i class="bi bi-vector-pen"></i>Identidad de marca</li>
+                            <li><i class="bi bi-layers"></i>Diseño gráfico</li>
+                            <li><i class="bi bi-film"></i>Motion graphics</li>
+                            <li><i class="bi bi-window-stack"></i>Diseño web y UI</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Composición decorativa: paleta, tipografía, curva bézier, retícula -->
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="hero-art" aria-hidden="true" data-no-i18n>
+                        <div class="art-card art-type">
+                            <span class="art-aa">Aa</span>
+                            <span class="art-aa-sub">Inter · Pacifico</span>
+                        </div>
+                        <div class="art-card art-palette">
+                            <span style="background:#c94a5a"></span>
+                            <span style="background:#8f1d2c"></span>
+                            <span style="background:#ff7182"></span>
+                            <span style="background:#1a1a1f"></span>
+                            <span style="background:#f5f5f7"></span>
+                        </div>
+                        <div class="art-card art-curve">
+                            <svg viewBox="0 0 240 150" fill="none">
+                                <path d="M20 120 C 70 10, 150 150, 220 30" stroke="#c94a5a" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M20 120 L70 30 M220 30 L170 125" stroke="rgba(255,255,255,.28)" stroke-width="1.2" stroke-dasharray="4 4"/>
+                                <circle cx="20" cy="120" r="6" fill="#000" stroke="#fff" stroke-width="2"/>
+                                <circle cx="220" cy="30" r="6" fill="#000" stroke="#fff" stroke-width="2"/>
+                                <rect x="65" y="25" width="10" height="10" fill="#fff"/>
+                                <rect x="165" y="120" width="10" height="10" fill="#fff"/>
+                            </svg>
+                        </div>
+                        <div class="art-card art-grid">
+                            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <div class="art-circle"></div>
+                        <div class="art-cursor"><i class="bi bi-cursor-fill"></i><span>Artify Studios</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Franja de servicios -->
+    <div class="marquee" aria-label="Servicios">
+        <div class="marquee-track">
+            <div class="marquee-set">
+                <span>Identidad de marca</span><i class="bi bi-asterisk"></i>
+                <span>Diseño gráfico</span><i class="bi bi-asterisk"></i>
+                <span>Motion graphics</span><i class="bi bi-asterisk"></i>
+                <span>Diseño web y UI</span><i class="bi bi-asterisk"></i>
+                <span>Ilustración digital</span><i class="bi bi-asterisk"></i>
+            </div>
+            <div class="marquee-set" aria-hidden="true">
+                <span>Identidad de marca</span><i class="bi bi-asterisk"></i>
+                <span>Diseño gráfico</span><i class="bi bi-asterisk"></i>
+                <span>Motion graphics</span><i class="bi bi-asterisk"></i>
+                <span>Diseño web y UI</span><i class="bi bi-asterisk"></i>
+                <span>Ilustración digital</span><i class="bi bi-asterisk"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SOBRE MÍ ===================== -->
+    <section id="about" class="block">
+        <div class="container">
+            <div class="sec-head rv">
+                <span class="tag">Sobre Mí</span>
+                <h2>#Diseña lo que <span class="accent">imaginas</span></h2>
+            </div>
+
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-4 rv">
+                    <div class="about-photo">
+                        <span class="about-mono" aria-hidden="true" data-no-i18n>JP</span>
+                        <!-- Foto de perfil (misma ruta que tu sitio actual). Si no existe, se muestran las iniciales -->
+                        <img src="img/Foto de perfil/3.avif" alt="Retrato del artista" loading="lazy" onerror="this.remove()">
+                    </div>
+                </div>
+
+                <div class="col-lg-8 rv">
+                    <h3 class="about-name">Juan Esteban Piedrahita</h3>
+                    <p class="about-p">Diseñador visual digital enfocado en convertir ideas en piezas claras, coherentes y memorables. Mi trabajo une criterio estético y pensamiento estratégico para crear identidades, gráficos y contenido que conectan con las personas.</p>
+                    <p class="about-p">Este portafolio reúne una selección de mis proyectos, donde exploro distintos estilos y flujos de trabajo. Cada pieza refleja mi dominio de herramientas como Photoshop, Illustrator, After Effects y Figma, y mi compromiso con cuidar cada detalle.</p>
+                    <p class="about-p">Ya sea una marca naciente, una campaña o una interfaz, mi objetivo es el mismo: que el diseño trabaje a favor de tu idea.</p>
+                    <p class="about-p about-hello">¡Bienvenido a mi universo visual!</p>
+
+                    <h4 class="mini-title">Especialidades:</h4>
+                    <ul class="spec-list">
+                        <li><i class="bi bi-check-circle-fill"></i>Identidad de marca</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Diseño gráfico</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Motion graphics</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Diseño web y UI</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Ilustración digital</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Retoque y fotomontaje</li>
+                    </ul>
+
+                    <div class="btn-row">
+                        <a href="Docs/Hoja de vida - Juan Esteban Piedrahita - Español.pdf" data-pdf-viewer data-title="Hoja de vida" class="btn-outline"><i class="bi bi-eye"></i>Ver CV</a>
+                        <a href="Docs/PIEDRAHITA PEREZ  JUAN ESTEBAN.pdf" data-pdf-viewer data-title="Certificado B2" class="btn-outline"><i class="bi bi-eye"></i>Ver Certificado B2</a>
+                        <a href="Docs/Juan esteban Piedrahita SPAI Certificate_page-0001.jpg" data-pdf-viewer data-title="Certificado Sony Pictures Animation" class="btn-outline"><i class="bi bi-eye"></i>Ver Certificado Sony Pictures Animation</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-1">
+                <!-- Herramientas -->
+                <div class="col-lg-5 rv">
+                    <div class="panel h-100">
+                        <h4 class="panel-title">Herramientas</h4>
+                        <div class="tools" data-no-i18n>
+                            <span><i class="bi bi-image"></i>Photoshop</span>
+                            <span><i class="bi bi-vector-pen"></i>Illustrator</span>
+                            <span><i class="bi bi-film"></i>After Effects</span>
+                            <span><i class="bi bi-bounding-box-circles"></i>Figma</span>
+                            <span><i class="bi bi-scissors"></i>DaVinci Resolve</span>
+                            <span><i class="bi bi-camera-reels"></i>Premiere Pro</span>
+                            <span><i class="bi bi-sliders"></i>Lightroom</span>
+                            <span><i class="bi bi-soundwave"></i>Audition</span>
+                            <span><i class="bi bi-badge-3d"></i>Unity</span>
+                            <span><i class="bi bi-controller"></i>Unreal Engine</span>
+                            <span><i class="bi bi-box"></i>ZBrush</span>
+                            <span><i class="bi bi-palette"></i>Substance Painter</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Proceso -->
+                <div class="col-lg-7 rv">
+                    <div class="panel h-100">
+                        <h4 class="panel-title">Cómo trabajo</h4>
+                        <ol class="steps">
+                            <li><b>01</b><div><h5>Descubrimiento</h5><p>Entendemos tu marca, tu público y lo que quieres lograr.</p></div></li>
+                            <li><b>02</b><div><h5>Exploración</h5><p>Moodboards y bocetos para definir la dirección visual.</p></div></li>
+                            <li><b>03</b><div><h5>Diseño</h5><p>Desarrollamos las piezas con sistema, ritmo y detalle.</p></div></li>
+                            <li><b>04</b><div><h5>Entrega</h5><p>Archivos listos para usar y guías para mantener la coherencia.</p></div></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section id="contact" class="block">
+        <div class="container">
+            <div class="sec-head rv">
+                <span class="tag">Contacto</span>
+                <h2>¿Tienes un proyecto <span class="accent">en mente?</span></h2>
+                <p class="sec-lead">En Artify Studios, convertimos conceptos en piezas visuales que se sienten únicas.</p>
+            </div>
+
+            <div class="row g-5">
+                <div class="col-lg-6 rv">
+                    <h3 class="mini-title big">Información de Contacto</h3>
+                    <p class="about-p">Estoy disponible para proyectos freelance, colaboraciones y consultas.</p>
+
+                    <div class="contact-list">
+                        <div class="contact-row">
+                            <span class="c-ico"><i class="bi bi-envelope"></i></span>
+                            <div><h6>Email</h6><span>byartifycol@gmail.com</span></div>
+                        </div>
+                        <div class="contact-row">
+                            <span class="c-ico"><i class="bi bi-telephone"></i></span>
+                            <div><h6>Teléfono</h6><span>+57 3167051399</span></div>
+                        </div>
+                        <div class="contact-row">
+                            <span class="c-ico"><i class="bi bi-geo-alt"></i></span>
+                            <div><h6>Ubicación</h6><span>Armenia, Quindio - Colombia</span></div>
+                        </div>
+                    </div>
+
+                    <h4 class="mini-title">Sígueme</h4>
+                    <div class="social">
+                        <a href="https://wa.link/yu2avl" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/juancitow_/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://discord.gg/U8vkHZRyqS" aria-label="Discord"><i class="bi bi-discord"></i></a>
+                        <a href="https://www.youtube.com/@ArtifyStudiosInc" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 rv">
+                    <form id="contactForm" class="form-card">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name">Nombre</label>
+                                <input type="text" id="name" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="Tu email" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="subject">Asunto</label>
+                                <input type="text" id="subject" placeholder="Asunto del mensaje">
+                            </div>
+                            <div class="col-12">
+                                <label for="message">Mensaje</label>
+                                <textarea id="message" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn-solid w-100 justify-content-center">Enviar Mensaje</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4 g-lg-5">
+                <div class="col-lg-5 col-md-12">
+                    <a class="navbar-brand footer-logo" href="#home"><img src="img/Artify Studios blanco.png" alt="Artify Studios"></a>
+                    <p class="footer-text">Creando piezas visuales con intención, criterio estético y visión estratégica. Especialistas en identidad de marca, diseño gráfico y motion graphics.</p>
+                    <h6 class="footer-h">Síguenos</h6>
+                    <div class="social">
+                        <a href="https://wa.link/8tp6lm" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/juancitow_/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://discord.gg/U8vkHZRyqS" aria-label="Discord"><i class="bi bi-discord"></i></a>
+                        <a href="https://www.youtube.com/@ArtifyStudiosInc" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="https://www.artstation.com/juancit0w" aria-label="ArtStation"><i class="bi bi-palette"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <h5 class="footer-h">Navegación</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Inicio</a></li>
+                        <li><a href="#about">Sobre Mí</a></li>
+                        <li><a href="proyectos-diseno.html" data-link="projects">Proyectos</a></li>
+                        <li><a href="#basics" data-link="basics">Artify Basics</a></li>
+                        <li><a href="#development" data-link="development">Artify Development</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-6">
+                    <h5 class="footer-h">Servicios</h5>
+                    <ul class="footer-links">
+                        <li><a href="proyectos-identidad.html" data-cat-link="brand">Identidad de marca</a></li>
+                        <li><a href="proyectos-publicidad.html" data-cat-link="ads">Diseño gráfico</a></li>
+                        <li><a href="proyectos-video.html" data-cat-link="video">Motion graphics</a></li>
+                        <li><a href="proyectos-web.html" data-cat-link="web">Diseño web y UI</a></li>
+                        <li><a href="proyectos-posters.html" data-cat-link="posters">Ilustración digital</a></li>
+                        <li><a href="mailto:byartifycol@gmail.com">Consultoría</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+                <p>&copy; 2026 Artify Studios. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="politicaprivacidad.html">Política de Privacidad</a>
+                    <a href="terminos-de-uso.html">Términos de Uso</a>
+                    <a href="cookies.html">Cookies</a>
+                    <a href="aviso-legal.html">Aviso Legal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS de esta página -->
+    <script src="Script/design.js"></script>
+    <script>
+    (function () {
+        function initMarquee() {
+            var marquee = document.querySelector('.marquee');
+            if (!marquee) return;
+            var track = marquee.querySelector('.marquee-track');
+            var sets = track.querySelectorAll('.marquee-set');
+            var base = sets[0];
+            // dejar solo el bloque original; se vuelve a clonar según el ancho de pantalla
+            for (var i = 1; i < sets.length; i++) sets[i].remove();
+            base.removeAttribute('aria-hidden');
+
+            function build() {
+                track.querySelectorAll('.marquee-set[data-clone]').forEach(function (n) { n.remove(); });
+                var w = base.getBoundingClientRect().width;
+                if (!w) return;
+                // suficientes copias para cubrir pantalla + 1 bloque (el bucle nunca muestra vacío)
+                var copies = Math.ceil(window.innerWidth / w) + 1;
+                for (var c = 0; c < copies; c++) {
+                    var clone = base.cloneNode(true);
+                    clone.setAttribute('aria-hidden', 'true');
+                    clone.setAttribute('data-clone', '');
+                    track.appendChild(clone);
+                }
+                marquee.style.setProperty('--marquee-set-w', w + 'px');
+                // velocidad constante: ~60 px por segundo
+                track.style.setProperty('--marquee-duracion', (w / 60) + 's');
+            }
+
+            build();
+            var t;
+            window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 150); });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMarquee);
+        else initMarquee();
+    })();
+    </script>
+    <script>
+    (function () {
+        var modal = document.createElement('div');
+        modal.className = 'pdf-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.innerHTML =
+            '<div class="pdf-modal__box">' +
+              '<div class="pdf-modal__bar">' +
+                '<span class="pdf-modal__title"></span>' +
+                '<a class="pdf-modal__action" data-open target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i>Abrir</a>' +
+                '<a class="pdf-modal__action" data-dl download><i class="bi bi-download"></i>Descargar</a>' +
+                '<button type="button" class="pdf-modal__close" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>' +
+              '</div>' +
+              '<iframe class="pdf-modal__frame" title="Visor de documento"></iframe>' +
+              '<div class="pdf-modal__imgwrap"><img alt=""></div>' +
+            '</div>';
+        document.body.appendChild(modal);
+
+        var frame = modal.querySelector('iframe');
+        var imgWrap = modal.querySelector('.pdf-modal__imgwrap');
+        var img = imgWrap.querySelector('img');
+        var title = modal.querySelector('.pdf-modal__title');
+        var openLink = modal.querySelector('[data-open]');
+        var dlLink = modal.querySelector('[data-dl]');
+        var lastFocus;
+
+        function open(url, name) {
+            lastFocus = document.activeElement;
+            title.textContent = name;
+            var isImage = /\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(url);
+            imgWrap.classList.remove('is-zoomed');
+            if (isImage) {
+                frame.style.display = 'none';
+                frame.src = 'about:blank';
+                img.src = url;
+                img.alt = name;
+                imgWrap.style.display = 'flex';
+            } else {
+                imgWrap.style.display = 'none';
+                img.removeAttribute('src');
+                frame.style.display = '';
+                frame.src = url + '#toolbar=1&view=FitH';
+            }
+            openLink.href = url;
+            dlLink.href = url;
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            modal.querySelector('.pdf-modal__close').focus();
+        }
+        function close() {
+            modal.classList.remove('is-open');
+            frame.src = 'about:blank';
+            img.removeAttribute('src');
+            document.body.style.overflow = '';
+            if (lastFocus) lastFocus.focus();
+        }
+
+        document.querySelectorAll('[data-pdf-viewer]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                open(a.getAttribute('href'), a.dataset.title || 'Documento');
+            });
+        });
+        img.addEventListener('click', function () { imgWrap.classList.toggle('is-zoomed'); });
+        modal.querySelector('.pdf-modal__close').addEventListener('click', close);
+        modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) close(); });
+    })();
+    </script>
+</body>
+</html>

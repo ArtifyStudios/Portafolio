@@ -290,174 +290,241 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-/* Animación de carrusel animación clientes*/
+/* Clientes: carrusel de dos filas, interactivo */
+(function () {
+    const marquee = document.getElementById('clMarquee');
+    if (!marquee) return;
 
-// Perfect Infinite Clients Animation Script
+    const originals = Array.from(marquee.querySelectorAll('.cl-card'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.addEventListener('DOMContentLoaded', function() {
-    const clientsCarousel = document.querySelector('.clients-carousel');
-    const clientsWrapper = document.querySelector('.clients-carousel-wrapper');
-    const clientLogos = document.querySelectorAll('.client-logo');
-    
-    // Ensure perfect infinite loop
-    function setupInfiniteLoop() {
-        const firstSet = clientsCarousel.children;
-        const totalItems = firstSet.length / 2; // Since we have duplicates
-        
-        // Calculate exact width for seamless loop
-        let totalWidth = 0;
-        for (let i = 0; i < totalItems; i++) {
-            const item = firstSet[i];
-            const itemWidth = item.offsetWidth;
-            const itemMargin = parseInt(getComputedStyle(item).marginLeft) + parseInt(getComputedStyle(item).marginRight);
-            totalWidth += itemWidth + itemMargin;
-        }
-        
-        // Set the exact animation distance
-        const keyframes = `
-            @keyframes scrollInfinite {
-                0% {
-                    transform: translateX(0);
-                }
-                100% {
-                    transform: translateX(-${totalWidth}px);
+    let rows = [];
+    let hover = false, focus = false, drag = null, justDragged = false;
+    let speedFactor = 1, last = 0, raf = 0, visible = true, lastWidth = 0;
+
+    function makeClone(node) {
+        const c = node.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.tabIndex = -1;
+        return c;
+    }
+
+    function apply(o) {
+        o.x = ((o.x % o.w) + o.w) % o.w;
+        o.track.style.transform = 'translate3d(' + (-o.x) + 'px,0,0)';
+    }
+
+    function build() {
+        marquee.classList.add('cl-live');
+        marquee.textContent = '';
+        lastWidth = marquee.clientWidth;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'cl-rows';
+
+        // Reparte las marcas en dos filas (si hay pocas, una sola)
+        const groups = originals.length > 3
+            ? [originals.filter((_, i) => i % 2 === 0), originals.filter((_, i) => i % 2 === 1)]
+            : [originals];
+
+        rows = groups.map((items, r) => {
+            const row = document.createElement('div');
+            row.className = 'cl-row';
+            const track = document.createElement('div');
+            track.className = 'cl-track';
+            items.forEach(n => track.appendChild(n));
+            row.appendChild(track);
+            wrap.appendChild(row);
+            return { row, track, items, dir: r % 2 === 0 ? 1 : -1, speed: r % 2 === 0 ? 38 : 32, x: 0, w: 1 };
+        });
+        marquee.appendChild(wrap);
+
+        if (reduce) return; // movimiento reducido: la fila se desliza a mano
+
+        rows.forEach(o => {
+            // Rellena hasta cubrir el ancho visible
+            let guard = 0;
+            while (o.track.offsetWidth < lastWidth + 60 && guard++ < 20) {
+                o.items.forEach(n => o.track.appendChild(makeClone(n)));
+            }
+            // Segunda mitad idéntica = bucle perfecto
+            Array.from(o.track.children).forEach(k => o.track.appendChild(makeClone(k)));
+            o.w = o.track.offsetWidth / 2 || 1;
+            o.x = o.dir > 0 ? 0 : o.w / 2;
+            apply(o);
+        });
+    }
+
+    function tick(t) {
+        const dt = Math.min((t - last) / 1000, 0.05);
+        last = t;
+        const target = (hover || focus || drag) ? 0 : 1;
+        speedFactor += (target - speedFactor) * Math.min(1, dt * 5);
+        rows.forEach(o => {
+            if (drag && drag.o === o && drag.moved) return;
+            o.x += o.dir * o.speed * speedFactor * dt;
+            apply(o);
+        });
+        raf = requestAnimationFrame(tick);
+    }
+
+    function start() {
+        if (reduce || raf || !visible) return;
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+    }
+    function stop() {
+        cancelAnimationFrame(raf);
+        raf = 0;
+    }
+
+    // Recorta el espacio vacío de cada logo para que la marca se vea grande
+    function loadImg(img) {
+        return new Promise(res => {
+            if (img.complete && img.naturalWidth) return res();
+            img.addEventListener('load', res, { once: true });
+            img.addEventListener('error', res, { once: true });
+        });
+    }
+    function trim(img) {
+        const w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h) return false;
+        img.style.setProperty('--nw', w);
+        img.style.setProperty('--nh', h);
+        let d;
+        try {
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0);
+            d = ctx.getImageData(0, 0, w, h).data; // falla si el navegador bloquea la lectura
+        } catch (e) { return false; }
+        // Fondo opaco solo si las 4 esquinas son del mismo color; si no, se usa la transparencia
+        const px4 = [0, (w - 1) * 4, (h - 1) * w * 4, ((h - 1) * w + w - 1) * 4];
+        const br = d[0], bg = d[1], bb = d[2];
+        const bgOpaque = px4.every(i => d[i + 3] >= 240 &&
+            Math.abs(d[i] - br) + Math.abs(d[i + 1] - bg) + Math.abs(d[i + 2] - bb) < 24);
+        let x0 = w, y0 = h, x1 = -1, y1 = -1;
+        for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+                const i = (y * w + x) * 4;
+                const isBg = d[i + 3] < 12 ||
+                    (bgOpaque && Math.abs(d[i] - br) + Math.abs(d[i + 1] - bg) + Math.abs(d[i + 2] - bb) < 36);
+                if (!isBg) {
+                    if (x < x0) x0 = x; if (x > x1) x1 = x;
+                    if (y < y0) y0 = y; if (y > y1) y1 = y;
                 }
             }
-        `;
-        
-        // Remove existing keyframes and add new ones
-        const existingStyle = document.getElementById('infinite-scroll-keyframes');
-        if (existingStyle) {
-            existingStyle.remove();
         }
-        
-        const style = document.createElement('style');
-        style.id = 'infinite-scroll-keyframes';
-        style.textContent = keyframes;
-        document.head.appendChild(style);
-        
-        // Apply the animation
-        clientsCarousel.style.animation = 'scrollInfinite 40s linear infinite';
+        if (x1 < 0) return true;
+        const px = Math.round(w * 0.01), py = Math.round(h * 0.01);
+        x0 = Math.max(0, x0 - px); y0 = Math.max(0, y0 - py);
+        x1 = Math.min(w - 1, x1 + px); y1 = Math.min(h - 1, y1 + py);
+        const cw = x1 - x0 + 1, ch = y1 - y0 + 1;
+        if (cw >= w * 0.96 && ch >= h * 0.96) return true; // ya estaba ajustado
+        const out = document.createElement('canvas');
+        out.width = cw; out.height = ch;
+        out.getContext('2d').drawImage(img, x0, y0, cw, ch, 0, 0, cw, ch);
+        try { img.src = out.toDataURL('image/png'); } catch (e) { return false; }
+        img.style.setProperty('--nw', cw);
+        img.style.setProperty('--nh', ch);
+        return true;
     }
-    
-    // Initialize after images load
-    let imagesLoaded = 0;
-    const totalImages = clientLogos.length;
-    
-    function checkAllLoaded() {
-        imagesLoaded++;
-        if (imagesLoaded >= totalImages) {
-            setTimeout(setupInfiniteLoop, 100); // Small delay to ensure layout is complete
-        }
+    function prepare() {
+        const jobs = originals.map(card => {
+            const img = card.querySelector('img');
+            if (!img) return Promise.resolve();
+            return loadImg(img).then(() => {
+                if (!trim(img)) card.classList.add('cl-zoom');
+            });
+        });
+        return Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 4000))]);
     }
-    
-    // Wait for layout to be ready
-    clientLogos.forEach(logo => {
-        if (logo.complete) {
-            checkAllLoaded();
-        } else {
-            logo.addEventListener('load', checkAllLoaded);
-        }
+
+    let ready = false;
+    marquee.classList.add('cl-wait');
+    prepare().catch(() => {}).then(() => {
+        build();
+        ready = true;
+        marquee.classList.remove('cl-wait');
+        start();
     });
-    
-    // Fallback: setup after a delay if images don't trigger load events
-    setTimeout(setupInfiniteLoop, 500);
-    
-    // Pause on hover
-    clientsWrapper.addEventListener('mouseenter', function() {
-        clientsCarousel.style.animationPlayState = 'paused';
+
+    // Solo se anima cuando la sección está en pantalla
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+            visible = entries[0].isIntersecting;
+            visible ? start() : stop();
+        }, { threshold: 0 }).observe(marquee);
+    }
+
+    // Hover: el carrusel se frena y la tarjeta tiene un foco de luz que sigue al cursor
+    marquee.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    marquee.addEventListener('pointerleave', () => { hover = false; });
+    marquee.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const card = e.target.closest('.cl-card');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
-    
-    clientsWrapper.addEventListener('mouseleave', function() {
-        clientsCarousel.style.animationPlayState = 'running';
-    });
-    
-    // Individual logo interactions
-    clientLogos.forEach((logo, index) => {
-        logo.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-8px) scale(1.1)';
-            this.style.zIndex = '10';
+
+    // Teclado: al enfocar una marca el carrusel se detiene
+    marquee.addEventListener('focusin', () => { focus = true; });
+    marquee.addEventListener('focusout', e => { focus = marquee.contains(e.relatedTarget); });
+
+    // Arrastrar con el mouse o el dedo para mover la fila a mano
+    if (!reduce) {
+        marquee.addEventListener('pointerdown', e => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            const rowEl = e.target.closest('.cl-row');
+            const o = rows.find(r => r.row === rowEl);
+            if (!o) return;
+            justDragged = false;
+            drag = { o, id: e.pointerId, startX: e.clientX, lastX: e.clientX, moved: false };
         });
-        
-        logo.addEventListener('mouseleave', function() {
-            this.style.transform = '';
-            this.style.zIndex = '';
+        window.addEventListener('pointermove', e => {
+            if (!drag || e.pointerId !== drag.id) return;
+            if (Math.abs(e.clientX - drag.startX) > 6) drag.moved = true;
+            if (drag.moved) {
+                drag.o.x -= e.clientX - drag.lastX;
+                apply(drag.o);
+                marquee.classList.add('cl-dragging');
+            }
+            drag.lastX = e.clientX;
         });
-    });
-    
-    // Performance optimization: pause when page is not visible
-    document.addEventListener('visibilitychange', function() {
-        if (document.hidden) {
-            clientsCarousel.style.animationPlayState = 'paused';
-        } else {
-            clientsCarousel.style.animationPlayState = 'running';
-        }
-    });
-    
-    // Recalculate on window resize
-    let resizeTimeout;
-    window.addEventListener('resize', function() {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(setupInfiniteLoop, 250);
-    });
-    
-    // Touch support for mobile
-    let startX = 0;
-    let currentX = 0;
-    let isDragging = false;
-    
-    clientsWrapper.addEventListener('touchstart', function(e) {
-        startX = e.touches[0].clientX;
-        isDragging = true;
-        clientsCarousel.style.animationPlayState = 'paused';
-    }, { passive: true });
-    
-    clientsWrapper.addEventListener('touchmove', function(e) {
-        if (!isDragging) return;
-        currentX = e.touches[0].clientX;
-        // Optional: Add manual scroll effect here
-    }, { passive: true });
-    
-    clientsWrapper.addEventListener('touchend', function() {
-        isDragging = false;
-        clientsCarousel.style.animationPlayState = 'running';
-    }, { passive: true });
-    
-    // Keyboard accessibility
-    clientsWrapper.addEventListener('keydown', function(e) {
-        if (e.key === ' ' || e.key === 'Spacebar') {
+        const endDrag = e => {
+            if (!drag || e.pointerId !== drag.id) return;
+            justDragged = drag.moved;
+            drag = null;
+            marquee.classList.remove('cl-dragging');
+        };
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+    }
+
+    // Un arrastre no abre el enlace; las marcas con href="#" no saltan al inicio
+    marquee.addEventListener('click', e => {
+        const a = e.target.closest('a.cl-card');
+        if (justDragged || (a && a.getAttribute('href') === '#')) {
             e.preventDefault();
-            const isRunning = clientsCarousel.style.animationPlayState !== 'paused';
-            clientsCarousel.style.animationPlayState = isRunning ? 'paused' : 'running';
+            e.stopPropagation();
         }
+        justDragged = false;
+    }, true);
+    marquee.addEventListener('dragstart', e => e.preventDefault());
+
+    // Recalcula al cambiar el ancho de la ventana
+    let rt;
+    window.addEventListener('resize', () => {
+        clearTimeout(rt);
+        rt = setTimeout(() => {
+            if (ready && Math.abs(marquee.clientWidth - lastWidth) > 4) build();
+        }, 250);
     });
-    
-    // Make wrapper focusable for keyboard interaction
-    clientsWrapper.setAttribute('tabindex', '0');
-    clientsWrapper.setAttribute('aria-label', 'Carrusel de clientes - Presiona espacio para pausar/reanudar');
-    
-    console.log('Perfect infinite clients animation initialized!');
-});
-
-// Utility function to ensure smooth animation restart
-function restartAnimation() {
-    const carousel = document.querySelector('.clients-carousel');
-    carousel.style.animation = 'none';
-    carousel.offsetHeight; // Trigger reflow
-    carousel.style.animation = 'scrollInfinite 40s linear infinite';
-}
-
-// Export for external use
-window.ClientsAnimation = {
-    restart: restartAnimation,
-    pause: () => {
-        document.querySelector('.clients-carousel').style.animationPlayState = 'paused';
-    },
-    play: () => {
-        document.querySelector('.clients-carousel').style.animationPlayState = 'running';
-    }
-};
-/* Animación de carrusel animación clientes*/
+})();
+/* Fin clientes */
 
 // hero seccion
 
@@ -1766,3 +1833,162 @@ var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
   return new bootstrap.Tooltip(tooltipTriggerEl)
 });
 document.head.appendChild(style);
+
+/* ==========================================================
+   TESTIMONIOS — render, marquee, contadores y spotlight
+   Para agregar una opinión: súmala al arreglo TESTIMONIALS.
+   ========================================================== */
+(function () {
+    var section = document.getElementById('testimonials');
+    var marquee = document.getElementById('tmMarquee');
+    if (!section || !marquee) return;
+    section.classList.add('tm-js');
+
+    // ⚠️ Las entradas con demo:true son EJEMPLOS para ver el diseño con más tarjetas.
+    //    Reemplázalas por opiniones reales de tus clientes (o bórralas) antes de publicar.
+    var TESTIMONIALS = [
+        { name: 'Marcela Villamil Torres', role: 'Administradora de empresas', tag: 'Branding', rating: 5,
+          text: 'Mucha creatividad y seriedad en la entrega de sus trabajos. Si quieres darle una excelente imagen corporativa a tu organización, recomiendo a Artify.' },
+        { name: 'Camilo Restrepo', role: 'Fundador de cafetería', tag: 'Branding', rating: 5, demo: true,
+          text: 'Necesitábamos un logo y terminamos con una identidad completa. Cada propuesta tenía un porqué detrás y eso se nota en el resultado final.' },
+        { name: 'Valentina Ospina', role: 'Diseñadora de producto', tag: 'Render 3D', rating: 5, demo: true,
+          text: 'Los renders de nuestro producto parecen sacados de una campaña internacional. Nos ahorraron una sesión de fotos completa.' },
+        { name: 'Isabel Cortés Medina', role: 'Consultora en marketing digital', tag: 'Branding', rating: 5, featured: true,
+          text: 'Me impresionó el nivel de profesionalismo y creatividad del equipo. Desde el primer contacto mostraron empatía, organización y dominio técnico. El resultado final superó nuestras expectativas y fue clave para lanzar nuestra marca al mercado.' },
+        { name: 'Nicolas Barbosa Santana', role: 'Contador', tag: 'Branding', rating: 5,
+          text: 'It is a great company, produces good logos and performs a very effective accompaniment. This company not only designs logos, also produce a great high quality brand design, also have other services just like photo montages and a very good 3D design, i recommend this company because helps me to start with my new company.' },
+        { name: 'Andrés Mejía', role: 'Gerente de operaciones', tag: 'Proceso', rating: 5, demo: true,
+          text: 'Comunicación clara en todo momento, avances constantes y cero sorpresas. Da gusto trabajar con alguien que respeta los tiempos del cliente.' },
+        { name: 'Juliana Ríos', role: 'Directora de startup', tag: 'Animación', rating: 5, demo: true,
+          text: 'La animación explicó en 40 segundos lo que nos tomaba una reunión entera. Nuestros inversionistas quedaron fascinados.' },
+        { name: 'David Herrera Suárez', role: 'Arquitecto, Vértice Constructora', tag: 'Visualización 3D', rating: 5,
+          text: 'Artify Studios no solo cumplió con lo prometido, sino que también aportó ideas valiosas que mejoraron mucho nuestro proyecto. El resultado en 3D fue espectacular, con una calidad visual que realmente marca la diferencia.' },
+        { name: 'Natalia Rincón Álvarez', role: 'Directora Creativa, Hello Games', tag: 'Animación 3D', rating: 5, featured: true,
+          text: 'El nivel de detalle en cada escena animada fue impresionante. Nos entregaron exactamente lo que queríamos, incluso antes del plazo acordado. Altamente recomendados para proyectos que requieren alto nivel técnico y estético.' },
+        { name: 'Sebastián Cano', role: 'Ingeniero civil', tag: 'Visualización 3D', rating: 5, demo: true,
+          text: 'Pasamos de un plano a poder recorrer el proyecto antes de construirlo. Los clientes lo entienden a la primera.' },
+        { name: 'Paola Duque', role: 'Directora de mercadeo', tag: 'Fotomontaje', rating: 5, demo: true,
+          text: 'Pedimos un montaje fotográfico para una campaña y el resultado fue tan realista que nadie notó que era digital.' },
+        { name: 'Laura Gómez', role: 'Arquitecta, Espacios Futuros', tag: 'Visualización 3D', rating: 5,
+          text: 'La capacidad de Artify Studios para convertir ideas abstractas en visualizaciones concretas es asombrosa. Su trabajo fue fundamental para que nuestro proyecto obtuviera visión 3D.' }
+    ];
+
+    if (TESTIMONIALS.some(function (t) { return t.demo; }) && window.console) {
+        console.warn('[Testimonios] Hay opiniones de EJEMPLO (demo:true). Reemplázalas por reales antes de publicar.');
+    }
+
+    function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+    }
+    function initials(name) {
+        var p = name.trim().split(/\s+/);
+        return (p[0][0] + (p.length > 1 ? p[1][0] : '')).toUpperCase();
+    }
+    function card(t) {
+        var c = el('article', 'tm-card' + (t.featured ? ' tm-card--featured' : ''));
+        c.appendChild(el('span', 'tm-qmark', '\u201C'));
+
+        var top = el('div', 'tm-top');
+        var stars = el('div', 'tm-stars');
+        stars.setAttribute('aria-label', t.rating + ' de 5 estrellas');
+        for (var i = 0; i < t.rating; i++) stars.appendChild(el('i', 'bi bi-star-fill'));
+        top.appendChild(stars);
+        if (t.tag) top.appendChild(el('span', 'tm-tag', t.tag));
+        c.appendChild(top);
+
+        c.appendChild(el('p', 'tm-text', '\u201C' + t.text + '\u201D'));
+
+        var a = el('div', 'tm-author');
+        a.appendChild(el('div', 'tm-avatar', initials(t.name)));
+        var info = el('div');
+        info.appendChild(el('div', 'tm-name', t.name));
+        info.appendChild(el('div', 'tm-role', t.role));
+        a.appendChild(info);
+        c.appendChild(a);
+        return c;
+    }
+    function row(items, reverse) {
+        var r = el('div', 'tm-row' + (reverse ? ' tm-row--rev' : ''));
+        [0, 1].forEach(function (copy) {
+            var frag = document.createDocumentFragment();
+            items.forEach(function (t) {
+                var c = card(t);
+                if (copy) c.setAttribute('aria-hidden', 'true');
+                frag.appendChild(c);
+            });
+            r.appendChild(frag);
+        });
+        // El segundo juego es el duplicado para el bucle infinito
+        var kids = r.children, half = kids.length / 2;
+        for (var i = half; i < kids.length; i++) kids[i].setAttribute('aria-hidden', 'true');
+        r.setAttribute('aria-hidden', 'false');
+        return r;
+    }
+
+    var r1 = TESTIMONIALS.filter(function (_, i) { return i % 2 === 0; });
+    var r2 = TESTIMONIALS.filter(function (_, i) { return i % 2 === 1; });
+    var row1 = row(r1, false), row2 = row(r2, true);
+    marquee.appendChild(row1);
+    marquee.appendChild(row2);
+
+    // Velocidad constante sin importar cuántas tarjetas haya
+    function setSpeed() {
+        [row1, row2].forEach(function (r) {
+            r.style.setProperty('--tm-speed', Math.max(30, (r.scrollWidth / 2) / 45) + 's');
+        });
+    }
+    setSpeed();
+    window.addEventListener('load', setSpeed);
+    window.addEventListener('resize', setSpeed);
+
+    // Estadísticas calculadas de los datos
+    var avg = TESTIMONIALS.reduce(function (s, t) { return s + t.rating; }, 0) / TESTIMONIALS.length;
+    var rec = TESTIMONIALS.filter(function (t) { return t.rating >= 4; }).length / TESTIMONIALS.length * 100;
+    document.getElementById('tmStatAvg').setAttribute('data-count', avg.toFixed(1));
+    document.getElementById('tmStatRec').setAttribute('data-count', Math.round(rec));
+
+    // Spotlight que sigue al cursor
+    marquee.addEventListener('pointermove', function (e) {
+        var c = e.target.closest && e.target.closest('.tm-card');
+        if (!c) return;
+        var b = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - b.top) + 'px');
+    });
+
+    // Contadores
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function countUp() {
+        section.querySelectorAll('[data-count]').forEach(function (n) {
+            var end = parseFloat(n.getAttribute('data-count'));
+            var dec = parseInt(n.getAttribute('data-decimals') || '0', 10);
+            var suf = n.getAttribute('data-suffix') || '';
+            if (reduce) { n.textContent = end.toFixed(dec) + suf; return; }
+            var t0 = null, dur = 1600;
+            (function step(ts) {
+                if (!t0) t0 = ts;
+                var p = Math.min((ts - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+                n.textContent = (end * eased).toFixed(dec) + suf;
+                if (p < 1) requestAnimationFrame(step);
+            })(performance.now());
+        });
+    }
+
+    // Aparición al entrar en pantalla
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                section.classList.add('tm-in');
+                countUp();
+                io.disconnect();
+            }
+        }, { threshold: 0.15 });
+        io.observe(section);
+    } else {
+        section.classList.add('tm-in');
+        countUp();
+    }
+})();

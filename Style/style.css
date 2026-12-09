@@ -3945,3 +3945,389 @@ html[lang="zh-Hans"] *, html[lang="ja"] * { word-break: normal; line-break: stri
         padding: 1.5rem 1rem;
     }
 }
+
+/* ===== Habilidades: versión simple ===== */
+.sw-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 900px; margin: 0 auto; }
+.sw-tile { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 14px; align-items: center; padding: 12px 16px; background: #1a1a1a; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; text-align: left; transition: border-color .2s ease, background .2s ease; }
+.sw-tile:hover { border-color: rgba(217,72,95,.55); background: #1f1a1b; }
+.sw-tile img { grid-row: 1 / 3; width: 44px; height: 44px; object-fit: cover; border-radius: 10px; margin: 0; }
+.sw-tile h3 { margin: 0; font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; align-self: end; }
+.sw-tile p { margin: 2px 0 0; font-size: .82rem; color: #9ca3af; line-height: 1.2; align-self: start; }
+
+.sw-also { margin: 28px auto 0; max-width: 760px; text-align: center; color: #9ca3af; font-size: .92rem; line-height: 1.8; }
+.sw-also span { display: block; margin-bottom: 2px; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--purple-light); }
+
+.sw-stats { display: flex; justify-content: center; gap: 48px; margin: 32px auto 0; padding-top: 24px; max-width: 900px; border-top: 1px solid rgba(255,255,255,.08); }
+.sw-stats > div { text-align: center; }
+.sw-stats .overview-number { font-size: 1.7rem; margin-bottom: 0; }
+.sw-stats .overview-label { font-size: .78rem; }
+
+@media (max-width: 767px) { .sw-tiles { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 479px) { .sw-tiles { grid-template-columns: 1fr; } .sw-stats { gap: 24px; } }
+
+/* ===== Visor de documentos (PDF / imagen) ===== */
+.pdf-modal { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(0,0,0,.82); backdrop-filter: blur(6px); }
+.pdf-modal.is-open { display: flex; }
+.pdf-modal__box { width: min(960px, 100%); height: min(90vh, 100%); display: flex; flex-direction: column; background: #0d0d0f; border: 1px solid rgba(230,57,80,.45); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.pdf-modal__bar { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border-bottom: 1px solid rgba(255,255,255,.08); color: #f2f2f2; font-weight: 600; }
+.pdf-modal__title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdf-modal__action, .pdf-modal__close { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #f2f2f2; font-size: .85rem; text-decoration: none; cursor: pointer; transition: border-color .2s, color .2s; }
+.pdf-modal__action:hover, .pdf-modal__close:hover { border-color: #e63950; color: #fff; }
+.pdf-modal__frame { flex: 1; width: 100%; border: 0; background: #fff; }
+.pdf-modal__imgwrap { flex: 1; min-height: 0; display: none; align-items: center; justify-content: center; padding: 1rem; background: #08080a; overflow: auto; }
+.pdf-modal__imgwrap img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; cursor: zoom-in; }
+.pdf-modal__imgwrap.is-zoomed { align-items: flex-start; justify-content: flex-start; }
+.pdf-modal__imgwrap.is-zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
+@media (max-width: 576px) { .pdf-modal { padding: 0; } .pdf-modal__box { height: 100%; border-radius: 0; } }
+/* ===== Header: evitar que el botón Contacto se salga de la píldora ===== */
+.nav-modern .navbar-nav .nav-link,
+.nav-modern .nav-cta,
+.nav-modern .lang-btn { white-space: nowrap; }
+
+@media (min-width: 992px) {
+    .nav-modern .navbar-collapse { min-width: 0; gap: 8px; }
+    .nav-modern .navbar-nav { flex-wrap: nowrap; min-width: 0; }
+    /* al hacer scroll se estrecha, pero nunca por debajo de lo que ocupa el contenido */
+    .nav-modern.is-scrolled .nav-pill { max-width: 1040px; }
+}
+
+/* pantallas medianas (992–1199): todo un poco más compacto */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .nav-modern.is-scrolled .nav-pill { max-width: 1120px; }
+    .nav-modern .nav-pill { padding: 8px 8px 8px 14px; }
+    .nav-modern .navbar-brand img { height: 26px; }
+    .nav-modern .navbar-nav { gap: 0; }
+    .nav-modern .navbar-nav .nav-link { padding: 9px 8px; font-size: .84rem; }
+    .nav-modern .navbar-nav .nav-link::after { left: 8px; right: 8px; }
+    .nav-modern .navbar-nav .nav-link:hover::after,
+    .nav-modern .navbar-nav .nav-link.active::after { left: 8px; }
+    .nav-modern .nav-cta { padding: 9px 14px; font-size: .84rem; }
+    .nav-modern .lang-btn { padding: 0 8px; }
+}
+
+/* ===== Video inspiracional (Héctor Gallego) ===== */
+.inspiration-section{padding:80px 0;background:#000;position:relative}
+.inspo-wrap{max-width:960px;margin:0 auto}
+.inspo-player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111;border:1px solid rgba(217,72,95,.35);box-shadow:0 20px 60px rgba(169,47,67,.18)}
+.inspo-player video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.inspo-soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#1a1a1a,#2a0f15);color:#9ca3af;font-weight:600}
+.inspo-soon[hidden]{display:none}
+.inspo-soon i{font-size:3.2rem;color:var(--purple-primary)}
+.inspo-caption{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;color:#e5e7eb}
+.inspo-caption i{color:var(--purple-primary);font-size:1.4rem}
+.inspo-caption strong{display:block;color:#fff;line-height:1.2}
+.inspo-caption span{font-size:.9rem;color:#9ca3af}
+@media (max-width:767.98px){
+    .inspiration-section{padding:40px 0}
+    .inspo-player{border-radius:12px}
+}
+
+/* ==========================================================
+   TESTIMONIOS — marquee doble, tarjetas con spotlight
+   ========================================================== */
+.tm-section { position: relative; overflow: hidden; padding: 5rem 0 4rem !important; }
+
+.tm-glow { position: absolute; border-radius: 50%; filter: blur(110px); pointer-events: none; animation: tmFloat 14s ease-in-out infinite alternate; }
+.tm-glow--a { width: 420px; height: 420px; background: var(--purple-primary); top: -120px; left: -120px; opacity: .26; }
+.tm-glow--b { width: 380px; height: 380px; background: #8b5cf6; bottom: -140px; right: -100px; opacity: .16; animation-delay: -6s; }
+@keyframes tmFloat { to { transform: translate(60px, 40px) scale(1.15); } }
+
+/* Aparición al hacer scroll (solo se oculta si JS está activo) */
+.tm-js .tm-reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease var(--d, 0s), transform .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }
+.tm-js.tm-in .tm-reveal { opacity: 1; transform: none; }
+
+/* Estadísticas */
+.tm-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+.tm-stat { min-width: 190px; padding: 1.1rem 1.6rem; text-align: center; border-radius: 18px;
+    background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tm-stat__num { display: block; font-size: 2.3rem; font-weight: 700; line-height: 1.1;
+    background: linear-gradient(135deg, #fff, var(--purple-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tm-stat__label { font-size: .8rem; color: var(--text-muted); }
+
+/* Marquee */
+.tm-marquee { position: relative; display: flex; flex-direction: column; gap: 1.25rem; padding: .75rem 0 2rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+.tm-row { display: flex; width: max-content; gap: 1.25rem; animation: tmScroll var(--tm-speed, 70s) linear infinite; will-change: transform; }
+.tm-row--rev { animation-direction: reverse; }
+.tm-marquee:hover .tm-row { animation-play-state: paused; }
+@keyframes tmScroll { to { transform: translateX(calc(-50% - .625rem)); } }
+
+/* Tarjeta */
+.tm-card { position: relative; flex: 0 0 auto; width: 360px; display: flex; flex-direction: column; padding: 1.5rem; overflow: hidden;
+    border-radius: 20px; border: 1px solid rgba(255, 255, 255, .09);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+.tm-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(217, 72, 95, .24), transparent 60%); }
+.tm-card:hover { transform: translateY(-6px); border-color: rgba(217, 72, 95, .55); box-shadow: 0 18px 40px rgba(217, 72, 95, .18); }
+.tm-card:hover::before { opacity: 1; }
+
+.tm-card--featured { width: 430px; border-color: rgba(217, 72, 95, .4);
+    background: linear-gradient(135deg, rgba(217, 72, 95, .22), rgba(139, 92, 246, .12)); }
+.tm-card--featured .tm-text { font-size: 1.02rem; color: #f3f4f6; }
+
+.tm-qmark { position: absolute; top: .4rem; right: 1.2rem; font: 700 5rem/1 Georgia, serif; color: rgba(217, 72, 95, .2); pointer-events: none; }
+
+.tm-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; position: relative; }
+.tm-stars { color: #fbbf24; font-size: .95rem; letter-spacing: 2px; white-space: nowrap; }
+.tm-stars i { display: inline-block; transition: transform .35s cubic-bezier(.3, 1.8, .5, 1); }
+.tm-card:hover .tm-stars i { transform: scale(1.3) rotate(-8deg); }
+.tm-card:hover .tm-stars i:nth-child(2) { transition-delay: .04s; }
+.tm-card:hover .tm-stars i:nth-child(3) { transition-delay: .08s; }
+.tm-card:hover .tm-stars i:nth-child(4) { transition-delay: .12s; }
+.tm-card:hover .tm-stars i:nth-child(5) { transition-delay: .16s; }
+
+.tm-tag { font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: .25rem .65rem; border-radius: 999px;
+    color: var(--purple-light); background: rgba(217, 72, 95, .12); border: 1px solid rgba(217, 72, 95, .35); }
+
+.tm-text { flex: 1 1 auto; margin: 1rem 0 1.4rem; font-size: .95rem; line-height: 1.65; color: #d1d5db; position: relative; }
+
+.tm-author { display: flex; align-items: center; gap: .85rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .08); position: relative; }
+.tm-avatar { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem; color: #fff; background: linear-gradient(135deg, var(--purple-primary), #8b5cf6);
+    box-shadow: 0 0 0 3px rgba(217, 72, 95, .18); }
+.tm-name { color: #fff; font-weight: 600; font-size: .95rem; line-height: 1.2; }
+.tm-role { color: var(--text-muted); font-size: .8rem; }
+
+@media (max-width: 575.98px) {
+    .tm-card { width: 295px; padding: 1.25rem; }
+    .tm-card--featured { width: 330px; }
+    .tm-stat { min-width: 140px; padding: .9rem 1rem; }
+    .tm-stat__label { font-size: .72rem; }
+}
+
+/* Movimiento reducido: sin animación, se desliza a mano */
+@media (prefers-reduced-motion: reduce) {
+    .tm-glow, .tm-row { animation: none !important; }
+    .tm-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scroll-snap-type: x proximity; }
+    .tm-card { scroll-snap-align: start; }
+    .tm-row[aria-hidden="true"] { display: none; }
+    .tm-js .tm-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+
+/* ============================================================
+   CLIENTES · carrusel de dos filas (marcas con enlace)
+   Sustituye al carrusel anterior; el resto de la web no cambia.
+   ============================================================ */
+#clients .cl-stage {
+    position: relative;
+    isolation: isolate;
+    margin: 2rem 0 0.5rem;
+}
+
+/* Resplandor suave detrás del carrusel */
+#clients .cl-stage::before {
+    content: '';
+    position: absolute;
+    inset: -30px 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(143, 29, 44, 0.22), transparent 70%);
+    pointer-events: none;
+}
+
+#clients .cl-marquee.cl-live {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+/* Sin JavaScript: las marcas se ven en cuadrícula */
+#clients .cl-marquee:not(.cl-live) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+#clients .cl-marquee:not(.cl-live) .cl-card {
+    width: auto;
+    margin: 0;
+}
+
+#clients .cl-rows {
+    display: flex;
+    flex-direction: column;
+}
+
+#clients .cl-row {
+    overflow: hidden;
+    overflow: clip;
+    padding: 14px 0;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+#clients .cl-marquee.cl-dragging .cl-row {
+    cursor: grabbing;
+}
+
+#clients .cl-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+/* Entrada suave una vez recortados los logos */
+#clients .cl-marquee.cl-wait { opacity: 0; }
+#clients .cl-marquee { transition: opacity 0.5s ease; }
+
+/* ---------- Tarjeta de marca ---------- */
+#clients .cl-card {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    flex: 0 0 auto;
+    width: 250px;
+    height: 165px;
+    margin-right: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1.9rem;
+    border-radius: 16px;
+    background: linear-gradient(155deg, #1b1b1b 0%, #0d0d0d 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.45);
+    color: var(--text-muted);
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease,
+                box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+/* Foco de luz que sigue al cursor */
+#clients .cl-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(240px circle at var(--mx) var(--my), rgba(217, 72, 95, 0.30), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Destello que cruza la tarjeta */
+#clients .cl-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 35%;
+    height: 200%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    transform: rotate(20deg) translateX(0);
+    transition: transform 0.9s ease;
+}
+
+#clients .cl-card:hover,
+#clients .cl-card:focus-visible {
+    transform: translateY(-6px);
+    border-color: rgba(217, 72, 95, 0.65);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 40px rgba(143, 29, 44, 0.38);
+    color: var(--text-primary);
+}
+
+#clients .cl-card:hover::before,
+#clients .cl-card:focus-visible::before { opacity: 1; }
+
+#clients .cl-card:hover::after,
+#clients .cl-card:focus-visible::after { transform: rotate(20deg) translateX(520%); }
+
+#clients .cl-card:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 3px;
+}
+
+/* El resto de tarjetas baja de intensidad cuando miras una */
+@media (hover: hover) and (pointer: fine) {
+    #clients .cl-marquee.cl-live:hover .cl-card:not(:hover) { opacity: 0.5; }
+}
+
+#clients .cl-card__logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Halo detrás del logo */
+#clients .cl-card__logo::before {
+    content: '';
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217, 72, 95, 0.28), transparent 70%);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+#clients .cl-card:hover .cl-card__logo::before,
+#clients .cl-card:focus-visible .cl-card__logo::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#clients .cl-card__logo img {
+    position: relative;
+    flex: none;
+    /* Tamaño por layout (no por transform) para que el logo se dibuje nítido */
+    width: calc(100% * var(--zoom, 1));
+    height: calc(100% * var(--zoom, 1));
+    /* No se amplía más de ~15 % sobre su resolución real (evita pixelado) */
+    max-width: min(calc(var(--nw, 9999) * 1px * 1.15), var(--cap, 440px));
+    max-height: min(calc(var(--nh, 9999) * 1px * 1.15), var(--cap-h, 260px));
+    object-fit: contain;
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Si el navegador no deja recortar el logo solo (p. ej. abriendo el archivo en local),
+   se amplía un poco para compensar el margen vacío del PNG. Ajustable por marca con --zoom */
+#clients .cl-card.cl-zoom { --zoom: 1.9; }
+
+#clients .cl-card:hover .cl-card__logo img,
+#clients .cl-card:focus-visible .cl-card__logo img {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px rgba(217, 72, 95, 0.35));
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 768px) {
+    #clients .cl-card {
+        --cap: 330px;
+        --cap-h: 190px;
+        width: 200px;
+        height: 135px;
+        margin-right: 12px;
+        padding: 1.2rem 1.5rem;
+    }
+    #clients .cl-marquee.cl-live {
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+    }
+}
+
+/* Movimiento reducido: filas que se deslizan a mano */
+@media (prefers-reduced-motion: reduce) {
+    #clients .cl-row {
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+    }
+    #clients .cl-card { scroll-snap-align: start; }
+    #clients .cl-card,
+    #clients .cl-card::after,
+    #clients .cl-card__logo img { transition: none; }
+}
+
+/* El cursor de "mano" solo aparece en tarjetas con enlace real */
+#clients .cl-card[href]:not([href="#"]) { cursor: pointer; }
