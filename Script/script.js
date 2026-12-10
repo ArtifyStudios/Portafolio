@@ -836,6 +836,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize filtering
     initializeFiltering();
     
+    // Filtro desde la URL (enlaces del footer): cursos.html?software=maya
+    const presetFilter = new URLSearchParams(location.search).get('software');
+    if (presetFilter && /^[a-z-]+$/.test(presetFilter)) {
+        const presetBtn = document.querySelector('.course-categories .btn[data-filter="' + presetFilter + '"]');
+        if (presetBtn) presetBtn.click();
+    }
+    
     // Course Card Hover Effects
     const courseCards = document.querySelectorAll('.course-card');
     
@@ -1889,8 +1896,6 @@ document.head.appendChild(style);
     }
     function card(t) {
         var c = el('article', 'tm-card' + (t.featured ? ' tm-card--featured' : ''));
-        c.appendChild(el('span', 'tm-qmark', '\u201C'));
-
         var top = el('div', 'tm-top');
         var stars = el('div', 'tm-stars');
         stars.setAttribute('aria-label', t.rating + ' de 5 estrellas');
@@ -1902,7 +1907,6 @@ document.head.appendChild(style);
         c.appendChild(el('p', 'tm-text', '\u201C' + t.text + '\u201D'));
 
         var a = el('div', 'tm-author');
-        a.appendChild(el('div', 'tm-avatar', initials(t.name)));
         var info = el('div');
         info.appendChild(el('div', 'tm-name', t.name));
         info.appendChild(el('div', 'tm-role', t.role));

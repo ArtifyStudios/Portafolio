@@ -4331,3 +4331,158 @@ html[lang="zh-Hans"] *, html[lang="ja"] * { word-break: normal; line-break: stri
 
 /* El cursor de "mano" solo aparece en tarjetas con enlace real */
 #clients .cl-card[href]:not([href="#"]) { cursor: pointer; }
+
+/* ============================================================
+   FOOTER DE CRISTAL · mismo lenguaje que la píldora del header
+   Panel esmerilado flotante, línea de luz arriba y luces de
+   acento detrás para que el desenfoque se note.
+   ============================================================ */
+.modern-footer.footer-shell {
+    padding: 72px 0 32px;
+}
+
+.footer-shell > .container {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-glass {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 56px 64px 0;
+    border-radius: 24px;
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 38%),
+        rgba(18, 18, 22, 0.55);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* línea de luz en el borde superior, igual que el header */
+.footer-glass::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 22%;
+    right: 22%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), var(--purple-light), transparent);
+    opacity: .75;
+    pointer-events: none;
+    transition: left .55s ease, right .55s ease, opacity .35s ease;
+}
+.footer-glass:hover::before { left: 8%; right: 8%; opacity: 1; }
+
+.footer-glass .footer-description { margin-bottom: 1.5rem; max-width: 460px; }
+.footer-glass .social-links { margin-top: 0; }
+.footer-glass .footer-section { margin-bottom: 1.5rem; }
+.footer-glass .footer-links a {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 15px;
+    transition: color .25s ease, transform .25s ease;
+}
+/* el desplazamiento se hace con transform: no cambia el ancho de la columna,
+   así las demás columnas no se mueven */
+.footer-glass .footer-links a:hover {
+    padding-left: 15px;
+    transform: translateX(5px);
+}
+
+/* redes como pequeñas burbujas de cristal */
+.footer-glass .social-link {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--footer-text);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.footer-glass .social-link:hover {
+    background: var(--purple-primary);
+    border-color: var(--purple-light);
+    color: #fff;
+}
+
+/* panel más ancho que el container de Bootstrap */
+.footer-shell > .container { max-width: 1480px; }
+
+/* columnas de enlaces: mismo espacio entre las tres */
+.footer-cols {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    column-gap: clamp(2rem, 4vw, 5rem);
+    row-gap: 1.5rem;
+    justify-content: end;
+}
+.footer-cols .footer-section { margin-bottom: 0; }
+
+@media (max-width: 1199.98px) {
+    .footer-cols { justify-content: start; }
+    .footer-glass .footer-brand { margin-bottom: 1rem; }
+}
+@media (max-width: 575.98px) {
+    .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+    .footer-glass .footer-links a { white-space: normal; }
+}
+
+/* barra inferior dentro del mismo panel */
+.footer-glass-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 1rem;
+    padding: 22px 0 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.footer-copy {
+    margin: 0;
+    color: var(--footer-text-muted);
+    font-size: 0.9rem;
+}
+
+/* luces de acento detrás del cristal */
+.footer-shell .footer-bg-elements { z-index: 0; }
+.footer-shell .bg-element {
+    background: radial-gradient(circle, rgba(201, 74, 90, 0.45) 0%, rgba(143, 29, 44, 0) 70%);
+    filter: blur(8px);
+}
+.footer-shell .bg-element-1 { width: 320px; height: 320px; top: 4%; right: 12%; }
+.footer-shell .bg-element-2 { width: 260px; height: 260px; bottom: 6%; left: 8%; }
+.footer-shell .bg-element-3 { width: 180px; height: 180px; top: 40%; right: 42%; opacity: .7; }
+
+.footer-glass a:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+@media (max-width: 991.98px) {
+    .modern-footer.footer-shell { padding: 56px 0 24px; }
+    .footer-glass { padding: 36px 32px 0; }
+    .footer-glass .footer-brand { margin-bottom: 1rem; }
+}
+
+@media (max-width: 767.98px) {
+    .footer-glass { padding: 30px 22px 0; border-radius: 20px; }
+    .footer-glass-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-glass-bottom .footer-bottom-links {
+        justify-content: center;
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-shell .bg-element { animation: none; }
+    .footer-glass::before { transition: none; }
+    .footer-glass .footer-links a:hover { transform: none; }
+}
