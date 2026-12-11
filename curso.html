@@ -51,6 +51,9 @@
         .cd-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
         .cd-tag { font-size: .75rem; font-weight: 600; padding: .2rem .65rem; border-radius: 20px; border: 1px solid rgba(217, 72, 95, .5); background: rgba(217, 72, 95, .1); color: var(--purple-light); }
         .cd-actions { display: grid; gap: .6rem; margin-top: 1.4rem; }
+        .cd-captcha-form { display: grid; gap: .6rem; }
+        .cd-captcha-form > div[data-netlify-recaptcha] { display: flex; justify-content: center; overflow: hidden; }
+        .cd-captcha-note { margin: 0; text-align: center; font-size: .78rem; color: var(--text-muted); }
 
 
         .cd-pager { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; border-top: 1px solid var(--border-color); margin-top: 3rem; padding-top: 1.5rem; }
@@ -138,7 +141,13 @@
                                 <div><div class="cd-row-label">Precio</div><div class="cd-row-value price"><span id="cdPrice"></span> <small class="text-muted fw-normal fs-6">COP</small></div></div></div>
 
                             <div class="cd-actions">
-                                <a id="cdBuy" href="https://www.patreon.com/c/artifystudiosinc" class="btn btn-purple" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-2"></i>Ir al curso en Patreon</a>
+                                <form id="cdBuyForm" name="curso-acceso" method="POST" action="/ir-al-curso.html" data-netlify="true" data-netlify-recaptcha="true" class="cd-captcha-form">
+                                    <input type="hidden" name="form-name" value="curso-acceso">
+                                    <input type="hidden" name="curso" id="cdCursoInput" value="">
+                                    <div data-netlify-recaptcha="true"></div>
+                                    <button type="submit" id="cdBuy" class="btn btn-purple w-100"><i class="bi bi-box-arrow-up-right me-2"></i>Ir al curso en Patreon</button>
+                                    <p class="cd-captcha-note"><i class="bi bi-shield-check me-1"></i>Protegido por reCAPTCHA</p>
+                                </form>
                                 <a href="https://wa.link/yu2avl" class="btn btn-outline-purple" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2"></i>Resolver dudas</a>
                             </div>
                         </aside>
@@ -358,7 +367,17 @@
         $('cdTopics').innerHTML = c.topics.map(t => `<span class="cd-tag">${t}</span>`).join('');
         $('cdLevel').textContent = c.level;
         $('cdPrice').textContent = c.price;
-        $('cdBuy').href = c.buy;
+        $('cdCursoInput').value = id;
+
+        // Solo para pruebas en tu computador: Netlify no existe en local, así que no hay reCAPTCHA.
+        // En el sitio publicado (Netlify) esto no se ejecuta y la verificación es obligatoria.
+        const isLocal = location.protocol === 'file:' || ['localhost', '127.0.0.1', ''].includes(location.hostname);
+        if (isLocal) {
+            $('cdBuyForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                window.open(c.buy, '_blank', 'noopener');
+            });
+        }
 
         const i = ORDER.indexOf(id);
         $('cdPrev').href = 'curso.html?id=' + ORDER[(i - 1 + ORDER.length) % ORDER.length];
