@@ -52,7 +52,9 @@
         .cd-tag { font-size: .75rem; font-weight: 600; padding: .2rem .65rem; border-radius: 20px; border: 1px solid rgba(217, 72, 95, .5); background: rgba(217, 72, 95, .1); color: var(--purple-light); }
         .cd-actions { display: grid; gap: .6rem; margin-top: 1.4rem; }
         .cd-captcha-form { display: grid; gap: .6rem; }
-        .cd-captcha-form > div[data-netlify-recaptcha] { display: flex; justify-content: center; overflow: hidden; }
+        .cd-captcha-form > div[data-netlify-recaptcha] { display: flex; justify-content: center; overflow: hidden; max-height: 0; opacity: 0; margin: 0; transition: max-height .45s ease, opacity .3s ease, margin .3s ease; }
+        .cd-captcha-form.captcha-open > div[data-netlify-recaptcha] { max-height: 140px; opacity: 1; margin-bottom: .25rem; }
+        @media (prefers-reduced-motion: reduce) { .cd-captcha-form > div[data-netlify-recaptcha] { transition: none; } }
         .cd-captcha-note { margin: 0; text-align: center; font-size: .78rem; color: var(--text-muted); }
 
 
@@ -372,10 +374,24 @@
         // Solo para pruebas en tu computador: Netlify no existe en local, así que no hay reCAPTCHA.
         // En el sitio publicado (Netlify) esto no se ejecuta y la verificación es obligatoria.
         const isLocal = location.protocol === 'file:' || ['localhost', '127.0.0.1', ''].includes(location.hostname);
+        const form = $('cdBuyForm');
         if (isLocal) {
-            $('cdBuyForm').addEventListener('submit', function (e) {
+            form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 window.open(c.buy, '_blank', 'noopener');
+            });
+        } else {
+            // 1.er clic: despliega el reCAPTCHA. Al resolverlo, se envía solo y Netlify lo valida en el servidor.
+            let poll = null;
+            const solved = () => { const r = form.querySelector('[name="g-recaptcha-response"]'); return !!(r && r.value); };
+            form.addEventListener('submit', function (e) {
+                if (solved()) return;            // ya verificado: se envía normalmente
+                e.preventDefault();
+                form.classList.add('captcha-open');
+                if (poll) return;
+                poll = setInterval(function () {
+                    if (solved()) { clearInterval(poll); poll = null; form.submit(); }
+                }, 400);
             });
         }
 
