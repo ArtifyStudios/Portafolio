@@ -87,45 +87,55 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Form submission (basic validation)
-    const contactForm = document.querySelector('#contact form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
+    // Contacto: entrada animada y envío real con Netlify Forms
+    (function () {
+        const sec = document.getElementById('contact');
+        const form = sec && sec.querySelector('.ct-form');
+        if (!form) { return; }
+        const T = (s) => (window.ArtifyI18n ? ArtifyI18n.t(s) : s);
+        const card = sec.querySelector('.ct-card');
+        const done = sec.querySelector('.ct-done');
+        const err = form.querySelector('.ct-err');
+        const btn = form.querySelector('.ct-send');
+        const btnTxt = btn.querySelector('.ct-send-txt');
+
+        if ('IntersectionObserver' in window) {
+            sec.classList.add('ct-ready');
+            const io = new IntersectionObserver((en) => {
+                if (en[0].isIntersecting) { sec.classList.add('ct-in'); io.disconnect(); }
+            }, { threshold: 0.2 });
+            io.observe(sec);
+        }
+
+        function fail(msg, field) {
+            err.textContent = T(msg); err.hidden = false;
+            if (field) { field.classList.add('is-bad'); field.focus(); }
+        }
+        form.addEventListener('input', (ev) => { ev.target.classList && ev.target.classList.remove('is-bad'); err.hidden = true; });
+
+        form.addEventListener('submit', function (e) {
             e.preventDefault();
-            
-            // Get form data
-            const formData = new FormData(this);
-            const name = formData.get('name') || document.getElementById('name').value;
-            const email = formData.get('email') || document.getElementById('email').value;
-            const subject = formData.get('subject') || document.getElementById('subject').value;
-            const message = formData.get('message') || document.getElementById('message').value;
-            
-            // Basic validation
-            if (!name || !email || !subject || !message) {
-                alert(window.ArtifyI18n ? ArtifyI18n.t('Por favor, completa todos los campos.') : 'Por favor, completa todos los campos.');
-                return;
-            }
-            
-            if (!isValidEmail(email)) {
-                alert(window.ArtifyI18n ? ArtifyI18n.t('Por favor, introduce un email válido.') : 'Por favor, introduce un email válido.');
-                return;
-            }
-            
-            // Simulate form submission
-            const submitBtn = this.querySelector('button[type="submit"]');
-            const originalText = submitBtn.textContent;
-            submitBtn.textContent = 'Enviando...';
-            submitBtn.disabled = true;
-            
-            setTimeout(() => {
-                alert(window.ArtifyI18n ? ArtifyI18n.t('¡Mensaje enviado correctamente! Te contactaré pronto.') : '¡Mensaje enviado correctamente! Te contactaré pronto.');
-                this.reset();
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-            }, 2000);
+            const name = form.querySelector('#name'), email = form.querySelector('#email'), msg = form.querySelector('#message');
+            if (!name.value.trim()) { return fail('Escribe tu nombre.', name); }
+            if (!isValidEmail(email.value.trim())) { return fail('Escribe un email válido.', email); }
+            if (msg.value.trim().length < 10) { return fail('Cuéntame un poco sobre tu proyecto.', msg); }
+
+            const data = new URLSearchParams(new FormData(form));
+            btn.disabled = true; btn.classList.add('is-busy'); btnTxt.textContent = T('Enviando…');
+            fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() })
+                .then((r) => { if (!r.ok) { throw new Error(r.status); } })
+                .then(() => {
+                    form.reset(); form.hidden = true; done.hidden = false; done.focus();
+                })
+                .catch(() => fail('No se pudo enviar. Revisa tu conexión o escríbeme por WhatsApp.'))
+                .finally(() => { btn.disabled = false; btn.classList.remove('is-busy'); btnTxt.textContent = T('Enviar Mensaje'); });
         });
-    }
-    
+
+        sec.querySelector('.ct-again').addEventListener('click', () => {
+            done.hidden = true; form.hidden = false; form.querySelector('#name').focus();
+        });
+    })();
+
     // Email validation function
     function isValidEmail(email) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

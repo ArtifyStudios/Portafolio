@@ -85,6 +85,7 @@
         @media (max-width: 480px) { .promo-modal { padding: 2rem 1.25rem 1.25rem; border-radius: 22px; } .promo-price { font-size: 2.8rem; } }
         @media (prefers-reduced-motion: reduce) { .promo-overlay, .promo-modal { transition: none; } }
     </style>
+    <script src="Script/i18n-contact.js"></script>
     <script src="Script/i18n.js"></script>
     <script src="Script/protect.js"></script>
 </head>
@@ -102,7 +103,6 @@
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link" href="#about">Sobre Mí</a></li>
                     <li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li>
                     <li class="nav-item"><a class="nav-link" href="cursos.html">Artify Basics</a></li>
                     <li class="nav-item"><a class="nav-link" href="artify-development.html">Artify Development</a></li>
@@ -1018,84 +1018,91 @@
 </section>
 
 <!-- Contact Section -->
-    <section id="contact" class="py-5 bg-light">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge bg-outline-purple mb-3">Contacto</span>
-                <h2 class="display-5 fw-bold">¿Tienes un proyecto en mente?</h2>
-                <p class="lead text-muted">En Artify Studios, convertimos conceptos en experiencias tridimensionales que se sienten reales.</p>
-            </div>
-            
-            <div class="row">
-                <div class="col-lg-6 mb-5">
-                    <h3 class="h4 mb-4">Información de Contacto</h3>
-                    <p class="text-muted mb-4">
-                        Estoy disponible para proyectos freelance, colaboraciones y consultas.
-                    </p>
-                    
-                    <div class="contact-info">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="contact-icon me-3">
-                                <i class="bi bi-envelope"></i>
-                            </div>
-                            <div>
-                                <h6 class="mb-0">Email</h6>
-                                <span class="text-muted">byartifycol@gmail.com</span>
-                            </div>
-                        </div>
-                        
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="contact-icon me-3">
-                                <i class="bi bi-telephone"></i>
-                            </div>
-                            <div>
-                                <h6 class="mb-0">Teléfono</h6>
-                                <span class="text-muted">+57 3167051399</span>
-                            </div>
-                        </div>
-                        
-                        <div class="d-flex align-items-center mb-4">
-                            <div class="contact-icon me-3">
-                                <i class="bi bi-geo-alt"></i>
-                            </div>
-                            <div>
-                                <h6 class="mb-0">Ubicación</h6>
-                                <span class="text-muted">Armenia, Quindio - Colombia</span>
-                            </div>
-                        </div>
+    <section id="contact" class="ct">
+        <div class="ct-glow" aria-hidden="true"></div>
+        <div class="container position-relative">
+            <header class="ct-head">
+                <span class="badge bg-outline-purple mb-3 ct-r" style="--d:0">Contacto</span>
+                <h2 class="ct-title ct-r" style="--d:1">¿Tienes un proyecto en mente?</h2>
+                <p class="ct-lead ct-r" style="--d:2">En Artify Studios, convertimos conceptos en experiencias tridimensionales que se sienten reales.</p>
+            </header>
+
+            <div class="row g-4 g-xl-5 align-items-stretch">
+                <!-- Canales directos -->
+                <div class="col-lg-5">
+                    <h3 class="ct-sub ct-r" style="--d:3">Escríbeme directo</h3>
+                    <p class="ct-muted ct-r" style="--d:3">Estoy disponible para proyectos freelance, colaboraciones y consultas.</p>
+                    <div class="ct-channels">
+                        <a class="ct-ch ct-ch--main ct-r" style="--d:4" href="https://wa.link/yu2avl" target="_blank" rel="noopener">
+                            <i class="bi bi-whatsapp ct-ch-ico" aria-hidden="true"></i>
+                            <span class="ct-ch-txt"><strong>Escribir por WhatsApp</strong><span>+57 3167051399</span></span>
+                            <i class="bi bi-arrow-up-right ct-ch-go" aria-hidden="true"></i>
+                        </a>
+                        <a class="ct-ch ct-r" style="--d:5" href="mailto:byartifycol@gmail.com">
+                            <i class="bi bi-envelope ct-ch-ico" aria-hidden="true"></i>
+                            <span class="ct-ch-txt"><strong>Enviar un correo</strong><span>byartifycol@gmail.com</span></span>
+                            <i class="bi bi-arrow-up-right ct-ch-go" aria-hidden="true"></i>
+                        </a>
+                        <a class="ct-ch ct-r" style="--d:6" href="https://discord.gg/U8vkHZRyqS" target="_blank" rel="noopener">
+                            <i class="bi bi-discord ct-ch-ico" aria-hidden="true"></i>
+                            <span class="ct-ch-txt"><strong>Unirme al Discord</strong><span>Comunidad de Artify Studios</span></span>
+                            <i class="bi bi-arrow-up-right ct-ch-go" aria-hidden="true"></i>
+                        </a>
                     </div>
-                    
-                    <h4 class="h5 mb-3">Sígueme</h4>
-                    <div class="social-links">
-                        <a href="https://wa.link/yu2avl" class="me-3"><i class="bi bi-whatsapp"></i></a>
-                        <a href="https://www.instagram.com/juancitow_/" class="me-3"><i class="bi bi-instagram"></i></a>
-                        <a href="https://discord.gg/U8vkHZRyqS" class="me-3"><i class="bi bi-discord"></i></a>
-                        <a href="https://www.youtube.com/@ArtifyStudiosInc" class="me-3"><i class="bi bi-youtube"></i></a>
+                    <p class="ct-place ct-r" style="--d:7"><i class="bi bi-geo-alt" aria-hidden="true"></i> Armenia, Quindio - Colombia</p>
+                    <div class="ct-social ct-r" style="--d:7">
+                        <span>Sígueme</span>
+                        <a href="https://www.instagram.com/juancitow_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.youtube.com/@ArtifyStudiosInc" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="https://www.artstation.com/juancit0w" target="_blank" rel="noopener" aria-label="ArtStation"><i class="bi bi-palette"></i></a>
                     </div>
                 </div>
-                
-                <div class="col-lg-6">
-                    <form>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="name" class="form-label">Nombre</label>
-                                <input type="text" class="form-control" id="name" placeholder="Tu nombre">
+
+                <!-- Formulario -->
+                <div class="col-lg-7">
+                    <div class="ct-card ct-r" style="--d:4">
+                        <form class="ct-form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                            <input type="hidden" name="form-name" value="contacto">
+                            <p class="d-none"><label>No llenar <input name="bot-field"></label></p>
+
+                            <fieldset class="ct-need">
+                                <legend class="ct-label">¿Qué necesitas?</legend>
+                                <div class="ct-chips">
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Modelado 3D"><span>Modelado 3D</span></label>
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Animación"><span>Animación</span></label>
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Render de producto"><span>Render de producto</span></label>
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Entornos y arquitectura"><span>Entornos y arquitectura</span></label>
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Efectos Visuales"><span>Efectos Visuales</span></label>
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Otra cosa"><span>Otra cosa</span></label>
+                                </div>
+                            </fieldset>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="ct-label">Nombre</label>
+                                    <input type="text" class="ct-in" id="name" name="name" placeholder="Tu nombre" autocomplete="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="ct-label">Email</label>
+                                    <input type="email" class="ct-in" id="email" name="email" placeholder="Tu email" autocomplete="email" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="ct-label">Mensaje</label>
+                                    <textarea class="ct-in" id="message" name="message" rows="5" placeholder="Para qué es, referencias que te gusten y la fecha en que lo necesitas." required></textarea>
+                                </div>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" class="form-control" id="email" placeholder="Tu email">
-                            </div>
+
+                            <p class="ct-err" role="alert" hidden></p>
+                            <button type="submit" class="ct-send"><span class="ct-send-txt">Enviar Mensaje</span><i class="bi bi-send" aria-hidden="true"></i></button>
+                        </form>
+
+                        <div class="ct-done" hidden tabindex="-1">
+                            <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+                            <h3>Mensaje enviado</h3>
+                            <p>Gracias. Te respondo a tu correo lo antes posible.</p>
+                            <button type="button" class="ct-again">Enviar otro mensaje</button>
                         </div>
-                        <div class="mb-3">
-                            <label for="subject" class="form-label">Asunto</label>
-                            <input type="text" class="form-control" id="subject" placeholder="Asunto del mensaje">
-                        </div>
-                        <div class="mb-3">
-                            <label for="message" class="form-label">Mensaje</label>
-                            <textarea class="form-control" id="message" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-purple w-100">Enviar Mensaje</button>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1195,6 +1202,7 @@
                     <a href="terminos-de-uso.html">Términos de Uso</a>
                     <a href="cookies.html">Cookies</a>
                     <a href="aviso-legal.html">Aviso Legal</a>
+                    <a href="cookies.html" data-cookie-settings>Preferencias de cookies</a>
                 </nav>
             </div>
         </div>
@@ -1434,5 +1442,6 @@ document.addEventListener('DOMContentLoaded', function() {
     })();
     </script>
     <script src="Script/chatbot.js" defer></script>
+    <script src="Script/cookies.js" defer></script>
 </body>
 </html>

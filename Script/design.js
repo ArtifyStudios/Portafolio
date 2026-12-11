@@ -269,17 +269,41 @@
     Array.prototype.forEach.call(counters, function (el) { co.observe(el); });
   }
 
-  /* ---------- formulario: abre tu correo con el mensaje listo ---------- */
-  var form = document.getElementById('contactForm');
-  if (form) {
+  /* ---------- contacto: entrada animada y envío real con Netlify Forms ---------- */
+  (function () {
+    var sec = document.getElementById('contact');
+    var form = sec && sec.querySelector('.ct-form');
+    if (!form) { return; }
+    var T = function (s) { return window.ArtifyI18n ? window.ArtifyI18n.t(s) : s; };
+    var done = sec.querySelector('.ct-done'), err = form.querySelector('.ct-err');
+    var btn = form.querySelector('.ct-send'), btnTxt = btn.querySelector('.ct-send-txt');
+
+    if ('IntersectionObserver' in window) {
+      sec.classList.add('ct-ready');
+      var cio = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { sec.classList.add('ct-in'); cio.disconnect(); }
+      }, { threshold: 0.2 });
+      cio.observe(sec);
+    }
+    function fail(msg, field) {
+      err.textContent = T(msg); err.hidden = false;
+      if (field) { field.classList.add('is-bad'); field.focus(); }
+    }
+    form.addEventListener('input', function (ev) { if (ev.target.classList) { ev.target.classList.remove('is-bad'); } err.hidden = true; });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = document.getElementById('name').value.trim();
-      var email = document.getElementById('email').value.trim();
-      var subject = document.getElementById('subject').value.trim() || 'Contacto desde el portafolio';
-      var msg = document.getElementById('message').value.trim();
-      var body = msg + '\n\n— ' + name + ' (' + email + ')';
-      window.location.href = 'mailto:byartifycol@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var name = form.querySelector('#name'), email = form.querySelector('#email'), msg = form.querySelector('#message');
+      if (!name.value.trim()) { return fail('Escribe tu nombre.', name); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { return fail('Escribe un email válido.', email); }
+      if (msg.value.trim().length < 10) { return fail('Cuéntame un poco sobre tu proyecto.', msg); }
+      btn.disabled = true; btn.classList.add('is-busy'); btnTxt.textContent = T('Enviando…');
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+        .then(function (r) { if (!r.ok) { throw new Error(r.status); } form.reset(); form.hidden = true; done.hidden = false; done.focus(); })
+        .catch(function () { fail('No se pudo enviar. Revisa tu conexión o escríbeme por WhatsApp.'); })
+        .then(function () { btn.disabled = false; btn.classList.remove('is-busy'); btnTxt.textContent = T('Enviar Mensaje'); });
     });
-  }
+    sec.querySelector('.ct-again').addEventListener('click', function () {
+      done.hidden = true; form.hidden = false; form.querySelector('#name').focus();
+    });
+  })();
 })();

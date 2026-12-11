@@ -79,7 +79,6 @@
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link" href="#about">Sobre Mí</a></li>
                     <li class="nav-item"><a class="nav-link" data-link="projects" href="proyectos-diseno.html">Proyectos</a></li>
                     <!-- Los enlaces con data-link se configuran en Script/design.js (objeto LINKS) -->
                     <li class="nav-item"><a class="nav-link" data-link="basics" href="cursos.html">Artify Basics</a></li>
@@ -251,68 +250,92 @@
         </div>
     </section>
 
-    <!-- ===================== CONTACTO ===================== -->
-    <section id="contact" class="block">
-        <div class="container">
-            <div class="sec-head rv">
-                <span class="tag">Contacto</span>
-                <h2>¿Tienes un proyecto <span class="accent">en mente?</span></h2>
-                <p class="sec-lead">En Artify Studios, convertimos conceptos en piezas visuales que se sienten únicas.</p>
-            </div>
+    <!-- Contact Section -->
+    <section id="contact" class="ct">
+        <div class="ct-glow" aria-hidden="true"></div>
+        <div class="container position-relative">
+            <header class="ct-head">
+                <span class="badge bg-outline-purple mb-3 ct-r" style="--d:0">Contacto</span>
+                <h2 class="ct-title ct-r" style="--d:1">¿Tienes un proyecto en mente?</h2>
+                <p class="ct-lead ct-r" style="--d:2">En Artify Studios, convertimos conceptos en experiencias tridimensionales que se sienten reales.</p>
+            </header>
 
-            <div class="row g-5">
-                <div class="col-lg-6 rv">
-                    <h3 class="mini-title big">Información de Contacto</h3>
-                    <p class="about-p">Estoy disponible para proyectos freelance, colaboraciones y consultas.</p>
-
-                    <div class="contact-list">
-                        <div class="contact-row">
-                            <span class="c-ico"><i class="bi bi-envelope"></i></span>
-                            <div><h6>Email</h6><span>byartifycol@gmail.com</span></div>
-                        </div>
-                        <div class="contact-row">
-                            <span class="c-ico"><i class="bi bi-telephone"></i></span>
-                            <div><h6>Teléfono</h6><span>+57 3167051399</span></div>
-                        </div>
-                        <div class="contact-row">
-                            <span class="c-ico"><i class="bi bi-geo-alt"></i></span>
-                            <div><h6>Ubicación</h6><span>Armenia, Quindio - Colombia</span></div>
-                        </div>
+            <div class="row g-4 g-xl-5 align-items-stretch">
+                <!-- Canales directos -->
+                <div class="col-lg-5">
+                    <h3 class="ct-sub ct-r" style="--d:3">Escríbeme directo</h3>
+                    <p class="ct-muted ct-r" style="--d:3">Estoy disponible para proyectos freelance, colaboraciones y consultas.</p>
+                    <div class="ct-channels">
+                        <a class="ct-ch ct-ch--main ct-r" style="--d:4" href="https://wa.link/yu2avl" target="_blank" rel="noopener">
+                            <i class="bi bi-whatsapp ct-ch-ico" aria-hidden="true"></i>
+                            <span class="ct-ch-txt"><strong>Escribir por WhatsApp</strong><span>+57 3167051399</span></span>
+                            <i class="bi bi-arrow-up-right ct-ch-go" aria-hidden="true"></i>
+                        </a>
+                        <a class="ct-ch ct-r" style="--d:5" href="mailto:byartifycol@gmail.com">
+                            <i class="bi bi-envelope ct-ch-ico" aria-hidden="true"></i>
+                            <span class="ct-ch-txt"><strong>Enviar un correo</strong><span>byartifycol@gmail.com</span></span>
+                            <i class="bi bi-arrow-up-right ct-ch-go" aria-hidden="true"></i>
+                        </a>
+                        <a class="ct-ch ct-r" style="--d:6" href="https://discord.gg/U8vkHZRyqS" target="_blank" rel="noopener">
+                            <i class="bi bi-discord ct-ch-ico" aria-hidden="true"></i>
+                            <span class="ct-ch-txt"><strong>Unirme al Discord</strong><span>Comunidad de Artify Studios</span></span>
+                            <i class="bi bi-arrow-up-right ct-ch-go" aria-hidden="true"></i>
+                        </a>
                     </div>
-
-                    <h4 class="mini-title">Sígueme</h4>
-                    <div class="social">
-                        <a href="https://wa.link/yu2avl" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-                        <a href="https://www.instagram.com/juancitow_/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                        <a href="https://discord.gg/U8vkHZRyqS" aria-label="Discord"><i class="bi bi-discord"></i></a>
-                        <a href="https://www.youtube.com/@ArtifyStudiosInc" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    <p class="ct-place ct-r" style="--d:7"><i class="bi bi-geo-alt" aria-hidden="true"></i> Armenia, Quindio - Colombia</p>
+                    <div class="ct-social ct-r" style="--d:7">
+                        <span>Sígueme</span>
+                        <a href="https://www.instagram.com/juancitow_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.youtube.com/@ArtifyStudiosInc" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="https://www.artstation.com/juancit0w" target="_blank" rel="noopener" aria-label="ArtStation"><i class="bi bi-palette"></i></a>
                     </div>
                 </div>
 
-                <div class="col-lg-6 rv">
-                    <form id="contactForm" class="form-card">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="name">Nombre</label>
-                                <input type="text" id="name" placeholder="Tu nombre" required>
+                <!-- Formulario -->
+                <div class="col-lg-7">
+                    <div class="ct-card ct-r" style="--d:4">
+                        <form class="ct-form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                            <input type="hidden" name="form-name" value="contacto">
+                            <p class="d-none"><label>No llenar <input name="bot-field"></label></p>
+
+                            <fieldset class="ct-need">
+                                <legend class="ct-label">¿Qué necesitas?</legend>
+                                <div class="ct-chips">
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Modelado 3D"><span>Modelado 3D</span></label>
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Animación"><span>Animación</span></label>
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Render de producto"><span>Render de producto</span></label>
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Entornos y arquitectura"><span>Entornos y arquitectura</span></label>
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Efectos Visuales"><span>Efectos Visuales</span></label>
+                                    <label class="ct-chip"><input type="checkbox" name="servicio" value="Otra cosa"><span>Otra cosa</span></label>
+                                </div>
+                            </fieldset>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="ct-label">Nombre</label>
+                                    <input type="text" class="ct-in" id="name" name="name" placeholder="Tu nombre" autocomplete="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="ct-label">Email</label>
+                                    <input type="email" class="ct-in" id="email" name="email" placeholder="Tu email" autocomplete="email" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="ct-label">Mensaje</label>
+                                    <textarea class="ct-in" id="message" name="message" rows="5" placeholder="Para qué es, referencias que te gusten y la fecha en que lo necesitas." required></textarea>
+                                </div>
                             </div>
-                            <div class="col-md-6">
-                                <label for="email">Email</label>
-                                <input type="email" id="email" placeholder="Tu email" required>
-                            </div>
-                            <div class="col-12">
-                                <label for="subject">Asunto</label>
-                                <input type="text" id="subject" placeholder="Asunto del mensaje">
-                            </div>
-                            <div class="col-12">
-                                <label for="message">Mensaje</label>
-                                <textarea id="message" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
-                            </div>
-                            <div class="col-12">
-                                <button type="submit" class="btn-solid w-100 justify-content-center">Enviar Mensaje</button>
-                            </div>
+
+                            <p class="ct-err" role="alert" hidden></p>
+                            <button type="submit" class="ct-send"><span class="ct-send-txt">Enviar Mensaje</span><i class="bi bi-send" aria-hidden="true"></i></button>
+                        </form>
+
+                        <div class="ct-done" hidden tabindex="-1">
+                            <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+                            <h3>Mensaje enviado</h3>
+                            <p>Gracias. Te respondo a tu correo lo antes posible.</p>
+                            <button type="button" class="ct-again">Enviar otro mensaje</button>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
@@ -395,6 +418,7 @@
                         <a href="terminos-de-uso.html">Términos de Uso</a>
                         <a href="cookies.html">Cookies</a>
                         <a href="aviso-legal.html">Aviso Legal</a>
+                        <a href="cookies.html" data-cookie-settings>Preferencias de cookies</a>
                     </nav>
                 </div>
             </div>
@@ -521,5 +545,6 @@
     })();
     </script>
     <script src="Script/chatbot.js" defer></script>
+    <script src="Script/cookies.js" defer></script>
 </body>
 </html>
