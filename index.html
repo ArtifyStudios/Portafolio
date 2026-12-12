@@ -86,6 +86,8 @@
         @media (prefers-reduced-motion: reduce) { .promo-overlay, .promo-modal { transition: none; } }
     </style>
     <script src="Script/i18n-contact.js"></script>
+    <script src="Script/i18n-testimonials.js"></script>
+    <script src="Script/i18n-hero.js"></script>
     <script src="Script/i18n.js"></script>
     <script src="Script/protect.js"></script>
 </head>
@@ -120,14 +122,14 @@
     <div class="container-fluid px-0">
         <div class="hero-carousel-container">
             <!-- Main Carousel -->
-            <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+            <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="6000">
                 <div class="carousel-inner">
                     <!-- Slide 1 - Modelado 3D -->
                     <div class="carousel-item active">
                         <div class="hero-slide-content">
                             <div class="hero-background-image">
                                 <img src="img/Imagenes hero/hero-portafolio-1.webp" 
-                                     alt="Modelado Tren" class="hero-bg-img">
+                                     alt="Modelado Tren" class="hero-bg-img" fetchpriority="high" decoding="async">
                                 <div class="hero-overlay"></div>
                             </div>
                             <div class="container">
@@ -181,7 +183,7 @@
                         <div class="hero-slide-content">
                             <div class="hero-background-image">
                                 <img src="img/Imagenes hero/hero-portafolio-2.webp" 
-                                     alt="kamehouse" class="hero-bg-img">
+                                     alt="kamehouse" class="hero-bg-img" decoding="async">
                                 <div class="hero-overlay"></div>
                             </div>
                             <div class="container">
@@ -237,7 +239,7 @@
                         <div class="hero-slide-content">
                             <div class="hero-background-image">
                                 <img src="img/Imagenes hero/hero-portafolio-3.webp" 
-                                     alt="Motor realista" class="hero-bg-img">
+                                     alt="Motor realista" class="hero-bg-img" decoding="async">
                                 <div class="hero-overlay"></div>
                             </div>
                             <div class="container">
@@ -291,7 +293,7 @@
                         <div class="hero-slide-content">
                             <div class="hero-background-image">
                                 <img src="img/Imagenes hero/hero-portafolio-4.webp" 
-                                     alt="Aladin personaje" class="hero-bg-img">
+                                     alt="Aladin personaje" class="hero-bg-img" decoding="async">
                                 <div class="hero-overlay"></div>
                             </div>
                             <div class="container">
@@ -354,7 +356,7 @@
                         <div class="hero-slide-content">
                             <div class="hero-background-image">
                                 <img src="img/Imagenes hero/hero-portafolio-5.webp" 
-                                     alt="Efectos Visuales" class="hero-bg-img">
+                                     alt="Efectos Visuales" class="hero-bg-img" decoding="async">
                                 <div class="hero-overlay"></div>
                             </div>
                             <div class="container">
@@ -413,23 +415,29 @@
                     </div>
                 </div>
                 
-                <!-- Carousel Controls -->
-                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Anterior</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Siguiente</span>
-                </button>
-                
-                <!-- Carousel Indicators -->
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
-                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
-                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
-                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
-                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="4"></button>
+                <!-- Controles: línea de tiempo que se llena, contador, pausa y flechas -->
+                <div class="hero-controls">
+                    <div class="container hero-controls__row">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Ir a la diapositiva 1"><span class="hero-ch-bar run"></span></button>
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Ir a la diapositiva 2"><span class="hero-ch-bar"></span></button>
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Ir a la diapositiva 3"><span class="hero-ch-bar"></span></button>
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Ir a la diapositiva 4"><span class="hero-ch-bar"></span></button>
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="4" aria-label="Ir a la diapositiva 5"><span class="hero-ch-bar"></span></button>
+                        </div>
+                        <div class="hero-nav">
+                            <span class="hero-count" data-no-i18n aria-hidden="true"><b class="hero-count__now">01</b><span class="hero-count__all">/ 05</span></span>
+                            <button type="button" class="hero-btn hero-pause" aria-label="Pausar presentación"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
+                            <button type="button" class="hero-btn hero-prev" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button type="button" class="hero-btn hero-next" data-bs-target="#heroCarousel" data-bs-slide="next">
+                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                <span class="visually-hidden">Siguiente</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -582,22 +590,26 @@
 </section>
 
 
-    <!-- Video inspiracional · Héctor Gallego -->
+    <!-- Video demo reel · Juan Esteban Piedrahita -->
 <section id="inspiration" class="inspiration-section py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <span class="badge bg-outline-purple mb-3">Inspiración</span>
-            <h2 class="display-5 fw-bold">Un mensaje para todos los artistas</h2>
+            <span class="badge bg-outline-purple mb-3">Demo reel</span>
+            <h2 class="display-5 fw-bold">Presentación de proyectos destacados</h2>
             <p class="lead text-muted mx-auto" style="max-width: 560px;">
-                Un video creado por Héctor Gallego, artista senior de VFX, pensado para inspirar a quienes crean.
+                Demo reel de Juan Esteban Piedrahita, creado para inspirar a quienes crean.
             </p>
         </div>
 
         <div class="inspo-wrap">
             <div class="inspo-player" id="inspoPlayer">
-                <!-- SUBE TU VIDEO como: video/hector-gallego.mp4  (opcional: portada en img/hector-gallego-poster.jpg) -->
-                <video id="inspoVideo" controls playsinline preload="metadata" poster="img/hector-gallego-poster.jpg">
-                    <source src="video/parajuan.mp4" type="video/mp4">
+                <video id="inspoVideo" controls playsinline preload="metadata" poster="img/demo/español.png"
+                       data-poster-en="img/demo/ingles.png"
+                       data-poster-fr="img/demo/frances.png"
+                       data-poster-pt="img/demo/portugues.png"
+                       data-poster-zh="img/demo/chino.png"
+                       data-poster-ja="img/demo/japones.png">
+                    <source src="video/demoreel.mp4" type="video/mp4">
                     Tu navegador no puede reproducir este video.
                 </video>
                 <div class="inspo-soon" id="inspoSoon" hidden>
@@ -608,8 +620,8 @@
             <div class="inspo-caption">
                 <i class="bi bi-stars"></i>
                 <div>
-                    <strong>Héctor Gallego</strong>
-                    <span>Artista senior VFX</span>
+                    <strong>Juan Esteban Piedrahita</strong>
+                    <span>Artista generalista 3D</span>
                 </div>
             </div>
         </div>
@@ -617,301 +629,53 @@
 </section>
 
     <!-- Featured Project Section with Multiple Images Gallery -->
-<section id="featured-project" class="featured-project-section py-5">
+<section id="featured-project" class="featured-project-section fx">
     <div class="container">
-        <!-- Section Header -->
-        <div class="text-center mb-5">
-            <span class="badge bg-outline-purple mb-3">Proyecto Destacado</span>
-            <h2 class="display-5 fw-bold">Formula One Signature Collection</h2>
-            <p class="lead text-muted mx-auto" style="max-width: 1200px;">
+        <header class="fx-head">
+            <div>
+                <span class="badge bg-outline-purple mb-3">Proyecto Destacado</span>
+                <h2 class="fx-title">Formula One Signature Collection</h2>
+            </div>
+            <p class="fx-lead">
                 El diseño integra principios de ingeniería de alto rendimiento, aerodinámica avanzada y estética motorsport, logrando un equilibrio entre realismo técnico y visión futurista. Cada componente, desde los elementos aerodinámicos y sistemas de suspensión, hasta el monocasco y los detalles del cockpit, ha sido desarrollado cuidadosamente para reflejar una posible implementación dentro de la máxima categoría del automovilismo contemporáneo.
             </p>
-        </div>
+        </header>
 
-        <!-- Featured Project Gallery -->
-        <div class="row">
-            <div class="col-lg-8">
-                <!-- Main Gallery -->
-                <div class="featured-gallery-main">
-                    <div id="featuredGalleryCarousel" class="carousel slide" data-bs-ride="false" data-bs-touch="true">
-                        <div class="carousel-inner">
-                            <!-- Gallery Item 1 -->
-                            <div class="carousel-item active">
-                                <div class="gallery-item">
-                                    <img src="img/Proyectos destacados/f1-ferrari.webp" 
-                                         class="img-fluid gallery-image" alt="Presentación de tren">
-                                    <div class="gallery-overlay">
-                                        <div class="gallery-caption">
-                                            <h5>"Interior del tren"</h5>
-                                            <p>Modelado completo con más de 2 millones de polígonos y texturizado 4K</p>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Gallery Item 2 -->
-                            <div class="carousel-item">
-                                <div class="gallery-item">
-                                    <img src="img/Proyectos destacados/f1-redbull.webp" 
-                                         class="img-fluid gallery-image" alt="Puertas">
-                                    <div class="gallery-overlay">
-                                        <div class="gallery-caption">
-                                            <h5>"Entradas Estación"</h5>
-                                            <p>Diseño modular con interior detallado y sistema de conexión de rieles y cabinas.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Gallery Item 3 -->
-                            <div class="carousel-item">
-                                <div class="gallery-item">
-                                    <img src="img/Proyectos destacados/f1-williams-racing.webp" 
-                                         class="img-fluid gallery-image" alt="Espacios_Publicidad">
-                                    <div class="gallery-overlay">
-                                        <div class="gallery-caption">
-                                            <h5>"Espacios de Publicidad"</h5>
-                                            <p>Entorno urbano completo con espacios de presentaciones de marcas.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Gallery Item 4 -->
-                            <div class="carousel-item">
-                                <div class="gallery-item">
-                                    <img src="img/Proyectos destacados/f1-mclaren.webp" 
-                                         class="img-fluid gallery-image" alt="Zonas_descanso">
-                                    <div class="gallery-overlay">
-                                        <div class="gallery-caption">
-                                            <h5>"Zonas de descanso"</h5>
-                                            <p>Espacios adecuados de circulación y descanso para transeúntes.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Gallery Item 5 -->
-                            <div class="carousel-item">
-                                <div class="gallery-item">
-                                    <img src="img/Proyectos destacados/f1-aston-martin.webp" 
-                                         class="img-fluid gallery-image" alt="Estación_completa">
-                                    <div class="gallery-overlay">
-                                        <div class="gallery-caption">
-                                            <h5>"Estación completa"</h5>
-                                            <p>Estación subterránea moderna, que incluye andenes, señalización, sistemas de iluminación, accesos, mobiliario urbano y elementos de seguridad.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-
-                        <!-- Gallery Controls -->
-                        <button class="carousel-control-prev" type="button" data-bs-target="#featuredGalleryCarousel" data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Anterior</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#featuredGalleryCarousel" data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Siguiente</span>
-                        </button>
-                    </div>
-                    
-
-                    <!-- Thumbnails Navigation -->
-                    <div class="gallery-thumbnails mt-3">
-                        <div class="row g-2">
-                            <div class="col-2">
-                                <div class="thumbnail active" data-bs-target="#featuredGalleryCarousel" data-bs-slide-to="0">
-                                    <img src="img/Proyectos destacados/f1-ferrari.webp" alt="Ferrari">
-                                </div>
-                            </div>
-                            <div class="col-2">
-                                <div class="thumbnail" data-bs-target="#featuredGalleryCarousel" data-bs-slide-to="1">
-                                    <img src="img/Proyectos destacados/f1-redbull.webp" alt="Redbull">
-                                </div>
-                            </div>
-                            <div class="col-2">
-                                <div class="thumbnail" data-bs-target="#featuredGalleryCarousel" data-bs-slide-to="2">
-                                    <img src="img/Proyectos destacados/f1-williams-racing.webp" alt="Williams_Racing">
-                                </div>
-                            </div>
-                            <div class="col-2">
-                                <div class="thumbnail" data-bs-target="#featuredGalleryCarousel" data-bs-slide-to="3">
-                                    <img src="img/Proyectos destacados/f1-mclaren.webp" alt="Mclaren">
-                                </div>
-                            </div>
-                            <div class="col-2">
-                                <div class="thumbnail" data-bs-target="#featuredGalleryCarousel" data-bs-slide-to="4">
-                                    <img src="img/Proyectos destacados/f1-aston-martin.webp" alt="Aston_Martin">
-                                </div>
-                            </div>
-                            <div class="col-2">
-                                <div class="thumbnail more-images" data-bs-toggle="modal" data-bs-target="#galleryModal">
-                                    <div class="more-overlay">
-                                        <span>+15</span>
-                                    </div>
-                                    <img src="img/Proyectos destacados/f1-audi.webp" alt="More Images">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Project Info -->
-            <div class="col-lg-4">
-                <div class="project-info-card">
-                    <h3 class="project-title">Sobre este proyecto</h3>
-                    
-                    <div class="project-meta">
-                        <div class="meta-item">
-                            <div class="meta-icon">
-                                <i class="bi bi-calendar3"></i>
-                            </div>
-                            <div class="meta-content">
-                                <span class="meta-label">Duración</span>
-                                <span class="meta-value">4 meses</span>
-                            </div>
-                        </div>
-                        
-                        <div class="meta-item">
-                            <div class="meta-icon">
-                                <i class="bi bi-people"></i>
-                            </div>
-                            <div class="meta-content">
-                                <span class="meta-label">Cliente</span>
-                                <span class="meta-value">Concurso F1</span>
-                            </div>
-                        </div>
-                        
-                        <div class="meta-item">
-                            <div class="meta-icon">
-                                <i class="bi bi-tags"></i>
-                            </div>
-                            <div class="meta-content">
-                                <span class="meta-label">Categoría</span>
-                                <span class="meta-value">Modelado 3D</span>
-                            </div>
-                        </div>
-                        
-                        <div class="meta-item">
-                            <div class="meta-icon">
-                                <i class="bi bi-tools"></i>
-                            </div>
-                            <div class="meta-content">
-                                <span class="meta-label">Software</span>
-                                <span class="meta-value">Maya, Substance Painter</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="project-description">
-                        <p>Este proyecto implicó la creación integral de un set de monoplazas de Fórmula 1, abarcando el modelado detallado de los vehículos, sus componentes aerodinámicos, carrocería, neumáticos y elementos técnicos característicos de la categoría, manteniendo un alto nivel de realismo y precisión visual.</p>
-                        <p>Cada monoplaza fue desarrollado con estándares de calidad premium, combinando precisión técnica, detalle visual y una optimización adecuada para su uso en proyectos comerciales y cinematográficos.</p>
-                    </div>
-                    
-                    <div class="project-stats">
-                        <div class="stat-item">
-                            <div class="stat-number">+9</div>
-                            <div class="stat-label">Modelos 3D</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">9</div>
-                            <div class="stat-label">Monoplazas</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">1</div>
-                            <div class="stat-label">Entorno</div>
-                        </div>
-                    </div>
-                    
-                    <div class="project-actions">
-                        <a href="https://www.instagram.com/p/DS8g3mbDiST/?img_index=1" class="btn btn-purple">
-                            <i class="bi bi-play-circle me-2"></i>
-                            Ver post
-                        </a>
-                        <a href="https://www.instagram.com/p/DEQuXmRSAuN/?img_index=1" class="btn btn-outline-purple">
-                            <i class="bi bi-file-earmark-text me-2"></i>
-                            Caso de Estudio
-                        </a>
-                    </div>
-                </div>
+        <div class="fx-gallery">
+            <!-- IMÁGENES DEL PROYECTO: edítalas solo aquí.
+                 Para añadir una, copia una línea y cambia src, data-title y alt.
+                 El orden de las líneas es el orden de la galería (la primera es la portada). -->
+            <div class="fx-source" hidden>
+                <img src="img/Proyectos destacados/f1-ferrari.webp" data-title="Ferrari" alt="Ferrari" loading="lazy">
+                <img src="img/Proyectos destacados/f1-redbull.webp" data-title="Red Bull" alt="Red Bull" loading="lazy">
+                <img src="img/Proyectos destacados/f1-williams-racing.webp" data-title="Williams Racing" alt="Williams Racing" loading="lazy">
+                <img src="img/Proyectos destacados/f1-mclaren.webp" data-title="McLaren" alt="McLaren" loading="lazy">
+                <img src="img/Proyectos destacados/f1-aston-martin.webp" data-title="Aston Martin" alt="Aston Martin" loading="lazy">
+                <img src="img/Proyectos destacados/f1-audi.webp" data-title="Revolut 2026 - Audi" alt="Revolut 2026 - Audi" loading="lazy">
+                <img src="img/Proyectos destacados/f1-mercedes.webp" data-title="Mercedes AMG Petronas" alt="Mercedes AMG Petronas" loading="lazy">
+                <img src="img/Proyectos destacados/f1-stake.webp" data-title="Stake F1 Team Kick Sauber" alt="Stake F1 Team Kick Sauber" loading="lazy">
+                <img src="img/Proyectos destacados/f1-apxgp.webp" data-title="APXGP - Mercedes-AMG GT" alt="APXGP - Mercedes-AMG GT" loading="lazy">
             </div>
         </div>
-    </div>
-    
-    <!-- Image Modal for Zoom -->
-    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="imageModalLabel">Vista Detallada</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-0">
-                    <img src="/placeholder.svg" class="img-fluid modal-img" alt="Imagen Ampliada">
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                </div>
+
+        <div class="fx-info">
+            <div class="fx-about">
+                <h3>Sobre este proyecto</h3>
+                <p>Este proyecto implicó la creación integral de un set de monoplazas de Fórmula 1, abarcando el modelado detallado de los vehículos, sus componentes aerodinámicos, carrocería, neumáticos y elementos técnicos característicos de la categoría, manteniendo un alto nivel de realismo y precisión visual.</p>
+                <p>Cada monoplaza fue desarrollado con estándares de calidad premium, combinando precisión técnica, detalle visual y una optimización adecuada para su uso en proyectos comerciales y cinematográficos.</p>
             </div>
-        </div>
-    </div>
-    
-    <!-- Full Gallery Modal -->
-    <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="galleryModalLabel">Galería Completa del Proyecto</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="fx-data">
+                <div class="fx-stats">
+                    <div><strong>+9</strong><span>Modelos 3D</span></div>
+                    <div><strong>9</strong><span>Monoplazas</span></div>
+                    <div><strong>1</strong><span>Entorno</span></div>
                 </div>
-                <div class="modal-body">
-                    <div class="row g-3">
-                        <!-- Gallery Grid Items -->
-                        <div class="col-md-4 col-sm-6">
-                            <div class="gallery-grid-item">
-                                <img src="img/Proyectos destacados/formula 1 - Audi.png" class="img-fluid" alt="TR24">
-                                <div class="gallery-grid-overlay">
-                                    <h6>Revolut 2026 - Audi</h6>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4 col-sm-6">
-                            <div class="gallery-grid-item">
-                                <img src="img/Proyectos destacados/formula 1 - Mercedes.png" class="img-fluid" alt="tren_frontal">
-                                <div class="gallery-grid-overlay">
-                                    <h6>Mercedes AMG Petronas</h6>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4 col-sm-6">
-                            <div class="gallery-grid-item">
-                                <img src="img/Proyectos destacados/formula 1 - Stake.png" class="img-fluid" alt="tren_lateral">
-                                <div class="gallery-grid-overlay">
-                                    <h6>Stake F1 Team Kick Sauber</h6>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4 col-sm-6">
-                            <div class="gallery-grid-item">
-                                <img src="img/Proyectos destacados/formula 1 - APXGP.png" class="img-fluid" alt="tren_detalle">
-                                <div class="gallery-grid-overlay">
-                                    <h6>APXGP - Mercedes-AMG GT</h6>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <!-- Add more gallery items as needed -->
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                </div>
+                <dl class="fx-facts">
+                    <div><dt>Duración</dt><dd>4 meses</dd></div>
+                    <div><dt>Cliente</dt><dd>Concurso F1</dd></div>
+                    <div><dt>Categoría</dt><dd>Modelado 3D</dd></div>
+                    <div><dt>Software</dt><dd>Maya, Substance Painter</dd></div>
+                </dl>
             </div>
         </div>
     </div>
@@ -1439,6 +1203,23 @@ document.addEventListener('DOMContentLoaded', function() {
         function soon(){s.hidden=false;v.controls=false;}
         if(src)src.addEventListener('error',soon);
         v.addEventListener('error',soon);
+
+        // Portada del video según el idioma (es = poster original; los demás vienen de data-poster-xx)
+        var base=v.getAttribute('poster');
+        function setPoster(code){
+            var url=v.getAttribute('data-poster-'+code)||base;
+            if(url===v.getAttribute('poster'))return;
+            var im=new Image();
+            im.onload=function(){
+                if(window.ArtifyI18n&&window.ArtifyI18n.lang===code)v.setAttribute('poster',url);
+            };
+            im.onerror=function(){ v.setAttribute('poster',base); }; // si falta la imagen, vuelve a la de español
+            im.src=url;
+        }
+        if(window.ArtifyI18n)setPoster(window.ArtifyI18n.lang);
+        document.addEventListener('artify:langchange',function(e){
+            setPoster(e.detail&&e.detail.lang?e.detail.lang:'es');
+        });
     })();
     </script>
     <script src="Script/chatbot.js" defer></script>

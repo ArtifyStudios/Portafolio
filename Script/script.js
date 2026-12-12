@@ -162,15 +162,7 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(section);
     });
     
-    // Parallax effect for hero section (subtle)
-    const heroSection = document.querySelector('.hero-section');
-    if (heroSection) {
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
-            heroSection.style.transform = `translateY(${rate}px)`;
-        });
-    }
+    // (Se quitó el parallax que desplazaba todo el hero más rápido que el scroll: dejaba huecos y se sentía brusco.)
     
     // Instagram posts hover effect enhancement
     const instagramPosts = document.querySelectorAll('.instagram-post');
@@ -204,29 +196,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Typing effect for hero title (optional enhancement)
-    const heroTitle = document.querySelector('.hero-content h1');
-    if (heroTitle) {
-        const text = heroTitle.textContent;
-        heroTitle.textContent = '';
-        let i = 0;
-        
-        function typeWriter() {
-            // si el visitante eligió otro idioma, se muestra el título completo (el traductor lo convierte)
-            if (window.ArtifyI18n && ArtifyI18n.lang !== 'es') {
-                heroTitle.textContent = text;
-                return;
-            }
-            if (i < text.length) {
-                heroTitle.textContent += text.charAt(i);
-                i++;
-                setTimeout(typeWriter, 50);
-            }
-        }
-        
-        // Start typing effect after a short delay
-        setTimeout(typeWriter, 500);
-    }
+    // (Se quitó la máquina de escribir del titular: movía los botones mientras escribía y solo afectaba al primer slide.
+    //  Ahora el titular entra con una animación CSS al activarse cada slide.)
     
     // Add ripple effect to buttons
     const buttons = document.querySelectorAll('.btn');
@@ -545,10 +516,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const textElements = document.querySelectorAll('.text-animated');
     
     // Initialize carousel
+    const HERO_INTERVAL = 6000; // ms por slide (el mismo valor mueve la línea de tiempo)
     const bsCarousel = new bootstrap.Carousel(carousel, {
-        interval: 6000, // 6 seconds per slide
+        interval: HERO_INTERVAL,
         wrap: true,
-        touch: true
+        touch: true,
+        pause: false // la pausa (mouse, botón, pestaña oculta) la gestiona este script para que la línea de tiempo no se desincronice
     });
     
     // Text animation function
@@ -616,32 +589,95 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Pause carousel on hover
-    carousel.addEventListener('mouseenter', function() {
+    // ---- Controles del hero: línea de tiempo, contador, pausa y teclado ----
+    const bars = Array.from(carousel.querySelectorAll('.carousel-indicators [data-bs-slide-to]'));
+    const countNow = carousel.querySelector('.hero-count__now');
+    const countAll = carousel.querySelector('.hero-count__all');
+    const pauseBtn = carousel.querySelector('.hero-pause');
+    const pad2 = n => String(n).padStart(2, '0');
+    const totalSlides = carousel.querySelectorAll('.carousel-item').length;
+    let current = 0;
+    let userPaused = false;   // pausa pedida con el botón (o por "reducir movimiento")
+    let hovering = false;     // el mouse está encima del hero
+
+    carousel.style.setProperty('--hero-fill', HERO_INTERVAL + 'ms');
+    if (countAll) countAll.textContent = '/ ' + pad2(totalSlides);
+
+    function restartFill() {
+        const bar = bars[current] && bars[current].querySelector('.hero-ch-bar');
+        if (!bar) return;
+        bar.classList.remove('run');
+        void bar.offsetWidth;        // fuerza reflow para reiniciar la animación
+        bar.classList.add('run');
+    }
+    function holdAuto() {
         bsCarousel.pause();
+        carousel.classList.add('is-paused');
+    }
+    function resumeAuto() {
+        if (userPaused || hovering || document.hidden) return;
+        bsCarousel.cycle();          // el temporizador de Bootstrap vuelve a empezar desde cero…
+        carousel.classList.remove('is-paused');
+        restartFill();               // …y la línea de tiempo también
+    }
+    function syncPauseBtn() {
+        if (!pauseBtn) return;
+        const icon = pauseBtn.querySelector('i');
+        if (icon) icon.className = 'bi ' + (userPaused ? 'bi-play-fill' : 'bi-pause-fill');
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Reanudar presentación' : 'Pausar presentación');
+    }
+
+    carousel.addEventListener('slide.bs.carousel', function(e) {
+        current = e.to;
+        bars.forEach(function(b, i) {
+            b.classList.toggle('is-done', i < current);
+            const bar = b.querySelector('.hero-ch-bar');
+            if (bar) bar.classList.remove('run');
+        });
+        if (countNow) countNow.textContent = pad2(current + 1);
+        restartFill();
     });
-    
-    carousel.addEventListener('mouseleave', function() {
-        bsCarousel.cycle();
+
+    // Pausa al pasar el mouse (solo mouse: en táctil un toque no debe dejar el carrusel pegado en pausa)
+    carousel.addEventListener('pointerenter', function(e) {
+        if (e.pointerType !== 'mouse') return;
+        hovering = true;
+        holdAuto();
     });
-    
-    // Keyboard navigation
+    carousel.addEventListener('pointerleave', function(e) {
+        if (e.pointerType !== 'mouse') return;
+        hovering = false;
+        resumeAuto();
+    });
+
+    // Botón de pausa / reanudar
+    if (pauseBtn) {
+        pauseBtn.addEventListener('click', function() {
+            userPaused = !userPaused;
+            syncPauseBtn();
+            if (userPaused) { holdAuto(); } else { resumeAuto(); }
+        });
+    }
+
+    // Quien pidió "reducir movimiento" no recibe un carrusel que avanza solo
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        userPaused = true;
+        syncPauseBtn();
+        holdAuto();
+    }
+
+    // Teclado: flechas solo con el hero a la vista y sin escribir en un campo.
+    // (Antes la barra espaciadora estaba secuestrada en TODA la página: no dejaba escribir espacios en formularios ni hacer scroll con ella.)
+    let heroInView = true;
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(entries) { heroInView = entries[0].isIntersecting; }, { threshold: 0.35 }).observe(carousel);
+    }
     document.addEventListener('keydown', function(e) {
-        if (e.key === 'ArrowLeft') {
-            bsCarousel.prev();
-        } else if (e.key === 'ArrowRight') {
-            bsCarousel.next();
-        } else if (e.key === ' ' || e.key === 'Spacebar') {
-            e.preventDefault();
-            const isPaused = carousel.classList.contains('paused');
-            if (isPaused) {
-                bsCarousel.cycle();
-                carousel.classList.remove('paused');
-            } else {
-                bsCarousel.pause();
-                carousel.classList.add('paused');
-            }
-        }
+        if (!heroInView || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        if (e.key === 'ArrowLeft') { bsCarousel.prev(); }
+        else if (e.key === 'ArrowRight') { bsCarousel.next(); }
     });
     
     // Touch/swipe support enhancement
@@ -670,13 +706,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // Auto-pause when page is not visible
+    // Pausa cuando la pestaña no está visible
     document.addEventListener('visibilitychange', function() {
-        if (document.hidden) {
-            bsCarousel.pause();
-        } else {
-            bsCarousel.cycle();
-        }
+        if (document.hidden) { holdAuto(); } else { resumeAuto(); }
     });
     
     // Smooth scroll for CTA buttons
@@ -696,69 +728,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Progress indicator (optional)
-    function createProgressIndicator() {
-        const progressContainer = document.createElement('div');
-        progressContainer.className = 'carousel-progress';
-        progressContainer.innerHTML = '<div class="carousel-progress-bar"></div>';
-        
-        carousel.appendChild(progressContainer);
-        
-        const progressBar = progressContainer.querySelector('.carousel-progress-bar');
-        
-        function animateProgress() {
-            progressBar.style.width = '0%';
-            progressBar.style.transition = 'width 6s linear';
-            
-            setTimeout(() => {
-                progressBar.style.width = '100%';
-            }, 50);
-        }
-        
-        // Start progress animation
-        animateProgress();
-        
-        // Reset progress on slide change
-        carousel.addEventListener('slide.bs.carousel', function() {
-            animateProgress();
-        });
-        
-        // Pause progress on hover
-        carousel.addEventListener('mouseenter', function() {
-            progressBar.style.animationPlayState = 'paused';
-        });
-        
-        carousel.addEventListener('mouseleave', function() {
-            progressBar.style.animationPlayState = 'running';
-        });
-    }
-    
-    // Add progress indicator styles
-    const progressStyles = `
-        .carousel-progress {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.2);
-            z-index: 10;
-        }
-        
-        .carousel-progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--purple-primary), var(--purple-light));
-            width: 0%;
-            transition: width 0.1s linear;
-        }
-    `;
-    
-    const styleSheet = document.createElement('style');
-    styleSheet.textContent = progressStyles;
-    document.head.appendChild(styleSheet);
-    
-    // Initialize progress indicator
-    createProgressIndicator();
+    // Línea de tiempo: el primer tramo empieza a llenarse (la barra roja fina del borde inferior ya no existe)
+    restartFill();
     
     // Performance optimization
     const images = carousel.querySelectorAll('.hero-bg-img');
@@ -1282,144 +1253,135 @@ window.FooterUtils = {
 // Project section
 
 // Featured Project Gallery Functionality
+// Las imágenes se leen del HTML (.fx-source). Aquí no hay que escribir ninguna ruta.
+document.addEventListener('DOMContentLoaded', function () {
+    var box = document.querySelector('#featured-project .fx-gallery');
+    if (!box) return;
+    var shots = [].map.call(box.querySelectorAll('.fx-source img'), function (im) {
+        return { src: im.getAttribute('src'), title: im.dataset.title || im.alt, alt: im.alt };
+    });
+    if (!shots.length) return;
+    var cur = 0;
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize Bootstrap Carousel
-    const galleryCarousel = document.getElementById('featuredGalleryCarousel');
-    const carousel = new bootstrap.Carousel(galleryCarousel, {
-        interval: false, // Don't auto-rotate
-        touch: true,     // Enable touch swiping
-        wrap: true       // Cycle continuously
-    });
-    
-    // Update active thumbnail when carousel slides
-    galleryCarousel.addEventListener('slid.bs.carousel', function(event) {
-        const activeIndex = event.to;
-        updateActiveThumbnail(activeIndex);
-    });
-    
-    // Initialize thumbnails
-    const thumbnails = document.querySelectorAll('.thumbnail:not(.more-images)');
-    thumbnails.forEach((thumbnail, index) => {
-        thumbnail.addEventListener('click', function() {
-            carousel.to(index);
-            updateActiveThumbnail(index);
+    function el(tag, cls, parent) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (parent) parent.appendChild(n);
+        return n;
+    }
+    function button(cls, label, icon, parent, action) {
+        var b = el('button', cls, parent);
+        b.type = 'button';
+        b.setAttribute('aria-label', label);
+        if (icon) el('i', 'bi ' + icon, b);
+        b.addEventListener('click', action);
+        return b;
+    }
+    function picture(shot, parent) {
+        var im = el('img', '', parent);
+        im.src = shot.src;
+        im.alt = shot.alt;
+        im.loading = 'lazy';
+        im.draggable = false;
+        return im;
+    }
+    function strip(parent) {
+        var s = el('div', 'fx-strip', parent);
+        shots.forEach(function (shot, i) {
+            picture(shot, button('fx-thumb', shot.title, '', s, function () { show(i); }));
         });
+        return s;
+    }
+    function swipe(node) {
+        var x = null;
+        node.addEventListener('touchstart', function (e) { x = e.changedTouches[0].clientX; }, { passive: true });
+        node.addEventListener('touchend', function (e) {
+            var d = e.changedTouches[0].clientX - x;
+            if (Math.abs(d) > 45) show(cur + (d < 0 ? 1 : -1));
+        }, { passive: true });
+    }
+
+    // ---- Escenario principal ----
+    var stage = el('div', 'fx-stage', box);
+    var main = picture(shots[0], button('fx-open', 'Galería Completa del Proyecto', '', stage, function () { open(false); }));
+    button('fx-nav fx-prev', 'Anterior', 'bi-chevron-left', stage, function () { show(cur - 1); });
+    button('fx-nav fx-next', 'Siguiente', 'bi-chevron-right', stage, function () { show(cur + 1); });
+    var bar = el('div', 'fx-bar', box);
+    var name = el('p', 'fx-name', bar);
+    var count = el('span', 'fx-count', bar);
+    var all = button('fx-all', 'Galería Completa del Proyecto', 'bi-grid', bar, function () { open(true); });
+    el('span', '', all).textContent = 'Galería Completa del Proyecto';
+    var mainStrip = strip(box);
+    swipe(stage);
+
+    // ---- Galería a pantalla completa ----
+    var dlg = el('dialog', 'fx-lightbox', document.body);
+    dlg.setAttribute('aria-label', 'Galería Completa del Proyecto');
+    var top = el('div', 'fx-lb-top', dlg);
+    var lbName = el('p', 'fx-name', top);
+    var lbCount = el('span', 'fx-count', top);
+    var toggle = button('fx-icon', 'Galería Completa del Proyecto', 'bi-grid', top, function () {
+        setGrid(!dlg.classList.contains('is-grid'));
     });
-    
-    function updateActiveThumbnail(activeIndex) {
-        thumbnails.forEach((thumb, i) => {
-            if (i === activeIndex) {
-                thumb.classList.add('active');
-            } else {
-                thumb.classList.remove('active');
+    button('fx-icon', 'Cerrar', 'bi-x-lg', top, function () { dlg.close(); });
+    var view = el('div', 'fx-lb-view', dlg);
+    var big = picture(shots[0], view);
+    button('fx-nav fx-prev', 'Anterior', 'bi-chevron-left', view, function () { show(cur - 1); });
+    button('fx-nav fx-next', 'Siguiente', 'bi-chevron-right', view, function () { show(cur + 1); });
+    var lbStrip = strip(dlg);
+    var grid = el('div', 'fx-grid', dlg);
+    shots.forEach(function (shot, i) {
+        var card = button('fx-card', shot.title, '', grid, function () { show(i); setGrid(false); });
+        picture(shot, card);
+        el('span', '', card).textContent = shot.title;
+    });
+    swipe(view);
+
+    function setGrid(on) {
+        dlg.classList.toggle('is-grid', on);
+        toggle.setAttribute('aria-pressed', on);
+        if (!on) center(lbStrip);
+    }
+    function open(asGrid) {
+        dlg.showModal();
+        document.documentElement.style.overflow = 'hidden';
+        setGrid(asGrid);
+    }
+    dlg.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+
+    function center(s) {
+        var t = s.children[cur];
+        s.scrollTo({ left: t.offsetLeft - (s.clientWidth - t.clientWidth) / 2, behavior: 'smooth' });
+    }
+    function show(i) {
+        cur = (i + shots.length) % shots.length;
+        var shot = shots[cur];
+        [main, big].forEach(function (im) {
+            im.src = shot.src;
+            im.alt = shot.alt;
+            if (im.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                im.animate([{ opacity: .25 }, { opacity: 1 }], 350);
             }
         });
-    }
-    
-    // Image Modal Functionality
-    const imageModal = document.getElementById('imageModal');
-    if (imageModal) {
-        imageModal.addEventListener('show.bs.modal', function(event) {
-            const button = event.relatedTarget;
-            const imgSrc = button.getAttribute('data-img');
-            const imgTitle = button.getAttribute('data-title');
-            
-            const modalImg = imageModal.querySelector('.modal-img');
-            const modalTitle = imageModal.querySelector('.modal-title');
-            
-            modalImg.src = imgSrc;
-            if (imgTitle) {
-                modalTitle.textContent = imgTitle;
-            } else {
-                modalTitle.textContent = 'Vista Detallada';
-            }
+        name.textContent = lbName.textContent = shot.title;
+        count.textContent = lbCount.textContent = (cur + 1) + ' / ' + shots.length;
+        [mainStrip, lbStrip].forEach(function (s) {
+            [].forEach.call(s.children, function (t, n) { t.setAttribute('aria-current', n === cur); });
+            center(s);
         });
     }
-    
-    // Gallery Grid Modal Functionality
-    const galleryModal = document.getElementById('galleryModal');
-    if (galleryModal) {
-        const zoomButtons = galleryModal.querySelectorAll('.btn-zoom-grid');
-        
-        zoomButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                const imgSrc = this.getAttribute('data-img');
-                
-                // Use the existing image modal
-                const modalImg = document.querySelector('#imageModal .modal-img');
-                const modalTitle = document.querySelector('#imageModal .modal-title');
-                
-                modalImg.src = imgSrc;
-                modalTitle.textContent = 'Vista Detallada';
-                
-                // Hide the gallery modal and show the image modal
-                const galleryModalInstance = bootstrap.Modal.getInstance(galleryModal);
-                galleryModalInstance.hide();
-                
-                setTimeout(() => {
-                    const imageModalInstance = new bootstrap.Modal(imageModal);
-                    imageModalInstance.show();
-                }, 500);
-            });
+
+    // Flechas del teclado: solo con el foco en la galería
+    [box, dlg].forEach(function (node) {
+        node.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
         });
-    }
-    
-    // Keyboard Navigation for Carousel
-    document.addEventListener('keydown', function(e) {
-        // Only if carousel is visible
-        if (galleryCarousel.offsetParent !== null) {
-            if (e.key === 'ArrowLeft') {
-                carousel.prev();
-            } else if (e.key === 'ArrowRight') {
-                carousel.next();
-            }
-        }
     });
-    
-    // Touch Swipe Enhancement
-    let touchStartX = 0;
-    let touchEndX = 0;
-    
-    galleryCarousel.addEventListener('touchstart', function(e) {
-        touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    
-    galleryCarousel.addEventListener('touchend', function(e) {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-    }, { passive: true });
-    
-    function handleSwipe() {
-        const threshold = 50;
-        if (touchEndX < touchStartX - threshold) {
-            carousel.next();
-        } else if (touchEndX > touchStartX + threshold) {
-            carousel.prev();
-        }
-    }
-    
-    // Lazy Loading for Gallery Images
-    if ('IntersectionObserver' in window) {
-        const imageObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const img = entry.target;
-                    const src = img.getAttribute('data-src');
-                    if (src) {
-                        img.src = src;
-                        img.removeAttribute('data-src');
-                    }
-                    observer.unobserve(img);
-                }
-            });
-        });
-        
-        document.querySelectorAll('img[data-src]').forEach(img => {
-            imageObserver.observe(img);
-        });
-    }
-    
+    show(0);
+});
+
+document.addEventListener('DOMContentLoaded', function () {
     // Animation on Scroll for Process Steps
     function animateProcessSteps() {
         const processSteps = document.querySelectorAll('.process-step');
@@ -1465,36 +1427,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     `;
     document.head.appendChild(style);
-    
-    // Image Zoom Effect
-    const galleryImages = document.querySelectorAll('.gallery-image');
-    
-    galleryImages.forEach(img => {
-        img.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.05)';
-        });
-        
-        img.addEventListener('mouseleave', function() {
-            this.style.transform = '';
-        });
-    });
-    
-    // Project Info Card Hover Effect
-    const projectInfoCard = document.querySelector('.project-info-card');
-    
-    if (projectInfoCard) {
-        projectInfoCard.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-5px)';
-            this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.1)';
-        });
-        
-        projectInfoCard.addEventListener('mouseleave', function() {
-            this.style.transform = '';
-            this.style.boxShadow = '';
-        });
-    }
-    
-    console.log('Featured project gallery initialized successfully!');
 });
 
 // Project section
