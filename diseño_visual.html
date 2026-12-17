@@ -66,6 +66,50 @@
     <script src="Script/i18n-nav.js"></script>
     <script src="Script/i18n.js"></script>
     <script src="Script/protect.js"></script>
+<style id="nav-dropdown-inline">
+/* Menús desplegables del header · Artify Studios */
+.nav-modern .has-sub { position: relative; }
+.nav-modern .nav-caret { font-size: .65rem; margin-left: 5px; }
+.nav-modern .sub-toggle { display: none; }
+.nav-modern .nav-sub {
+  position: absolute; top: 100%; left: 50%; z-index: 1050; min-width: 260px; padding: 8px;
+  background: rgba(14,14,18,.97); border: 1px solid rgba(255,255,255,.12); border-radius: 18px;
+  box-shadow: 0 24px 50px rgba(0,0,0,.55);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 8px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.nav-modern .has-sub:hover > .nav-sub,
+.nav-modern .has-sub:focus-within > .nav-sub,
+.nav-modern .has-sub.open > .nav-sub,
+.nav-modern .sub-toggle[aria-expanded="true"] + .nav-sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-modern .sub-link {
+  display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px;
+  color: #e8e8ee; text-decoration: none; font-size: .88rem; white-space: nowrap;
+}
+.nav-modern .sub-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav-modern .sub-ico { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; }
+.nav-modern .sub-ico img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.nav-modern .sub-txt { flex: 1; }
+.nav-modern .sub-go { opacity: .5; }
+.nav-modern .nav-sub--logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 420px; }
+.nav-modern .logo-tile { display: flex; align-items: center; justify-content: center; height: 90px; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.04); }
+.nav-modern .logo-tile:hover { background: rgba(255,255,255,.1); }
+.nav-modern .logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+@media (max-width: 991.98px) {
+  .nav-modern .has-sub { display: flex; flex-wrap: wrap; align-items: center; }
+  .nav-modern .has-sub > .nav-link { flex: 1; }
+  .nav-modern .nav-caret { display: none; }
+  .nav-modern .sub-toggle { display: block; width: 44px; height: 40px; background: none; border: 0; color: #fff; }
+  .nav-modern .nav-sub { display: none; position: static; width: 100%; min-width: 0; opacity: 1; visibility: visible; transform: none; box-shadow: none; }
+  .nav-modern .has-sub:hover > .nav-sub,
+  .nav-modern .has-sub:focus-within > .nav-sub { transform: none; }
+  .nav-modern .has-sub.open > .nav-sub,
+  .nav-modern .sub-toggle[aria-expanded="true"] + .nav-sub { display: block; transform: none; }
+  .nav-modern .has-sub.open > .nav-sub--logos,
+  .nav-modern .sub-toggle[aria-expanded="true"] + .nav-sub--logos { display: grid; }
+}
+</style>
 </head>
 <body data-page="home">
 
@@ -83,18 +127,17 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item has-sub">
-                        <a class="nav-link" data-link="projects" href="proyectos-diseno.html">Proyectos<i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></a>
+                        <a class="nav-link" href="proyectos.html">Proyectos<i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></a>
                         <button type="button" class="sub-toggle" aria-label="Mostrar opciones" aria-expanded="false"><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
                         <div class="nav-sub">
-                            <a class="sub-link" href="proyectos-diseno.html?categoria=identidad"><span class="sub-ico"><i class="bi bi-vector-pen" aria-hidden="true"></i></span><span class="sub-txt">Identidad de marca</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos-diseno.html?categoria=grafico"><span class="sub-ico"><i class="bi bi-layers" aria-hidden="true"></i></span><span class="sub-txt">Diseño gráfico</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos-diseno.html?categoria=motion"><span class="sub-ico"><i class="bi bi-film" aria-hidden="true"></i></span><span class="sub-txt">Motion graphics</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos-diseno.html?categoria=web"><span class="sub-ico"><i class="bi bi-window-stack" aria-hidden="true"></i></span><span class="sub-txt">Diseño web y UI</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="proyectos-identidad.html"><span class="sub-ico"><i class="bi bi-vector-pen" aria-hidden="true"></i></span><span class="sub-txt">Identidad de marca</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="proyectos-publicidad.html"><span class="sub-ico"><i class="bi bi-layers" aria-hidden="true"></i></span><span class="sub-txt">Diseño gráfico</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="proyectos-video.html"><span class="sub-ico"><i class="bi bi-film" aria-hidden="true"></i></span><span class="sub-txt">Motion graphics</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="proyectos-web.html"><span class="sub-ico"><i class="bi bi-window-stack" aria-hidden="true"></i></span><span class="sub-txt">Diseño web y UI</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
                         </div>
                     </li>
-                    <!-- Los enlaces con data-link se configuran en Script/design.js (objeto LINKS) -->
                     <li class="nav-item has-sub">
-                        <a class="nav-link" data-link="basics" href="cursos.html">Artify Basics<i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></a>
+                        <a class="nav-link" href="cursos.html">Artify Basics<i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></a>
                         <button type="button" class="sub-toggle" aria-label="Mostrar opciones" aria-expanded="false"><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
                         <div class="nav-sub">
                             <a class="sub-link" href="cursos.html?software=maya"><span class="sub-ico"><img src="img/Logos programas/logo-maya.png" alt="" loading="lazy"></span><span class="sub-txt">Maya</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
@@ -102,7 +145,7 @@
                         </div>
                     </li>
                     <li class="nav-item has-sub">
-                        <a class="nav-link" data-link="development" href="artify-development.html">Artify Development<i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></a>
+                        <a class="nav-link" href="artify-development.html">Artify Development<i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></a>
                         <button type="button" class="sub-toggle" aria-label="Mostrar opciones" aria-expanded="false"><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
                         <div class="nav-sub nav-sub--logos">
                             <a class="logo-tile" href="plugin-detalle.html?id=uvs-suite"><img src="img/menu/Artify_UV_suite.png" alt="Artify UVS Suite" loading="lazy" decoding="async"></a>
@@ -115,11 +158,9 @@
                         <a class="nav-link" href="index.html">Artista 3D<i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></a>
                         <button type="button" class="sub-toggle" aria-label="Mostrar opciones" aria-expanded="false"><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
                         <div class="nav-sub">
-                            <a class="sub-link" href="proyectos.html?categoria=modelado"><span class="sub-ico"><i class="bi bi-box" aria-hidden="true"></i></span><span class="sub-txt">Modelado 3D</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos.html?categoria=animacion"><span class="sub-ico"><i class="bi bi-film" aria-hidden="true"></i></span><span class="sub-txt">Animación</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos.html?categoria=vfx"><span class="sub-ico"><i class="bi bi-stars" aria-hidden="true"></i></span><span class="sub-txt">Efectos Visuales</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos.html?categoria=render"><span class="sub-ico"><i class="bi bi-camera" aria-hidden="true"></i></span><span class="sub-txt">Renderizado</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos.html?categoria=arquitectura"><span class="sub-ico"><i class="bi bi-buildings" aria-hidden="true"></i></span><span class="sub-txt">Arquitectura 3D</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="diseño_visual.html#branding"><span class="sub-ico"><i class="bi bi-palette" aria-hidden="true"></i></span><span class="sub-txt">Branding e identidad</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="diseño_visual.html#interfaces"><span class="sub-ico"><i class="bi bi-layout-text-window" aria-hidden="true"></i></span><span class="sub-txt">Diseño de interfaces</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="diseño_visual.html#piezas"><span class="sub-ico"><i class="bi bi-images" aria-hidden="true"></i></span><span class="sub-txt">Piezas gráficas</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
                         </div>
                     </li>
                 </ul>

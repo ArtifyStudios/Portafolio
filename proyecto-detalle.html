@@ -22,12 +22,80 @@
     <link rel="stylesheet" href="Style/proyecto-galeria.css">
     <link rel="shortcut icon" href="img/Artify tudios.png" type="image/png">
 
+    <!-- Fecha y derechos de autor bajo la galería (puedes mover esto a Style/proyecto-detalle.css) -->
+    <style>
+        .pd-credits { margin: 48px 0 8px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.1); }
+        .pd-credits p { margin: 0; }
+        .pd-credits-date { font-size: 1.05rem; font-weight: 500; color: #d4d6db; }
+        .pd-credits-copy { margin-top: 6px !important; font-size: .85rem; line-height: 1.5; color: #8b909a; max-width: 70ch; }
+    </style>
+
     <!-- Traducciones (se cargan ANTES de i18n.js) -->
     <script src="Script/i18n-design.js"></script>
     <script src="Script/i18n.js"></script>
     <script src="Script/protect.js"></script>
 </head>
 <body data-page="project">
+
+    <!-- =====================================================================
+         IMÁGENES DE PORTADA (la imagen grande de cada proyecto)
+         Escribe la ruta entre las comillas de src. Ejemplo:
+             src="img/Proyectos/brand-1/portada.webp"
+         Si lo dejas vacío, se busca img/Proyectos/ID.webp (ej. brand-1.webp);
+         si tampoco existe, se muestra el dibujo de la categoría.
+         ===================================================================== -->
+    <template id="portadas">
+        <!-- IDENTIDAD DE MARCA -->
+        <img data-id="brand-1" src="Proyectos_design/identidad/Portada_cafelbosque.png">   <!-- Café El Bosque -->
+        <img data-id="brand-2" src="Proyectos_design/identidad/portada_infucio.png">   <!-- INFUCIO -->
+        <img data-id="brand-3" src="img/Proyectos/brand-3/portada.png">   <!-- LAESCO -->
+        <img data-id="brand-4" src="">
+        <img data-id="brand-5" src="">
+        <img data-id="brand-6" src="">
+        <!-- EDICIÓN DE VIDEO -->
+        <img data-id="video-1" src="">
+        <img data-id="video-2" src="">
+        <img data-id="video-3" src="">
+        <img data-id="video-4" src="">
+        <img data-id="video-5" src="">
+        <img data-id="video-6" src="">
+        <!-- PUBLICIDAD -->
+        <img data-id="ads-1" src="">
+        <img data-id="ads-2" src="">
+        <img data-id="ads-3" src="">
+        <img data-id="ads-4" src="">
+        <img data-id="ads-5" src="">
+        <img data-id="ads-6" src="">
+        <!-- DISEÑO WEB -->
+        <img data-id="web-1" src="">
+        <img data-id="web-2" src="">
+        <img data-id="web-3" src="">
+        <img data-id="web-4" src="">
+        <img data-id="web-5" src="">
+        <img data-id="web-6" src="">
+        <!-- PÓSTERS -->
+        <img data-id="posters-1" src="">
+        <img data-id="posters-2" src="">
+        <img data-id="posters-3" src="">
+        <img data-id="posters-4" src="">
+        <img data-id="posters-5" src="">
+        <img data-id="posters-6" src="">
+        <!-- FOLLETOS -->
+        <img data-id="flyers-1" src="">
+        <img data-id="flyers-2" src="">
+        <img data-id="flyers-3" src="">
+        <img data-id="flyers-4" src="">
+        <img data-id="flyers-5" src="">
+        <img data-id="flyers-6" src="">
+        <!-- VIDEOJUEGOS -->
+        <img data-id="games-1" src="">
+        <img data-id="games-2" src="">
+        <img data-id="games-3" src="">
+        <img data-id="games-4" src="">
+        <img data-id="games-5" src="">
+        <img data-id="games-6" src="">
+    </template>
+
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="art-brand" viewBox="0 0 400 260"><circle cx="200" cy="130" r="74" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3"/><circle cx="200" cy="130" r="46" fill="#fff" fill-opacity=".14"/><text x="200" y="146" text-anchor="middle" font-size="46" font-weight="700" fill="#fff" font-family="Inter, sans-serif">Aa</text><rect x="40" y="206" width="70" height="10" rx="5" fill="#fff" fill-opacity=".5"/><rect x="290" y="206" width="70" height="10" rx="5" fill="#fff" fill-opacity=".3"/></symbol>
         <symbol id="art-video" viewBox="0 0 400 260"><circle cx="200" cy="106" r="46" fill="#fff" fill-opacity=".92"/><path d="M188 84 L222 106 L188 128 Z" fill="#8f1d2c"/><rect x="48" y="180" width="304" height="8" rx="4" fill="#fff" fill-opacity=".25"/><rect x="48" y="180" width="170" height="8" rx="4" fill="#fff"/><circle cx="218" cy="184" r="9" fill="#fff"/><rect x="48" y="206" width="60" height="14" rx="4" fill="#fff" fill-opacity=".4"/><rect x="118" y="206" width="110" height="14" rx="4" fill="#fff" fill-opacity=".25"/><rect x="238" y="206" width="80" height="14" rx="4" fill="#fff" fill-opacity=".4"/></symbol>
@@ -54,11 +122,10 @@
                         <a class="nav-link" href="proyectos.html">Proyectos<i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></a>
                         <button type="button" class="sub-toggle" aria-label="Mostrar opciones" aria-expanded="false"><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
                         <div class="nav-sub">
-                            <a class="sub-link" href="proyectos.html?categoria=modelado"><span class="sub-ico"><i class="bi bi-box" aria-hidden="true"></i></span><span class="sub-txt">Modelado 3D</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos.html?categoria=animacion"><span class="sub-ico"><i class="bi bi-film" aria-hidden="true"></i></span><span class="sub-txt">Animación</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos.html?categoria=vfx"><span class="sub-ico"><i class="bi bi-stars" aria-hidden="true"></i></span><span class="sub-txt">Efectos Visuales</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos.html?categoria=render"><span class="sub-ico"><i class="bi bi-camera" aria-hidden="true"></i></span><span class="sub-txt">Renderizado</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
-                            <a class="sub-link" href="proyectos.html?categoria=arquitectura"><span class="sub-ico"><i class="bi bi-buildings" aria-hidden="true"></i></span><span class="sub-txt">Arquitectura 3D</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="proyectos-identidad.html"><span class="sub-ico"><i class="bi bi-vector-pen" aria-hidden="true"></i></span><span class="sub-txt">Identidad de marca</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="proyectos-publicidad.html"><span class="sub-ico"><i class="bi bi-layers" aria-hidden="true"></i></span><span class="sub-txt">Diseño gráfico</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="proyectos-video.html"><span class="sub-ico"><i class="bi bi-film" aria-hidden="true"></i></span><span class="sub-txt">Motion graphics</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
+                            <a class="sub-link" href="proyectos-web.html"><span class="sub-ico"><i class="bi bi-window-stack" aria-hidden="true"></i></span><span class="sub-txt">Diseño web y UI</span><i class="bi bi-arrow-right sub-go" aria-hidden="true"></i></a>
                         </div>
                     </li>
                     <li class="nav-item has-sub">
@@ -248,30 +315,32 @@
 
     <!-- INFUCIO -->
     <template data-gallery="brand-2">
-        <img src="img/Proyectos/brand-2/01-paleta-de-marca.webp" alt="Paleta de marca">
-        <img src="img/Proyectos/brand-2/02-paleta-de-servicios.webp" alt="Paleta de servicios">
-        <img src="img/Proyectos/brand-2/03-tipografia-primaria.webp" alt="Tipografía primaria: DreamAvenue">
-        <img src="img/Proyectos/brand-2/04-tipografia-secundaria.webp" alt="Tipografía secundaria: Raleway">
-        <img src="img/Proyectos/brand-2/05-papeleria.webp" alt="Papelería">
-        <img src="img/Proyectos/brand-2/06-tarjetas.webp" alt="Tarjetas de presentación">
-        <img src="img/Proyectos/brand-2/07-bolsa.webp" alt="Bolsa de papel">
-        <img src="img/Proyectos/brand-2/08-firma-de-correo.webp" alt="Firma de correo">
-        <img src="img/Proyectos/brand-2/09-valla.webp" alt="Valla publicitaria">
-        <img src="img/Proyectos/brand-2/10-letrero.webp" alt="Letrero de fachada">
-        <img src="img/Proyectos/brand-2/11-vaso-termico.webp" alt="Vaso térmico">
-        <img src="img/Proyectos/brand-2/12-camisa.webp" alt="Camisa con logotipo">
+        <img src="img/Proyectos/brand-2/paletadecolores1.png" alt="Paleta 1">
+        <img src="img/Proyectos/brand-2/paletadecolores2.png" alt="Paleta 2">
+        <img src="img/Proyectos/brand-2/usocorrecto.png" alt="Uso correcto del logotipo">
+        <img src="img/Proyectos/brand-2/usoincorrecto.png" alt="Uso incorrecto del logotipo">
+        <img src="img/Proyectos/brand-2/mock1.png" alt="mockup 1">
+        <img src="img/Proyectos/brand-2/mock2.png" alt="mockup 2">
+        <img src="img/Proyectos/brand-2/mock3.png" alt="mockup 3">
+        <img src="img/Proyectos/brand-2/mock4.png" alt="mockup 4">
+        <img src="img/Proyectos/brand-2/mock5.png" alt="mockup 5">
+        <img src="img/Proyectos/brand-2/mock6.png" alt="mockup 6">
+        <img src="img/Proyectos/brand-2/mock7.png" alt="mockup 7">
+        <img src="img/Proyectos/brand-2/mock8.png" alt="mockup 8">
+        <img src="img/Proyectos/brand-2/mock9.png" alt="mockup 9">
+        <img src="img/Proyectos/brand-2/mock10.png" alt="mockup 10">
     </template>
 
     <!-- LAESCO -->
     <template data-gallery="brand-3">
-        <img src="img/Proyectos/brand-3/01-logotipo-y-versiones.webp" alt="Logotipo y versiones">
-        <img src="img/Proyectos/brand-3/02-aplicaciones-y-tipografia.webp" alt="Aplicaciones y tipografía">
-        <img src="img/Proyectos/brand-3/03-paleta-principal.webp" alt="Paleta principal">
-        <img src="img/Proyectos/brand-3/04-versiones-de-color.webp" alt="Versiones de color">
-        <img src="img/Proyectos/brand-3/05-paleta-secundaria.webp" alt="Paleta secundaria">
-        <img src="img/Proyectos/brand-3/06-versiones-secundarias.webp" alt="Versiones en colores secundarios">
-        <img src="img/Proyectos/brand-3/07-papeleria.webp" alt="Papelería">
-        <img src="img/Proyectos/brand-3/08-logotipo-en-tono-suave.webp" alt="Logotipo en tono suave">
+        <img src="img/Proyectos/brand-3/versionesdelogo.webp" alt="Versiones del logotipo">
+        <img src="img/Proyectos/brand-3/paletaprincipal.webp" alt="Paleta principal">
+        <img src="img/Proyectos/brand-3/paletasecundaria.webp" alt="Paleta secundaria">
+        <img src="img/Proyectos/brand-3/variacionesdecolor.webp" alt="Variaciones de color">
+        <img src="img/Proyectos/brand-3/duotono.png" alt="Duotono">
+        <img src="img/Proyectos/brand-3/mockups.webp" alt="Mock up 1">
+        <img src="img/Proyectos/brand-3/mockups2.png" alt="Mock up 2">
+        <img src="img/Proyectos/brand-3/papeleria.webp" alt="Mock up 3">
     </template>
 
     <script src="Script/proyecto-detalle.js"></script>

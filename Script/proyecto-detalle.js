@@ -93,6 +93,7 @@
         formats: 'PDF y SVG',
         points: ['Punto 1', 'Punto 2', 'Punto 3'],
         extra: [['Año', '2026'], ['Cliente', 'Café El Bosque']],   // filas extra en la ficha técnica
+        date: '2026-09-12',          // fecha que sale bajo la galería (AAAA-MM-DD). Si falta, se usa la fila 'Fecha' de extra
         link: 'https://www.artstation.com/juancit0w',
         linkLabel: 'Ver en ArtStation'
      }
@@ -102,37 +103,37 @@
       title: 'Café El Bosque',
       desc: 'Manual de marca para Café El Bosque, café de especialidad de Génova, Quindío. Define la identidad verbal (nombre, significado, tono y slogan) y la identidad visual: logotipo caligráfico con su retícula, paleta en café oscuro, beige y rojo vino tinto, tipografías y aplicaciones en empaque y uniformes.',
       includes: ['Fundamentos estratégicos', 'Identidad verbal', 'Logotipo y retícula', 'Paleta de color', 'Tipografía', 'Aplicaciones'],
-      formats: 'Manual de marca en PDF',
+      formats: 'Presentación Mini Manual de marca',
       points: [
         'Identidad verbal con tono cercano, sostenible, experto y sensorial',
         'Logotipo con retícula de construcción y reglas de uso',
         'Aplicaciones en empaque, delantal, camisa y vaso'
       ],
-      extra: [['Paleta', 'Café oscuro, beige, rojo vino tinto y café claro'], ['Tipografías', 'Mistral y Enchanting Celebrations'], ['Fecha', '12/09/2026']]
+      extra: [['Paleta', 'Café oscuro, beige, rojo vino tinto y café claro'], ['Fecha', '12/09/2026']]
     },
     'brand-2': {
       title: 'INFUCIO',
       desc: 'Manual de marca para INFUCIO, una marca de café premium. Reúne el lenguaje corporativo (paletas, tipografías y estilo de imágenes) y los elementos de identidad: logotipo serif con isotipo de grano, dorado sobre negro, papelería y aplicaciones en mock-ups.',
       includes: ['Lenguaje corporativo', 'Paleta de color', 'Estilo tipográfico', 'Look & Feel', 'Papelería', 'Mock-ups'],
-      formats: 'Manual de marca en PDF',
+      formats: 'Presentación Mini Manual de marca',
       points: [
         'Paleta de marca dorada sobre negro, más seis tonos de servicios (de Vainilla a Expreso)',
         'Dos tipografías: DreamAvenue como primaria y Raleway como secundaria',
         'Aplicaciones en tarjetas, membrete, sobre, caja, vaso térmico, camisa, letrero y valla'
       ],
-      extra: [['Paleta', 'Dorado, negro y tonos café'], ['Tipografías', 'DreamAvenue y Raleway'], ['Fecha', '01/04/2026']]
+      extra: [['Paleta', 'Dorado, negro y tonos café'], ['Fecha', '01/04/2026']]
     },
     'brand-3': {
       title: 'LAESCO Entertainment & Resort',
       desc: 'Mini manual de marca para LAESCO Entertainment & Resort. Presenta el logotipo con su isotipo de cuernos en varias versiones (principal, solo isotipo, horizontal y vertical), las paletas principal y secundaria, la tipografía y aplicaciones en papelería, vasos, cuero grabado y fachada.',
       includes: ['Logotipo y versiones', 'Paleta principal y secundaria', 'Tipografía', 'Papelería', 'Mock-ups'],
-      formats: 'Mini manual de marca en PDF',
+      formats: 'Presentación Mini Manual de marca',
       points: [
         'Versiones en color, negativo, blanco y negro y solo contorno',
         'Paleta principal en rojos, blanco y negro, con secundarios ámbar, azul noche y bronce',
         'Aplicaciones en membrete, carpeta, tarjetas, vasos, individual de mesa y letrero'
       ],
-      extra: [['Tipografías', 'Montserrat Bold y Montserrat Light']]
+      extra: [['Tipografías', 'Montserrat Bold y Montserrat Light'], ['Fecha', '14/11/2023']]
     }
   };
 
@@ -149,6 +150,7 @@
       formats: o.formats || c.formats,
       points: o.points || c.points,
       extra: o.extra || [],
+      date: parseDate(o.date, o.extra),
       link: o.link || '', linkLabel: o.linkLabel || 'Ver proyecto completo'
     };
   }
@@ -165,6 +167,14 @@
       if (src) out.push({ src: src, alt: img.getAttribute('alt') || '' });
     });
     return out;
+  }
+
+  /* ---------- Portada: se escribe en proyecto-detalle.html (<template id="portadas">) ---------- */
+  function getCover(id) {
+    var tpl = document.getElementById('portadas');
+    var img = tpl && tpl.content.querySelector('img[data-id="' + id + '"]');
+    var src = img && (img.getAttribute('src') || '').trim();
+    return src || 'img/Proyectos/' + id + '.webp';
   }
 
   /* Visor ampliado (lightbox) */
@@ -214,6 +224,34 @@
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+
+  /* ---------- Fecha y derechos de autor (bajo la galería) ----------
+     La fecha sale de `date: 'AAAA-MM-DD'` en OVERRIDES; si no existe, se toma la fila
+     ['Fecha', 'DD/MM/AAAA'] de `extra`. Sin ninguna de las dos, solo se muestran los derechos. */
+  function parseDate(iso, extra) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) {
+      var row = (extra || []).filter(function (r) { return r[0] === 'Fecha'; })[0];
+      var d = row && /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(row[1]).trim());
+      m = d && [0, d[3], d[2], d[1]];
+    }
+    if (!m) return null;
+    var dt = new Date(+m[1], +m[2] - 1, +m[3]);
+    return isNaN(dt) ? null : dt;
+  }
+  function fmtDate(dt) {
+    var lang = (window.ArtifyI18n && window.ArtifyI18n.lang) || 'es';
+    try { return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(dt); }
+    catch (e) { return dt.toLocaleDateString(); }
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function creditsHtml(date) {
+    var year = date ? date.getFullYear() : new Date().getFullYear();
+    return '<section class="pd-credits" aria-label="Fecha y derechos de autor">' +
+      (date ? '<p class="pd-credits-date"><time datetime="' + date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + '" data-no-i18n>' + esc(fmtDate(date)) + '</time></p>' : '') +
+      '<p class="pd-credits-copy">&copy; ' + year + ' Artify Studios. Obra protegida por las leyes de derechos de autor de Colombia.</p>' +
+    '</section>';
   }
 
   /* ---------- 3) Páginas de categoría: ir a la página del proyecto ---------- */
@@ -294,7 +332,7 @@
           '<div class="pd-main">' +
             '<div class="pd-media"><div class="proj-cover ' + p.cat.grad + '">' +
               '<svg viewBox="0 0 400 260" aria-hidden="true"><use href="#' + p.cat.symbol + '"/></svg>' +
-              '<img class="proj-img" src="img/Proyectos/' + p.id + '.webp" alt="' + esc(p.title) + '" onerror="this.remove()">' +
+              '<img class="proj-img" src="' + esc(getCover(p.id)) + '" alt="' + esc(p.title) + '" onerror="this.remove()">' +
             '</div></div>' +
             '<h2 class="pd-h2">Sobre este proyecto</h2>' +
             '<p class="pd-text">' + esc(p.desc) + '</p>' +
@@ -312,6 +350,7 @@
           '</div></aside>' +
         '</div>' +
         galleryHtml +
+        creditsHtml(p.date) +
         '<section class="pd-flow"><h2>Flujo de trabajo</h2><div class="pd-steps">' + flow + '</div></section>' +
       '</div>';
 
@@ -321,4 +360,10 @@
   }
 
   render();
+
+  document.addEventListener('artify:langchange', function () {
+    var p = parse(new URLSearchParams(location.search).get('id'));
+    var t = p && p.date && document.querySelector('.pd-credits time');
+    if (t) t.textContent = fmtDate(p.date);
+  });
 })();
