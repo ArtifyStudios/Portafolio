@@ -1,0 +1,63 @@
+/* Artify Studios · Decoración navideña (solo se aplica con html.xmas, ver Script/navidad.js) */
+
+/* brillo suave rojo y verde en las esquinas superiores */
+html.xmas body::before {
+  content: ""; position: fixed; inset: 0; z-index: 1029; pointer-events: none;
+  background:
+    radial-gradient(55% 38% at 12% 0%, rgba(217, 72, 95, .16), transparent 70%),
+    radial-gradient(55% 38% at 88% 0%, rgba(46, 170, 105, .13), transparent 70%);
+}
+
+/* luces del borde superior: dos capas que parpadean de forma alterna */
+.xm-lights { position: fixed; top: 0; left: 0; right: 0; height: 10px; z-index: 1031; pointer-events: none; }
+.xm-lights i { position: absolute; inset: 0; background-repeat: repeat-x; background-size: 136px 10px; }
+.xm-lights .xm-a {
+  background-image:
+    radial-gradient(circle at 17px 4px, #ff4d5e 0 2.4px, rgba(255, 77, 94, .35) 3px, transparent 7px),
+    radial-gradient(circle at 85px 4px, #3fd68a 0 2.4px, rgba(63, 214, 138, .35) 3px, transparent 7px);
+  animation: xm-blink 2.4s ease-in-out infinite;
+}
+.xm-lights .xm-b {
+  background-image:
+    radial-gradient(circle at 51px 4px, #ffc857 0 2.4px, rgba(255, 200, 87, .35) 3px, transparent 7px),
+    radial-gradient(circle at 119px 4px, #5b8cff 0 2.4px, rgba(91, 140, 255, .35) 3px, transparent 7px);
+  animation: xm-blink 2.4s ease-in-out -1.2s infinite;
+}
+@keyframes xm-blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+/* nieve */
+.xm-snow { position: fixed; inset: 0; z-index: 1035; pointer-events: none; }
+
+/* mensaje: arriba al centro, justo debajo del navbar */
+.xm-toast {
+  position: fixed; top: 92px; left: 50%; z-index: 1025;
+  display: flex; align-items: flex-start; gap: .85rem;
+  width: min(430px, calc(100vw - 24px)); padding: 1rem 2.6rem 1rem 1.1rem;
+  border-radius: 20px; color: #f5f5f7;
+  background:
+    linear-gradient(90deg, rgba(217, 72, 95, .22), rgba(46, 170, 105, .16)),
+    rgba(20, 20, 26, .94);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: 0 14px 44px rgba(0, 0, 0, .55), 0 0 28px rgba(217, 72, 95, .22);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  opacity: 0; transform: translate(-50%, -12px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.xm-toast.is-in { opacity: 1; transform: translate(-50%, 0); }
+.xm-toast__ico { font-size: 1.9rem; line-height: 1; }
+.xm-toast__txt { display: flex; flex-direction: column; gap: .15rem; font-size: .9rem; line-height: 1.4; color: #dfe1e6; }
+.xm-toast__txt strong { font-size: 1.05rem; font-weight: 600; color: #fff; }
+.xm-toast__x {
+  position: absolute; top: .55rem; right: .55rem; width: 26px; height: 26px;
+  display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: transparent; color: #9a9ea8; font-size: .75rem; cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.xm-toast__x:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.xm-toast__x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .xm-lights i { animation: none; }
+  .xm-lights .xm-b { opacity: .6; }
+  .xm-toast { transition: none; }
+}
