@@ -13,6 +13,9 @@
     <link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/nav-vexel.css">
     <link rel="stylesheet" href="style/vexel-engine.css">
+    <script src="Script/i18n-vexel.js"></script>
+    <script src="Script/i18n-nav.js"></script>
+    <script src="Script/i18n.js"></script>
 </head>
 <body>
     <!-- Aviso de lanzamiento: no se puede cerrar, solo volver al inicio -->
@@ -21,7 +24,13 @@
             <img class="vx-gate__logo" src="img/vexel.png" alt="Vexel Engine" width="397" height="93">
             <p class="vx-gate__tag">Próximamente</p>
             <h2 class="vx-gate__title" id="vx-gate-title">Vexel Engine V1.0</h2>
-            <p class="vx-gate__text" id="vx-gate-text">Vexel Engine estará disponible en la <strong>V1.0</strong> el día <strong>22 de septiembre del 2027</strong>.</p>
+            <p class="vx-gate__text" id="vx-gate-text">Vexel Engine estará disponible en la V1.0<br><strong>el día 22 de septiembre del 2027</strong></p>
+            <div class="vx-count" id="vx-count" role="timer" aria-label="Cuenta regresiva">
+                <div class="vx-count__cell"><span class="vx-count__num" id="vx-c-d" data-no-i18n>000</span><span class="vx-count__lbl">Días</span></div>
+                <div class="vx-count__cell"><span class="vx-count__num" id="vx-c-h" data-no-i18n>00</span><span class="vx-count__lbl">Horas</span></div>
+                <div class="vx-count__cell"><span class="vx-count__num" id="vx-c-m" data-no-i18n>00</span><span class="vx-count__lbl">Minutos</span></div>
+                <div class="vx-count__cell"><span class="vx-count__num" id="vx-c-s" data-no-i18n>00</span><span class="vx-count__lbl">Segundos</span></div>
+            </div>
             <a class="vx-btn vx-btn--main vx-gate__btn" id="vx-gate-home" href="index.html">Volver al inicio</a>
         </div>
     </div>

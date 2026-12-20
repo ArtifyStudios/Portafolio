@@ -192,3 +192,15 @@ body.vx-locked { overflow: hidden; }
   .vx-gate { animation: none; }
   .vx-gate__card::before { animation: none; }
 }
+
+/* contador del aviso */
+.vx-count { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.4rem, 2vw, .8rem); margin: 0 auto 1.8rem; max-width: 24rem; }
+.vx-count__cell {
+  padding: .8rem .2rem .7rem; border-radius: 16px;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1);
+}
+.vx-count__num {
+  display: block; font-size: clamp(1.5rem, 6vw, 2.1rem); font-weight: 600; line-height: 1.1;
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: #fff;
+}
+.vx-count__lbl { display: block; margin-top: .3rem; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: #9a9ea8; }

@@ -15,6 +15,23 @@ document.addEventListener('DOMContentLoaded', function () {
             if (e.key === 'Tab' || e.key === 'Escape') { e.preventDefault(); if (home) { home.focus(); } }
         });
         gate.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+        // Cuenta regresiva hasta el 22 de septiembre de 2027, 00:00 (hora de Colombia)
+        var target = new Date('2027-09-22T00:00:00-05:00').getTime();
+        var cd = document.getElementById('vx-c-d'), ch = document.getElementById('vx-c-h'),
+            cm = document.getElementById('vx-c-m'), cs = document.getElementById('vx-c-s');
+        function pad(n, l) { n = String(n); while (n.length < l) { n = '0' + n; } return n; }
+        function tick() {
+            var left = Math.max(0, target - Date.now());
+            var sec = Math.floor(left / 1000);
+            if (cd) { cd.textContent = pad(Math.floor(sec / 86400), 3); }
+            if (ch) { ch.textContent = pad(Math.floor(sec % 86400 / 3600), 2); }
+            if (cm) { cm.textContent = pad(Math.floor(sec % 3600 / 60), 2); }
+            if (cs) { cs.textContent = pad(sec % 60, 2); }
+            if (left === 0) { clearInterval(timer); }
+        }
+        var timer = setInterval(tick, 1000);
+        tick();
     }
 
     // ---- Barra: se estrecha al hacer scroll (igual que en el resto del sitio)
