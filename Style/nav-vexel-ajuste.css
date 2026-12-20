@@ -1,0 +1,27 @@
+/* ---------- Ajuste del navbar (escritorio) ----------
+   Los valores son los MISMOS con y sin scroll, así que al hacer scroll solo se
+   estrecha la barra (como siempre) y no hay saltos. En móvil no cambia nada. */
+@media (min-width: 992px) {
+  .navbar.nav-modern .navbar-nav .nav-link { font-size: .9rem; }
+  .navbar.nav-modern .navbar-nav .nav-link:not(.nav-vexel) {
+    padding-left: .6rem;
+    padding-right: .6rem;
+  }
+  .navbar.nav-modern .nav-caret { margin-left: .2rem; }
+  .navbar.nav-modern .lang-switch { flex-shrink: 0; margin-left: .9rem; }
+  .navbar.nav-modern .nav-cta { flex-shrink: 0; white-space: nowrap; }
+  /* separa el logo de Artify Studios del primer enlace */
+  .navbar.nav-modern .navbar-brand { flex-shrink: 0; margin-right: 1.5rem; }
+}
+
+/* escritorio justo (992–1199px): un poco más compacto */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar.nav-modern .navbar-nav .nav-link { font-size: .85rem; }
+  .navbar.nav-modern .navbar-nav .nav-link:not(.nav-vexel) {
+    padding-left: .5rem;
+    padding-right: .5rem;
+  }
+  .navbar.nav-modern .nav-caret { margin-left: .15rem; }
+  .navbar.nav-modern .lang-switch { margin-left: .7rem; }
+  .navbar.nav-modern .navbar-brand { margin-right: 1rem; }
+}
