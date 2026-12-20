@@ -1,0 +1,86 @@
+/* Vexel Engine · opción premium del navbar · Artify Studios
+   Texto con degradado en movimiento + aro de luz giratorio (estilo Apple).
+   Cargar después de style.css. */
+@property --vx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.nav-modern .navbar-nav .nav-link.nav-vexel {
+  --vx-colors: #ff7182, #ff9a5c, #d46bff, #5b8cff, #3fd6c6, #ff7182;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  isolation: isolate;
+  padding-inline: 16px;
+  font-weight: 600;
+}
+
+/* aro fino de color que gira alrededor del enlace */
+.nav-modern .navbar-nav .nav-link.nav-vexel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 10px;
+  padding: 1px;
+  background: conic-gradient(from var(--vx-angle), var(--vx-colors));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: .6;
+  animation: vx-spin 6s linear infinite;
+  transition: opacity .3s ease;
+}
+
+/* resplandor difuso: aparece al pasar el cursor o con el teclado */
+.nav-modern .navbar-nav .nav-link.nav-vexel::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  width: auto;
+  height: auto;
+  z-index: -2;
+  border-radius: 14px;
+  background: conic-gradient(from var(--vx-angle), var(--vx-colors));
+  filter: blur(14px);
+  opacity: 0;
+  transform: none;
+  animation: vx-spin 6s linear infinite;
+  transition: opacity .4s ease;
+}
+.nav-modern .navbar-nav .nav-link.nav-vexel:hover::before,
+.nav-modern .navbar-nav .nav-link.nav-vexel:focus-visible::before { opacity: 1; }
+.nav-modern .navbar-nav .nav-link.nav-vexel:hover::after,
+.nav-modern .navbar-nav .nav-link.nav-vexel:focus-visible::after { opacity: .42; transform: none; }
+.nav-modern .navbar-nav .nav-link.nav-vexel:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* texto con colores fluyendo */
+.nav-vexel .vexel-text {
+  background: linear-gradient(100deg, var(--vx-colors));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: vx-flow 7s linear infinite;
+}
+
+@keyframes vx-spin { to { --vx-angle: 360deg; } }
+@keyframes vx-flow { to { background-position: 200% 0; } }
+
+/* tablet: menos relleno para no ensanchar la barra */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .nav-modern .navbar-nav .nav-link.nav-vexel { padding-inline: 10px; }
+}
+
+/* móvil: el aro ocupa todo el ancho del enlace y sin resplandor */
+@media (max-width: 991.98px) {
+  .nav-modern .navbar-nav .nav-link.nav-vexel { display: flex; }
+  .nav-modern .navbar-nav .nav-link.nav-vexel::before { border-radius: 10px; }
+  .nav-modern .navbar-nav .nav-link.nav-vexel::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-modern .navbar-nav .nav-link.nav-vexel::before,
+  .nav-modern .navbar-nav .nav-link.nav-vexel::after,
+  .nav-vexel .vexel-text { animation: none; }
+}
