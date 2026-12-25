@@ -95,6 +95,20 @@
     <script src="Script/i18n-nav.js"></script>
     <script src="Script/i18n.js"></script>
     <script src="Script/protect.js"></script>
+<style>
+#regalos{text-align:center;padding:80px 20px;background:radial-gradient(70% 50% at 50% 0,rgba(143,29,44,.45),transparent),#000}
+#regalos .caja{max-width:640px;margin:auto}
+#regalos #reloj{font-size:2rem;font-weight:800;color:#ff7182;font-variant-numeric:tabular-nums}
+#regalos .gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+#regalos .gift,#regalos #mio{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px 20px;background:rgba(255,255,255,.04)}
+#regalos h3{font-size:1.2rem}
+#regalos button,#regalos a.abrir{display:inline-block;border:0;border-radius:99px;padding:13px 24px;font-weight:600;color:#fff;background:linear-gradient(135deg,#8f1d2c,#d9485f);cursor:pointer;text-decoration:none;margin-top:8px}
+#regalos button:disabled{background:#333;color:#888;cursor:not-allowed}
+#regalos #mio{margin-top:28px;border-color:#d9485f}
+#regalos code{display:block;font-size:1.05rem;color:#fff;word-break:break-all;margin:14px 0;user-select:all}
+#regalos [hidden]{display:none!important}
+#regalos[hidden]{display:none}
+</style>
 </head>
 <body>
     <!-- Header/Navbar -->
@@ -489,6 +503,27 @@
     <!-- seccion Hero por si acaso -->
 
     
+    <!-- Regalos de Navidad -->
+<section id="regalos">
+<div class="caja">
+  <h2 class="display-5 fw-bold">Regalos de Navidad</h2>
+  <p>Los primeros en reclamar se los quedan. Solo un regalo por persona.</p>
+  <div id="reloj" aria-label="Tiempo restante"></div>
+  <p>Disponibles hasta el 25 de diciembre a las 2:00 p. m. (hora de Colombia)</p>
+  <p id="aviso" role="status">Cargando regalos…</p>
+  <section id="mio" hidden>
+    <h3 id="mio-titulo"></h3>
+    <code id="mio-codigo"></code>
+    <button id="copiar">Copiar</button>
+    <a id="abrir" class="abrir" target="_blank" rel="noopener" hidden>Activar en Spotify</a>
+  </section>
+  <div class="gifts">
+    <div class="gift"><h3>Spotify Premium, 3 meses</h3><p id="n-spotify">…</p><button data-tipo="spotify" disabled>Reclamar Spotify</button></div>
+    <div class="gift"><h3>Adobe Creative Cloud</h3><p id="n-adobe">…</p><button data-tipo="adobe" disabled>Reclamar Adobe</button></div>
+  </div>
+</div>
+</section>
+
     <!-- About Section -->
     <section id="about" class="py-5">
         <div class="container">
@@ -1266,5 +1301,58 @@ document.addEventListener('DOMContentLoaded', function() {
     </script>
     <script src="Script/chatbot.js" defer></script>
     <script src="Script/cookies.js" defer></script>
+<script>
+(function () {
+const $ = (id) => document.getElementById(id);
+const botones = document.querySelectorAll('[data-tipo]');
+const cierre = new Date('2026-12-25T14:00:00-05:00').getTime();
+let ultimo = {};
+
+function pintar(d) {
+  ultimo = d;
+  for (const b of botones) {
+    const n = d.quedan[b.dataset.tipo];
+    $('n-' + b.dataset.tipo).textContent = n ? 'Disponibles: ' + n : 'Agotado';
+    b.disabled = !n || d.cerrado || !!d.mio;
+  }
+  $('aviso').textContent = d.mio ? 'Ya reclamaste tu regalo.' : d.cerrado ? 'Los regalos ya cerraron.' : 'Elige bien: no se puede cambiar.';
+  $('regalos').hidden = d.cerrado && !d.mio;
+  if (d.mio) {
+    const spotify = d.mio.tipo === 'spotify';
+    $('mio').hidden = false;
+    $('mio-titulo').textContent = spotify ? 'Tu Spotify Premium' : 'Tu código de Adobe';
+    $('mio-codigo').textContent = d.mio.premio;
+    $('abrir').hidden = !spotify;
+    if (spotify) $('abrir').href = d.mio.premio;
+  }
+}
+async function pedir(opciones) {
+  try {
+    const r = await fetch('/api/regalos', opciones);
+    const d = await r.json();
+    if (d.error) { if (opciones) await pedir(); $('aviso').textContent = d.error; }
+    else pintar(d);
+  } catch {
+    $('aviso').textContent = 'No se pudo conectar. Recarga la página.';
+  }
+}
+botones.forEach((b) => b.addEventListener('click', () => {
+  botones.forEach((x) => x.disabled = true);
+  pedir({ method: 'POST', body: JSON.stringify({ tipo: b.dataset.tipo }) });
+}));
+$('copiar').onclick = async () => {
+  await navigator.clipboard.writeText($('mio-codigo').textContent);
+  $('copiar').textContent = 'Copiado';
+};
+function reloj() {
+  const s = Math.max(0, Math.floor((cierre - Date.now()) / 1000));
+  $('reloj').textContent = [s / 3600, (s / 60) % 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':');
+  if (!s) botones.forEach((b) => b.disabled = true);
+}
+reloj(); setInterval(reloj, 1000);
+pedir();
+setInterval(() => { if (!document.hidden && !ultimo.mio) pedir(); }, 15000);
+})();
+</script>
 </body>
 </html>
