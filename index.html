@@ -524,6 +524,8 @@
 </div>
 </section>
 
+   
+
     <!-- About Section -->
     <section id="about" class="py-5">
         <div class="container">
@@ -788,6 +790,229 @@
 
         <div class="tm-marquee tm-reveal" id="tmMarquee" style="--d:.45s" aria-label="Opiniones de clientes"></div>
     </section>
+
+ <!-- Regalo: Espadas del Caos -->
+<section id="espadas">
+  <div class="esp-art">
+    <img src="img/espadas/banner.webp" width="3840" height="1600" alt="Free asset: Espadas del Caos, God of War. Proyecto, texturas y editables para Autodesk Maya">
+    <div class="esp-acciones">
+      <button type="button" class="esp-btn esp-sec" id="espGaleria">Ver galería</button>
+      <button type="button" class="esp-btn" id="espObtener">Obtener</button>
+    </div>
+  </div>
+  <small>Fan art no oficial; God of War es marca de Sony Interactive Entertainment.</small>
+</section>
+<dialog id="espModal" aria-labelledby="espTitulo">
+  <button type="button" class="esp-x" data-cerrar aria-label="Cerrar">&times;</button>
+  <h3 id="espTitulo"></h3>
+  <div data-paso="galeria">
+    <img id="espGrande" src="img/espadas/Mesa de trabajo 3.png" alt="Vista del asset Espadas del Caos">
+    <div class="esp-minis">
+      <button type="button" aria-label="Imagen 1" aria-current="true"><img src="img/espadas/Mesa de trabajo 3.png" alt=""></button>
+      <button type="button" aria-label="Imagen 2"><img src="img/espadas/Mesa de trabajo 4.png" alt=""></button>
+      <button type="button" aria-label="Imagen 3"><img src="img/espadas/Mesa de trabajo 5.png" alt=""></button>
+    </div>
+    <button type="button" class="esp-btn" id="espContinuar">Obtener</button>
+  </div>
+  <div data-paso="confirmar">
+    <button type="button" class="esp-btn" id="espSi">Sí, descargar</button>
+    <button type="button" class="esp-btn esp-sec" data-cerrar>Cancelar</button>
+  </div>
+  <div data-paso="listo">
+    <p id="espMensaje" role="status"></p>
+    <button type="button" class="esp-btn esp-sec" data-cerrar>Cerrar</button>
+  </div>
+</dialog>
+<style>
+#espadas{position:relative;z-index:1000;width:100%;background:#000;text-align:center}
+.esp-art{position:relative;width:100%}
+.esp-art>img{display:block;width:100%;height:auto;border-radius:0}
+.esp-art>img:hover{transform:none}
+.esp-acciones{position:absolute;left:4.7%;top:58%;display:flex;gap:6px}
+#espadas small{display:block;padding:8px 16px 16px;color:#888}
+@media (max-width:767px){.esp-acciones{position:static;justify-content:center;padding:10px}}
+.esp-btn{border:0;border-radius:99px;padding:13px 34px;margin:6px;font-weight:600;color:#fff;background:linear-gradient(135deg,#8f1d2c,#d9485f);cursor:pointer}
+.esp-btn.esp-sec{background:#2a2a2e}
+#espModal{position:fixed;inset:0;margin:auto;height:fit-content;overflow-y:auto;width:min(760px,94vw);max-height:92vh;padding:52px 20px 20px;border:1px solid rgba(217,72,95,.5);border-radius:22px;background:#0a0a0a;color:#fff;text-align:center}
+#espModal::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(8px)}
+#espModal h3{font-size:1.35rem;margin-bottom:18px}
+#espGrande{width:100%;max-height:46vh;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px}
+.esp-minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
+.esp-minis button{padding:0;border:2px solid #222;border-radius:10px;overflow:hidden;background:#000;cursor:pointer}
+.esp-minis button[aria-current=true]{border-color:#d9485f}
+.esp-minis img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.esp-x{position:absolute;top:10px;right:14px;border:0;background:none;color:#fff;font-size:1.8rem;cursor:pointer}
+#espMensaje{font-size:1.15rem}
+</style>
+<script>
+(function () {
+  // Cambia esta ruta por la de tu ZIP real
+  var ZIP = 'descargas/free_asset_espadas_del_caos_god_of_war_Artify_Studios.zip';
+  var $ = function (id) { return document.getElementById(id); };
+  var modal = $('espModal'), minis = modal.querySelectorAll('.esp-minis button');
+
+  function paso(nombre, titulo) {
+    modal.querySelectorAll('[data-paso]').forEach(function (d) { d.hidden = d.dataset.paso !== nombre && !(d.dataset.paso === 'galeria' && nombre === 'confirmar'); });
+    $('espContinuar').hidden = nombre !== 'galeria';
+    $('espTitulo').textContent = titulo;
+  }
+  function abrir(nombre, titulo) {
+    paso(nombre, titulo);
+    $('espSi').disabled = false;
+    minis[0].click();
+    modal.showModal();
+  }
+  $('espGaleria').onclick = function () { abrir('galeria', 'Galería: Espadas del Caos'); };
+  $('espObtener').onclick = function () { abrir('confirmar', '¿Estás seguro de descargar el archivo de Artify Studios?'); };
+  minis.forEach(function (b) {
+    b.onclick = function () {
+      $('espGrande').src = b.firstElementChild.src;
+      minis.forEach(function (x) { x.setAttribute('aria-current', x === b); });
+    };
+  });
+  $('espContinuar').onclick = function () {
+    paso('confirmar', '¿Estás seguro de descargar el archivo de Artify Studios?');
+  };
+  $('espSi').onclick = async function () {
+    var boton = this;
+    boton.disabled = true;
+    try {
+      var r = await fetch(ZIP, { method: 'HEAD' });
+      if (!r.ok) {
+        paso('listo', 'No se pudo descargar');
+        $('espMensaje').textContent = 'El archivo no está disponible en este momento. Inténtalo más tarde.';
+        boton.disabled = false;
+        return;
+      }
+    } catch (e) { /* sin servidor (archivo local): se intenta la descarga directa */ }
+
+    var a = document.createElement('a');
+    a.href = ZIP;
+    a.download = ZIP.split('/').pop();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    // Mes y año según la hora de Colombia
+    var f = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' }).split('-');
+    var diciembre = f[1] === '12';
+    paso('listo', diciembre ? '¡Feliz Navidad!' : '¡Gracias por descargar!');
+    $('espMensaje').textContent = diciembre
+      ? '¡Feliz Navidad y próspero año nuevo ' + (Number(f[0]) + 1) + '!'
+      : 'De parte de Artify Studios: que disfrutes tu asset y sigas creando lo que sueñas.';
+    boton.disabled = false;
+  };
+  modal.querySelectorAll('[data-cerrar]').forEach(function (b) { b.onclick = function () { modal.close(); }; });
+})();
+</script>
+
+    <!-- Visor con zoom de la galería -->
+<dialog id="espZoom" aria-label="Imagen ampliada">
+  <div id="espLienzo"><img alt="Detalle de las Espadas del Caos" draggable="false"></div>
+  <div class="esp-barra">
+    <button type="button" data-z="menos" aria-label="Alejar">&minus;</button>
+    <button type="button" data-z="reset">Ajustar</button>
+    <button type="button" data-z="mas" aria-label="Acercar">+</button>
+    <button type="button" data-z="cerrar">Cerrar</button>
+  </div>
+</dialog>
+<style>
+#espGrande{cursor:zoom-in}
+.esp-pista{margin:8px 0 0;font-size:.85rem;color:#aaa}
+#espZoom{position:fixed;inset:0;margin:0;padding:0;border:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#000;overflow:hidden}
+#espLienzo{width:100%;height:100%;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#espLienzo img{width:100%;height:100%;object-fit:contain;border-radius:0;pointer-events:none;transition:none}
+.esp-barra{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}
+.esp-barra button{min-width:48px;height:48px;padding:0 16px;border:1px solid #555;border-radius:99px;background:#1b1b1e;color:#fff;font-weight:600;cursor:pointer}
+</style>
+<script>
+(function () {
+  var grande = document.getElementById('espGrande'), visor = document.getElementById('espZoom');
+  var lienzo = document.getElementById('espLienzo'), img = lienzo.querySelector('img');
+  var s = 1, x = 0, y = 0, dedos = new Map(), ultimoToque = 0, inicio = null;
+
+  var pista = document.createElement('p');
+  pista.className = 'esp-pista';
+  pista.textContent = 'Toca o haz clic en la imagen para ampliarla';
+  grande.after(pista);
+
+  function pintar() {
+    var mx = (s - 1) * lienzo.clientWidth / 2, my = (s - 1) * lienzo.clientHeight / 2;
+    x = Math.max(-mx, Math.min(mx, x));
+    y = Math.max(-my, Math.min(my, y));
+    img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+  }
+  // Acerca o aleja manteniendo fijo el punto (px, py) de la pantalla
+  function zoom(nuevo, px, py) {
+    nuevo = Math.max(1, Math.min(5, nuevo));
+    var r = lienzo.getBoundingClientRect();
+    var cx = px === undefined ? 0 : px - r.left - r.width / 2;
+    var cy = py === undefined ? 0 : py - r.top - r.height / 2;
+    x = cx - (cx - x) * nuevo / s;
+    y = cy - (cy - y) * nuevo / s;
+    s = nuevo;
+    pintar();
+  }
+  function reset() { s = 1; x = 0; y = 0; pintar(); }
+
+  grande.onclick = function () {
+    img.src = grande.src;
+    dedos.clear();
+    visor.showModal();
+    reset();
+  };
+  lienzo.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    zoom(s * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY);
+  }, { passive: false });
+
+  lienzo.addEventListener('pointerdown', function (e) {
+    lienzo.setPointerCapture(e.pointerId);
+    dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    inicio = dedos.size === 1 ? { x: e.clientX, y: e.clientY } : null;
+  });
+  lienzo.addEventListener('pointermove', function (e) {
+    var p = dedos.get(e.pointerId);
+    if (!p) return;
+    var antes = Array.from(dedos.values()).map(function (d) { return { x: d.x, y: d.y }; });
+    p.x = e.clientX; p.y = e.clientY;
+    var ahora = Array.from(dedos.values());
+    if (ahora.length === 1) {               // arrastrar
+      x += p.x - antes[0].x; y += p.y - antes[0].y;
+      pintar();
+    } else if (ahora.length === 2) {        // pellizcar
+      var d0 = Math.hypot(antes[0].x - antes[1].x, antes[0].y - antes[1].y);
+      var d1 = Math.hypot(ahora[0].x - ahora[1].x, ahora[0].y - ahora[1].y);
+      var mx = (ahora[0].x + ahora[1].x) / 2, my = (ahora[0].y + ahora[1].y) / 2;
+      x += mx - (antes[0].x + antes[1].x) / 2;
+      y += my - (antes[0].y + antes[1].y) / 2;
+      if (d0) zoom(s * d1 / d0, mx, my);
+    }
+  });
+  function soltar(e) {
+    dedos.delete(e.pointerId);
+    // Doble toque o doble clic: acerca y vuelve
+    if (e.type === 'pointerup' && inicio && Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) < 10) {
+      if (Date.now() - ultimoToque < 300) {
+        if (s > 1) reset(); else zoom(2.5, e.clientX, e.clientY);
+        ultimoToque = 0;
+      } else ultimoToque = Date.now();
+    }
+    inicio = null;
+  }
+  lienzo.addEventListener('pointerup', soltar);
+  lienzo.addEventListener('pointercancel', soltar);
+
+  visor.querySelector('.esp-barra').addEventListener('click', function (e) {
+    var a = e.target.dataset.z;
+    if (a === 'mas') zoom(s * 1.4);
+    if (a === 'menos') zoom(s / 1.4);
+    if (a === 'reset') reset();
+    if (a === 'cerrar') visor.close();
+  });
+  window.addEventListener('resize', reset);
+})();
+</script>
 
 <!-- Clients Section with Perfect Infinite Animation -->
 <section id="clients" class="py-5">

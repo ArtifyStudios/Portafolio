@@ -1,1 +1,4 @@
 *.mov
+
+# Local Netlify folder
+.netlify
